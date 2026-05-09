@@ -1,0 +1,66 @@
+import {ExtractPageBuilderType} from '@/sanity/lib/types'
+
+type AboutMissionBlockType = ExtractPageBuilderType<'aboutMissionBlock'>
+
+function renderHighlightedLine(text: string, emphasis?: string | null) {
+  if (!emphasis) {
+    return text
+  }
+
+  const index = text.toLowerCase().indexOf(emphasis.toLowerCase())
+
+  if (index === -1) {
+    return text
+  }
+
+  return (
+    <>
+      {text.slice(0, index)}
+      <span className="font-serif italic">{text.slice(index, index + emphasis.length)}</span>
+      {text.slice(index + emphasis.length)}
+    </>
+  )
+}
+
+function renderMarkedText(text: string) {
+  return text.split(/(\*[^*]+\*)/g).map((part, index) => {
+    if (part.startsWith('*') && part.endsWith('*')) {
+      return (
+        <em key={`${part}-${index}`} className="text-biopack-text-strong italic">
+          {part.slice(1, -1)}
+        </em>
+      )
+    }
+
+    return part
+  })
+}
+
+export default function AboutMissionBlock({block}: {block: AboutMissionBlockType}) {
+  return (
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(56px,8vh,96px)] text-biopack-text-strong">
+      <div className="grid gap-[clamp(40px,6vw,100px)] lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <div>
+          {block.eyebrow ? (
+            <span className="mb-4 block font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">
+              {block.eyebrow}
+            </span>
+          ) : null}
+          <h2 className="font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text-strong">
+            {(block.heading || '').split('\n').map((line, index) => (
+              <span key={`${line}-${index}`} className="block">
+                {renderHighlightedLine(line, block.emphasis)}
+              </span>
+            ))}
+          </h2>
+        </div>
+
+        {block.body ? (
+          <p className="max-w-[38ch] font-serif text-[clamp(18px,1.8vw,24px)] leading-[1.4] tracking-[-0.008em] text-biopack-text-body">
+            {renderMarkedText(block.body)}
+          </p>
+        ) : null}
+      </div>
+    </section>
+  )
+}

@@ -1,6 +1,9 @@
-import {GetPageQueryResult} from '@/sanity.types'
+import {GetPageQueryResult, Page} from '@/sanity.types'
 
-export type PageBuilderSection = NonNullable<NonNullable<GetPageQueryResult>['pageBuilder']>[number]
+type SchemaPageBuilderSection = NonNullable<NonNullable<Page['pageBuilder']>[number]>
+type QueriedPageBuilderSection = NonNullable<NonNullable<GetPageQueryResult>['pageBuilder']>[number]
+
+export type PageBuilderSection = SchemaPageBuilderSection | QueriedPageBuilderSection
 export type ExtractPageBuilderType<T extends PageBuilderSection['_type']> = Extract<
   PageBuilderSection,
   {_type: T}

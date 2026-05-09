@@ -1,4 +1,3 @@
-import {BlockContainer, BlockWrapper} from '@/app/blocks/BlockLayout'
 import ResolvedLink from '@/app/components/ResolvedLink'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
@@ -25,16 +24,18 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
 }
 
 export default function TransitionCtaBlock({block}: {block: TransitionCtaBlockType}) {
+  const bodyText = block.body ?? ''
+  const bodyWithoutLeadIn = bodyText.replace(/^Join the\s+/i, '')
+
   return (
-    <BlockWrapper className="bg-biopack-bg-accent text-biopack-text-strong">
-      <BlockContainer className="biopack-cta-gradient relative overflow-hidden rounded-[2.5rem] border border-biopack-line-strong px-6 py-12 sm:px-8 lg:px-10 lg:py-16">
-        <div className="absolute inset-y-[-10%] right-[-8%] w-[45%] rounded-full bg-[radial-gradient(circle,_rgba(255,255,255,0.55),_rgba(255,255,255,0)_68%)]" />
-        <div className="relative max-w-4xl">
+    <section className="relative w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)] text-biopack-text-strong">
+        <div className="absolute inset-y-[-10%] left-1/2 right-[-10%] z-0 opacity-45 biopack-cta-gradient" />
+        <div className="relative z-10 max-w-[20ch]">
           {block.eyebrow ? (
-            <p className="text-[11px] uppercase tracking-[0.24em] text-biopack-text-soft">{block.eyebrow}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-soft">{block.eyebrow}</p>
           ) : null}
 
-          <h2 className="mt-4 max-w-[12ch] text-4xl font-medium leading-[0.94] tracking-[-0.05em] text-biopack-text-strong sm:text-5xl lg:text-6xl">
+          <h2 className="mb-12 mt-8 font-serif text-4xl font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text-strong sm:text-5xl lg:text-[clamp(48px,7vw,112px)]">
             {(block.heading || '').split('\n').map((line, index) => (
               <span key={`${line}-${index}`} className="block">
                 {renderHighlightedLine(line, block.emphasis)}
@@ -43,17 +44,18 @@ export default function TransitionCtaBlock({block}: {block: TransitionCtaBlockTy
           </h2>
 
           {block.body ? (
-            <p className="mt-6 max-w-2xl text-base leading-7 text-biopack-text-soft sm:text-lg">
-              <span className="mr-2 inline-flex items-baseline gap-1 rounded-full border border-biopack-line-strong bg-white/55 px-3 py-1 text-sm font-medium text-biopack-forest">
+            <p className="mb-12 max-w-[42ch] text-base leading-[1.65] text-biopack-text-body">
+              {bodyText.match(/^Join the\s+/i) ? 'Join the ' : null}
+              <strong className="mr-1 font-mono text-[22px] font-normal not-italic text-biopack-text-strong">
                 <span>{block.statValue}</span>
-                <span className="text-[11px] uppercase tracking-[0.18em] text-biopack-text-soft">{block.statLabel}</span>
-              </span>
-              {block.body}
+                <span>{block.statLabel ? `${block.statLabel === 'brands' ? '+' : ''}` : ''}</span>
+              </strong>
+              {bodyText.match(/^Join the\s+/i) ? bodyWithoutLeadIn : ` ${bodyText}`}
             </p>
           ) : null}
 
           {block.button?.buttonText ? (
-            <div className="mt-8">
+            <div>
               <ResolvedLink
                 link={block.button.link}
                 className="inline-flex items-center justify-center rounded-full bg-biopack-forest px-6 py-3 text-sm font-medium text-white transition hover:bg-biopack-forest-strong"
@@ -63,7 +65,6 @@ export default function TransitionCtaBlock({block}: {block: TransitionCtaBlockTy
             </div>
           ) : null}
         </div>
-      </BlockContainer>
-    </BlockWrapper>
+    </section>
   )
 }

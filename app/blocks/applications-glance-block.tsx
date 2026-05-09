@@ -1,4 +1,3 @@
-import {BlockContainer, BlockWrapper} from '@/app/blocks/BlockLayout'
 import ResolvedLink from '@/app/components/ResolvedLink'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
@@ -12,13 +11,12 @@ const toneClasses: Record<string, string> = {
 
 export default function ApplicationsGlanceBlock({block}: {block: ApplicationsGlanceBlockType}) {
   return (
-    <BlockWrapper className="bg-biopack-bg-soft text-biopack-text-strong">
-      <BlockContainer className="space-y-10">
-        <div className="space-y-3">
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text-strong">
+        <div className="grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr] mb-14">
           {block.eyebrow ? (
-            <p className="text-[11px] uppercase tracking-[0.24em] text-biopack-text-muted">{block.eyebrow}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
           ) : null}
-          <h2 className="max-w-[10ch] whitespace-pre-line text-4xl font-medium leading-[0.96] tracking-[-0.05em] text-biopack-text-strong sm:text-5xl lg:text-6xl">
+          <h2 className="max-w-[10ch] whitespace-pre-line font-serif text-4xl font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text-strong sm:text-5xl lg:text-6xl">
             {block.heading}
           </h2>
         </div>
@@ -31,29 +29,28 @@ export default function ApplicationsGlanceBlock({block}: {block: ApplicationsGla
                 link={card.link}
                 className={`group flex h-full flex-col gap-5 ${card.featured ? 'lg:-mt-8' : ''}`}
               >
-                <div className={`relative aspect-[5/6] overflow-hidden rounded-[2rem] border border-biopack-line p-5 text-biopack-forest-strong ${toneClasses[card.tone || 'leaf'] || toneClasses.leaf}`}>
+                <div className={`relative aspect-[5/6] overflow-hidden rounded-[4px] text-biopack-forest-strong ${toneClasses[card.tone || 'leaf'] || toneClasses.leaf} ${card.featured ? 'lg:aspect-[3/5]' : ''}`}>
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(10,20,14,0.22))] opacity-0 transition group-hover:opacity-100" />
-                  <div className="relative flex h-full items-end">
-                    <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-white backdrop-blur-sm">
+                  <div className="relative h-full">
+                    <span className="absolute left-[14px] top-[14px] rounded-[2px] bg-[color:color-mix(in_oklch,var(--biopack-bg)_90%,transparent)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-biopack-text-muted">
                       {card.label}
                     </span>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <div className="text-[10px] uppercase tracking-[0.24em] text-biopack-text-muted">{card.number}</div>
-                  <h3 className="text-2xl font-medium tracking-[-0.03em] text-biopack-text-strong">{card.title}</h3>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-biopack-text-muted">{card.number}</div>
+                  <h3 className="font-serif text-2xl font-normal tracking-[-0.01em] text-biopack-text-strong">{card.title}</h3>
                   <p className="max-w-sm text-sm leading-6 text-biopack-text-soft">{card.description}</p>
-                  <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-biopack-forest transition group-hover:translate-x-1">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-forest transition group-hover:translate-x-1">
                     More
-                    <span aria-hidden="true">-&gt;</span>
+                    <span aria-hidden="true">↗</span>
                   </span>
                 </div>
               </ResolvedLink>
             ))}
           </div>
         ) : null}
-      </BlockContainer>
-    </BlockWrapper>
+    </section>
   )
 }

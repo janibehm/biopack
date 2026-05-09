@@ -1,4 +1,3 @@
-import {BlockContainer, BlockWrapper} from '@/app/blocks/BlockLayout'
 import ResolvedLink from '@/app/components/ResolvedLink'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
@@ -30,16 +29,15 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
     : []
 
   return (
-    <BlockWrapper className="bg-biopack-bg-soft py-10 text-biopack-text-strong md:py-16">
-      <BlockContainer className="space-y-10 border border-biopack-line bg-biopack-bg-soft px-6 py-8 shadow-[0_24px_80px_-48px_rgba(23,37,24,0.45)] sm:px-8 lg:px-10">
-        <div className="flex flex-col gap-3 border-b border-biopack-line pb-5 text-[11px] uppercase tracking-[0.22em] text-biopack-forest-soft sm:flex-row sm:items-center sm:justify-between">
+    <section className="relative flex w-full flex-col overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-16 pt-[110px] text-biopack-text-strong">
+        <div className="mb-[clamp(36px,5vh,64px)] flex flex-col gap-3 border-b border-biopack-line pb-[18px] font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-forest-soft sm:flex-row sm:items-center sm:justify-between">
           <span>{block.eyebrowLeft}</span>
           <span>{block.eyebrowRight}</span>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,0.95fr)] lg:items-center">
+        <div className="grid flex-1 gap-[clamp(40px,6vw,100px)] lg:grid-cols-[1.5fr_1fr] lg:items-center">
           <div>
-            <h1 className="max-w-[11ch] text-5xl font-medium leading-[0.92] tracking-[-0.05em] text-biopack-text-strong sm:text-6xl lg:text-7xl">
+            <h1 className="mb-6 max-w-[11ch] font-serif text-5xl font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text-strong sm:text-6xl lg:text-[clamp(48px,7vw,112px)]">
               {(block.heading || '').split('\n').map((line, index) => (
                 <span key={`${line}-${index}`} className="block">
                   {renderHighlightedLine(line, block.emphasis)}
@@ -48,12 +46,12 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
             </h1>
 
             {block.subheading ? (
-              <p className="mt-6 max-w-2xl text-base leading-7 text-biopack-text-soft sm:text-lg">
+              <p className="mb-7 max-w-[48ch] text-[clamp(15px,1.1vw,17px)] leading-[1.55] text-biopack-text-body">
                 {block.subheading}
               </p>
             ) : null}
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3">
               {block.primaryButton?.buttonText ? (
                 <ResolvedLink
                   link={block.primaryButton.link}
@@ -74,45 +72,44 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
             </div>
           </div>
 
-          <div className="space-y-4">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-biopack-line bg-[radial-gradient(circle_at_top_left,_rgba(248,245,236,0.94),_rgba(205,223,188,0.76)_45%,_rgba(90,122,88,0.95)_100%)] p-6 text-biopack-forest-strong">
+          <aside className="flex flex-col gap-5">
+            <div className="relative aspect-[4/5] w-full max-h-[540px] overflow-hidden rounded-[4px] border border-biopack-line bg-[radial-gradient(circle_at_top_left,_rgba(248,245,236,0.94),_rgba(205,223,188,0.76)_45%,_rgba(90,122,88,0.95)_100%)] text-biopack-forest-strong">
               <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.18),transparent_48%,rgba(20,40,24,0.16))]" />
-              <div className="relative flex h-full flex-col justify-between">
-                <span className="text-[11px] uppercase tracking-[0.22em] text-biopack-forest-soft">
+              <div className="relative h-full">
+                <span className="absolute left-[14px] top-[14px] rounded-[2px] border border-biopack-line bg-[color:color-mix(in_oklch,var(--biopack-bg)_90%,transparent)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-biopack-text-muted">
                   {block.materialLabel}
                 </span>
-                <span className="self-end rounded-full border border-[color:color-mix(in_oklch,var(--biopack-forest-soft)_25%,transparent)] bg-white/30 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-biopack-text-strong backdrop-blur-sm">
+                <span className="absolute bottom-[14px] right-[14px] font-mono text-[10px] uppercase tracking-[0.1em] text-biopack-text-muted">
                   {block.materialCode}
                 </span>
               </div>
             </div>
 
             {block.specs?.length ? (
-              <div className="space-y-2 border-t border-biopack-line pt-4">
+              <div className="flex flex-col gap-[10px] border-t border-biopack-line pt-4">
                 {block.specs.map((spec, index) => (
                   <div
                     key={spec._key ?? `${spec.label}-${index}`}
-                    className="flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.22em] text-biopack-forest-soft"
+                    className="flex items-center justify-between gap-4 font-mono text-xs tracking-[0.06em]"
                   >
-                    <span>{spec.label}</span>
+                    <span className="uppercase text-biopack-text-muted">{spec.label}</span>
                     <span className="text-biopack-text-strong">{spec.value}</span>
                   </div>
                 ))}
               </div>
             ) : null}
-          </div>
+          </aside>
         </div>
 
         {marqueeItems.length ? (
-          <div className="overflow-hidden border-y border-biopack-line py-4">
-            <div className="animate-carousel flex min-w-max gap-8 whitespace-nowrap text-[11px] uppercase tracking-[0.28em] text-biopack-forest-soft">
+          <div className="relative mt-[clamp(40px,7vh,72px)] overflow-hidden border-y border-biopack-line py-[18px]">
+            <div className="animate-carousel flex min-w-max gap-8 whitespace-nowrap font-mono text-xs uppercase tracking-[0.15em] text-biopack-text-body">
               {marqueeItems.map((item, index) => (
                 <span key={`${item}-${index}`}>{item}</span>
               ))}
             </div>
           </div>
         ) : null}
-      </BlockContainer>
-    </BlockWrapper>
+    </section>
   )
 }

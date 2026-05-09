@@ -26,6 +26,98 @@ export type TransitionCtaBlock = {
   button?: Button;
 };
 
+export type TechnologyCtaBlock = {
+  _type: "technologyCtaBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  body?: string;
+  button?: Button;
+};
+
+export type TechnologyDetailBlock = {
+  _type: "technologyDetailBlock";
+  cards?: Array<{
+    number?: string;
+    heading?: string;
+    body?: string;
+    label?: string;
+    corner?: string;
+    tone?: "leaf" | "pulp" | "fiber" | "atmos";
+    size?: "default" | "tall" | "wide";
+    reverse?: boolean;
+    _key: string;
+  }>;
+};
+
+export type TechnologyFormulaBlock = {
+  _type: "technologyFormulaBlock";
+  eyebrow?: string;
+  headingPrefix?: string;
+  highlight?: string;
+  headingSuffix?: string;
+  equationLeft?: string;
+  equationRight?: string;
+  note?: string;
+};
+
+export type TechnologyCompareBlock = {
+  _type: "technologyCompareBlock";
+  eyebrow?: string;
+  heading?: string;
+  footerRight?: string;
+  bioMaterials?: Array<{
+    name?: string;
+    sub?: string;
+    feedstock?: string;
+    tensile?: number;
+    tensileMax?: number;
+    thermal?: number;
+    thermalMax?: number;
+    barrier?: number;
+    biocontent?: number;
+    co2?: number;
+    eol?: string;
+    eolLabel?: string;
+    _key: string;
+  }>;
+  petroleumMaterials?: Array<{
+    name?: string;
+    sub?: string;
+    feedstock?: string;
+    tensile?: number;
+    tensileMax?: number;
+    thermal?: number;
+    thermalMax?: number;
+    barrier?: number;
+    biocontent?: number;
+    co2?: number;
+    eol?: string;
+    eolLabel?: string;
+    _key: string;
+  }>;
+};
+
+export type TechnologySpecStripBlock = {
+  _type: "technologySpecStripBlock";
+  specs?: Array<{
+    eyebrow?: string;
+    value?: string;
+    suffix?: string;
+    description?: string;
+    _key: string;
+  }>;
+};
+
+export type TechnologyPageHeroBlock = {
+  _type: "technologyPageHeroBlock";
+  eyebrowLeft?: string;
+  eyebrowRight?: string;
+  heading: string;
+  emphasis?: string;
+  subheading?: string;
+};
+
 export type ScienceStatsBlock = {
   _type: "scienceStatsBlock";
   eyebrow?: string;
@@ -77,6 +169,59 @@ export type ProblemLoopBlock = {
   }>;
 };
 
+export type InnovationGoalsBlock = {
+  _type: "innovationGoalsBlock";
+  eyebrow?: string;
+  heading: string;
+  subheading?: string;
+  rows?: Array<{
+    year?: string;
+    width?: string;
+    value?: string;
+    tone?: "positive" | "zero" | "negative";
+    _key: string;
+  }>;
+  button?: Button;
+};
+
+export type InnovationClimateBlock = {
+  _type: "innovationClimateBlock";
+  cards?: Array<{
+    number?: string;
+    heading?: string;
+    body?: string;
+    label?: string;
+    corner?: string;
+    tone?: "leaf" | "pulp" | "fiber" | "atmos";
+    reverse?: boolean;
+    _key: string;
+  }>;
+};
+
+export type InnovationPipelineBlock = {
+  _type: "innovationPipelineBlock";
+  labelLeft?: string;
+  labelRight?: string;
+  programs?: Array<{
+    code?: string;
+    title?: string;
+    description?: string;
+    stage?: string;
+    stageTone?: "lab" | "pilot" | "scale";
+    progress?: number;
+    _key: string;
+  }>;
+};
+
+export type InnovationPageHeroBlock = {
+  _type: "innovationPageHeroBlock";
+  eyebrowLeft?: string;
+  eyebrowRight?: string;
+  heading: string;
+  emphasis?: string;
+  subheading?: string;
+};
+
 export type HomeHeroBlock = {
   _type: "homeHeroBlock";
   eyebrowLeft?: string;
@@ -94,6 +239,61 @@ export type HomeHeroBlock = {
     _key: string;
   }>;
   marqueeItems?: Array<string>;
+};
+
+export type ApplicationsCtaBlock = {
+  _type: "applicationsCtaBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  body?: string;
+  button?: Button;
+};
+
+export type ApplicationsCatalogueBlock = {
+  _type: "applicationsCatalogueBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  columns?: Array<string>;
+  rows?: Array<{
+    code?: string;
+    material?: string;
+    form?: string;
+    tensile?: string;
+    thermal?: string;
+    endOfLife?: string;
+    _key: string;
+  }>;
+};
+
+export type ApplicationsIndustryBlock = {
+  _type: "applicationsIndustryBlock";
+  industries?: Array<{
+    number?: string;
+    heading?: string;
+    body?: string;
+    label?: string;
+    corner?: string;
+    tone?: "leaf" | "pulp" | "fiber" | "atmos";
+    size?: "default" | "tall" | "wide";
+    reverse?: boolean;
+    specs?: Array<{
+      label?: string;
+      value?: string;
+      _key: string;
+    }>;
+    _key: string;
+  }>;
+};
+
+export type ApplicationsPageHeroBlock = {
+  _type: "applicationsPageHeroBlock";
+  eyebrowLeft?: string;
+  eyebrowRight?: string;
+  heading: string;
+  emphasis?: string;
+  subheading?: string;
 };
 
 export type SanityImageAssetReference = {
@@ -215,6 +415,135 @@ export type Button = {
   _type: "button";
   buttonText?: string;
   link?: Link;
+};
+
+export type ContactFaqBlock = {
+  _type: "contactFaqBlock";
+  eyebrow?: string;
+  heading?: string;
+  items?: Array<{
+    question?: string;
+    answer?: string;
+    _key: string;
+  }>;
+};
+
+export type ContactFormBlock = {
+  _type: "contactFormBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  whoHeading?: string;
+  whoDescription?: string;
+  whatHeading?: string;
+  whatDescription?: string;
+  challengeHeading?: string;
+  challengeDescription?: string;
+  reviewHeading?: string;
+  reviewDescription?: string;
+  steps?: Array<{
+    label?: string;
+    _key: string;
+  }>;
+  industries?: Array<string>;
+  volumes?: Array<string>;
+  timingOptions?: Array<string>;
+  challengePlaceholder?: string;
+  sampleLabel?: string;
+  successBody?: string;
+};
+
+export type ContactStripBlock = {
+  _type: "contactStripBlock";
+  cards?: Array<{
+    eyebrow?: string;
+    value?: string;
+    note?: string;
+    _key: string;
+  }>;
+};
+
+export type ContactPageHeroBlock = {
+  _type: "contactPageHeroBlock";
+  eyebrowLeft?: string;
+  eyebrowRight?: string;
+  heading: string;
+  emphasis?: string;
+  subheading?: string;
+};
+
+export type AboutCtaBlock = {
+  _type: "aboutCtaBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  body?: string;
+  button?: Button;
+};
+
+export type AboutTimelineBlock = {
+  _type: "aboutTimelineBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  events?: Array<{
+    year?: string;
+    title?: string;
+    body?: string;
+    dotTone?: "default" | "active" | "future";
+    _key: string;
+  }>;
+};
+
+export type AboutTeamBlock = {
+  _type: "aboutTeamBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  members?: Array<{
+    label?: string;
+    name?: string;
+    role?: string;
+    tone?: "leaf" | "pulp" | "fiber" | "atmos";
+    _key: string;
+  }>;
+};
+
+export type AboutNumbersBlock = {
+  _type: "aboutNumbersBlock";
+  stats?: Array<{
+    value?: string;
+    suffix?: string;
+    label?: string;
+    _key: string;
+  }>;
+};
+
+export type AboutPillarsBlock = {
+  _type: "aboutPillarsBlock";
+  pillars?: Array<{
+    number?: string;
+    heading?: string;
+    body?: string;
+    _key: string;
+  }>;
+};
+
+export type AboutMissionBlock = {
+  _type: "aboutMissionBlock";
+  eyebrow?: string;
+  heading: string;
+  emphasis?: string;
+  body?: string;
+};
+
+export type AboutPageHeroBlock = {
+  _type: "aboutPageHeroBlock";
+  eyebrowLeft?: string;
+  eyebrowRight?: string;
+  heading: string;
+  emphasis?: string;
+  subheading?: string;
 };
 
 export type Settings = {
@@ -349,7 +678,82 @@ export type Page = {
       } & CallToAction)
     | ({
         _key: string;
+      } & AboutPageHeroBlock)
+    | ({
+        _key: string;
+      } & AboutMissionBlock)
+    | ({
+        _key: string;
+      } & AboutPillarsBlock)
+    | ({
+        _key: string;
+      } & AboutNumbersBlock)
+    | ({
+        _key: string;
+      } & AboutTeamBlock)
+    | ({
+        _key: string;
+      } & AboutTimelineBlock)
+    | ({
+        _key: string;
+      } & AboutCtaBlock)
+    | ({
+        _key: string;
+      } & ContactPageHeroBlock)
+    | ({
+        _key: string;
+      } & ContactStripBlock)
+    | ({
+        _key: string;
+      } & ContactFormBlock)
+    | ({
+        _key: string;
+      } & ContactFaqBlock)
+    | ({
+        _key: string;
+      } & ApplicationsPageHeroBlock)
+    | ({
+        _key: string;
+      } & ApplicationsIndustryBlock)
+    | ({
+        _key: string;
+      } & ApplicationsCatalogueBlock)
+    | ({
+        _key: string;
+      } & ApplicationsCtaBlock)
+    | ({
+        _key: string;
       } & HomeHeroBlock)
+    | ({
+        _key: string;
+      } & InnovationPageHeroBlock)
+    | ({
+        _key: string;
+      } & InnovationPipelineBlock)
+    | ({
+        _key: string;
+      } & InnovationClimateBlock)
+    | ({
+        _key: string;
+      } & InnovationGoalsBlock)
+    | ({
+        _key: string;
+      } & TechnologyPageHeroBlock)
+    | ({
+        _key: string;
+      } & TechnologySpecStripBlock)
+    | ({
+        _key: string;
+      } & TechnologyCompareBlock)
+    | ({
+        _key: string;
+      } & TechnologyFormulaBlock)
+    | ({
+        _key: string;
+      } & TechnologyDetailBlock)
+    | ({
+        _key: string;
+      } & TechnologyCtaBlock)
     | ({
         _key: string;
       } & ProblemLoopBlock)
@@ -601,10 +1005,24 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | TransitionCtaBlock
+  | TechnologyCtaBlock
+  | TechnologyDetailBlock
+  | TechnologyFormulaBlock
+  | TechnologyCompareBlock
+  | TechnologySpecStripBlock
+  | TechnologyPageHeroBlock
   | ScienceStatsBlock
   | ApplicationsGlanceBlock
   | ProblemLoopBlock
+  | InnovationGoalsBlock
+  | InnovationClimateBlock
+  | InnovationPipelineBlock
+  | InnovationPageHeroBlock
   | HomeHeroBlock
+  | ApplicationsCtaBlock
+  | ApplicationsCatalogueBlock
+  | ApplicationsIndustryBlock
+  | ApplicationsPageHeroBlock
   | SanityImageAssetReference
   | CallToAction
   | Hero
@@ -614,6 +1032,17 @@ export type AllSanitySchemaTypes =
   | BlockContentTextOnly
   | BlockContent
   | Button
+  | ContactFaqBlock
+  | ContactFormBlock
+  | ContactStripBlock
+  | ContactPageHeroBlock
+  | AboutCtaBlock
+  | AboutTimelineBlock
+  | AboutTeamBlock
+  | AboutNumbersBlock
+  | AboutPillarsBlock
+  | AboutMissionBlock
+  | AboutPageHeroBlock
   | Settings
   | SanityImageCrop
   | SanityImageHotspot

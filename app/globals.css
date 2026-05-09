@@ -12,6 +12,9 @@
 }
 
 :root {
+  --font-biopack-sans: var(--font-geist);
+  --font-biopack-serif: var(--font-instrument-serif);
+  --font-biopack-mono: var(--font-jetbrains-mono);
   --biopack-bg: #f4f0e8;
   --biopack-bg-soft: #fbf8f1;
   --biopack-bg-muted: #efe9da;
@@ -127,6 +130,9 @@
 }
 
 @theme {
+  --font-sans: var(--font-biopack-sans), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-serif: var(--font-biopack-serif), 'Times New Roman', serif;
+  --font-mono: var(--font-biopack-mono), 'Geist Mono', ui-monospace, monospace;
   --shadow-layer: 0 35px 60px -15px rgba(0, 0, 0, 0.3);
 
   --color-primary: var(--biopack-forest);

@@ -1,18 +1,35 @@
 'use client'
 
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 
 const navLinks = [
+  {label: 'Home', href: '/'},
+  {label: 'Innovation', href: '/innovation'},
+  {label: 'Technology', href: '/technology'},
+  {label: 'Applications', href: '/applications'},
   {label: 'About', href: '/about'},
-  {label: 'Services', href: '/services'},
-  {label: 'Blog', href: '/blog'},
+  {label: 'Contact', href: '/contact'},
 ]
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const pathname = usePathname()
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 12)
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, {passive: true})
+
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [pathname])
 
   const isActiveLink = (href: string) => {
     if (href === '/') return pathname === '/'
@@ -20,119 +37,131 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-[12px] bg-white/85 border-b border-gray-200/20">
-      <div className="max-w-[1280px] mx-auto px-8 py-4 flex items-center justify-between">
-        {/* Logo + Nav */}
-        <div className="flex items-center gap-12">
-          <Link href="/" className="font-black text-neutral text-xl tracking-tight">
-            Acme Co
-          </Link>
-          <nav className="hidden md:flex items-center gap-8">
+    <header
+      className={[
+        'fixed inset-x-0 top-0 z-50 border-b px-[clamp(20px,4vw,64px)] py-[14px] backdrop-blur-[20px] transition-colors duration-300',
+        isScrolled
+          ? 'border-biopack-line bg-[color:color-mix(in_oklch,var(--biopack-bg)_88%,transparent)]'
+          : 'border-transparent bg-[color:color-mix(in_oklch,var(--biopack-bg)_80%,transparent)]',
+      ].join(' ')}
+    >
+      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-6 max-[900px]:grid-cols-[1fr_auto]">
+        <Link href="/" className="flex items-baseline gap-2 font-serif text-[22px] tracking-[-0.015em] text-biopack-text-strong">
+          <span className="mt-1 inline-block h-[10px] w-[10px] rounded-full bg-biopack-forest" aria-hidden="true" />
+          <span>BioPack</span>
+          <span className="hidden whitespace-nowrap rounded-full border border-biopack-line px-2 py-[3px] font-mono text-[10px] uppercase tracking-[0.12em] text-biopack-text-muted min-[1100px]:inline-flex">
+            B-001 / 26
+          </span>
+        </Link>
+
+        <nav className="flex justify-center max-[900px]:hidden">
+          <ul className="flex items-center gap-9">
             {navLinks.map((link) => {
               const isActive = isActiveLink(link.href)
 
               return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={[
-                    'relative text-sm font-medium transition-colors',
-                    isActive ? 'text-primary' : 'text-neutral/70 hover:text-primary',
-                  ].join(' ')}
-                >
-                  {link.label}
-                  <span
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={isActive ? 'page' : undefined}
                     className={[
-                      'absolute left-0 top-full mt-2 h-[2px] rounded-full bg-primary transition-all duration-300',
-                      isActive ? 'w-full opacity-100' : 'w-0 opacity-0',
+                      'group relative block py-1 text-[13px] tracking-[0.02em] transition-colors',
+                      isActive
+                        ? 'text-biopack-text-strong'
+                        : 'text-biopack-text-body hover:text-biopack-text-strong',
                     ].join(' ')}
-                    aria-hidden="true"
-                  />
-                </Link>
+                  >
+                    {link.label}
+                    <span
+                      aria-hidden="true"
+                      className={[
+                        'absolute inset-x-0 bottom-0 h-px origin-left bg-biopack-text-strong transition-transform duration-300',
+                        isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+                      ].join(' ')}
+                    />
+                  </Link>
+                </li>
               )
             })}
-          </nav>
-        </div>
+          </ul>
+        </nav>
 
-        {/* CTA */}
-        <div className="hidden md:flex items-center">
+        <div className="flex items-center justify-end gap-3">
           <Link
             href="/contact"
-            aria-current={isActiveLink('/contact') ? 'page' : undefined}
-            className={[
-              'text-sm font-bold px-5 py-2.5 rounded-xl shadow-[0_20px_40px_0_rgba(84,56,255,0.08)] transition-colors',
-              isActiveLink('/contact')
-                ? 'bg-neutral text-white'
-                : 'bg-primary text-white hover:bg-primary/90',
-            ].join(' ')}
+            className="inline-flex items-center gap-2 rounded-full bg-biopack-forest px-[18px] py-[10px] text-[13px] tracking-[0.01em] text-biopack-bg transition-transform duration-200 hover:-translate-y-px hover:bg-biopack-forest-soft max-[900px]:hidden"
           >
-            Contact sales
+            <span>Request samples</span>
+            <span aria-hidden="true">↗</span>
           </Link>
-        </div>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          className="md:hidden p-2 text-neutral"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-        >
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-            {mobileOpen ? (
-              <path
-                d="M6 18L18 6M6 6l12 12"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            ) : (
-              <path
-                d="M4 6h16M4 12h16M4 18h16"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            )}
-          </svg>
-        </button>
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-biopack-line text-biopack-text-strong min-[901px]:hidden"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          >
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+              {mobileOpen ? (
+                <path
+                  d="M6 6l12 12M18 6L6 18"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M4 7h16M4 12h16M4 17h16"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <nav className="md:hidden bg-white/98 px-8 pb-6 flex flex-col gap-4">
-          {navLinks.map((link) => {
-            const isActive = isActiveLink(link.href)
+      {mobileOpen ? (
+        <nav className="min-[901px]:hidden">
+          <div className="mt-4 border-t border-biopack-line pt-4">
+            <ul className="flex flex-col gap-1">
+              {navLinks.map((link) => {
+                const isActive = isActiveLink(link.href)
 
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isActive ? 'page' : undefined}
-                className={[
-                  'text-sm font-medium py-2 border-b border-gray-200/30 transition-colors',
-                  isActive ? 'text-primary' : 'text-neutral/70',
-                ].join(' ')}
-                onClick={() => setMobileOpen(false)}
-              >
-                {link.label}
-              </Link>
-            )
-          })}
-          <Link
-            href="/contact"
-            aria-current={isActiveLink('/contact') ? 'page' : undefined}
-            className={[
-              'text-sm font-bold px-5 py-3 rounded-xl mt-2 text-center transition-colors',
-              isActiveLink('/contact') ? 'bg-neutral text-white' : 'bg-primary text-white',
-            ].join(' ')}
-            onClick={() => setMobileOpen(false)}
-          >
-            Contact us
-          </Link>
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={[
+                        'flex items-center justify-between border-b border-biopack-line py-3 text-sm transition-colors',
+                        isActive
+                          ? 'text-biopack-text-strong'
+                          : 'text-biopack-text-body hover:text-biopack-text-strong',
+                      ].join(' ')}
+                    >
+                      <span>{link.label}</span>
+                      <span aria-hidden="true" className="font-mono text-[11px] text-biopack-text-muted">
+                        /{link.label.toLowerCase()}
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+
+            <Link
+              href="/contact"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-biopack-forest px-5 py-3 text-sm text-biopack-bg"
+            >
+              <span>Request samples</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </nav>
-      )}
+      ) : null}
     </header>
   )
 }

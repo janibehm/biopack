@@ -43,6 +43,57 @@ export const getPageQuery = defineQuery(`
     subheading,
     "pageBuilder": pageBuilder[]{
       ...,
+      _type == "aboutPageHeroBlock" => {
+        ...
+      },
+      _type == "aboutMissionBlock" => {
+        ...
+      },
+      _type == "aboutPillarsBlock" => {
+        ...
+      },
+      _type == "aboutNumbersBlock" => {
+        ...
+      },
+      _type == "aboutTeamBlock" => {
+        ...
+      },
+      _type == "aboutTimelineBlock" => {
+        ...
+      },
+      _type == "aboutCtaBlock" => {
+        ...,
+        button {
+          ${buttonFields}
+        }
+      },
+      _type == "contactPageHeroBlock" => {
+        ...
+      },
+      _type == "contactStripBlock" => {
+        ...
+      },
+      _type == "contactFormBlock" => {
+        ...
+      },
+      _type == "contactFaqBlock" => {
+        ...
+      },
+      _type == "applicationsPageHeroBlock" => {
+        ...
+      },
+      _type == "applicationsIndustryBlock" => {
+        ...
+      },
+      _type == "applicationsCatalogueBlock" => {
+        ...
+      },
+      _type == "applicationsCtaBlock" => {
+        ...,
+        button {
+          ${buttonFields}
+        }
+      },
       _type == "callToAction" => {
         ...,
         button {
@@ -61,6 +112,42 @@ export const getPageQuery = defineQuery(`
           ${buttonFields}
         },
         secondaryButton {
+          ${buttonFields}
+        }
+      },
+      _type == "innovationPageHeroBlock" => {
+        ...
+      },
+      _type == "innovationPipelineBlock" => {
+        ...
+      },
+      _type == "innovationClimateBlock" => {
+        ...
+      },
+      _type == "innovationGoalsBlock" => {
+        ...,
+        button {
+          ${buttonFields}
+        }
+      },
+      _type == "technologyPageHeroBlock" => {
+        ...
+      },
+      _type == "technologySpecStripBlock" => {
+        ...
+      },
+      _type == "technologyCompareBlock" => {
+        ...
+      },
+      _type == "technologyFormulaBlock" => {
+        ...
+      },
+      _type == "technologyDetailBlock" => {
+        ...
+      },
+      _type == "technologyCtaBlock" => {
+        ...,
+        button {
           ${buttonFields}
         }
       },

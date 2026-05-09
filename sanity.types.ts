@@ -26,6 +26,98 @@ export type TransitionCtaBlock = {
   button?: Button;
 };
 
+export type TechnologyCtaBlock = {
+  _type: "technologyCtaBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  body?: string;
+  button?: Button;
+};
+
+export type TechnologyDetailBlock = {
+  _type: "technologyDetailBlock";
+  cards?: Array<{
+    number?: string;
+    heading?: string;
+    body?: string;
+    label?: string;
+    corner?: string;
+    tone?: "leaf" | "pulp" | "fiber" | "atmos";
+    size?: "default" | "tall" | "wide";
+    reverse?: boolean;
+    _key: string;
+  }>;
+};
+
+export type TechnologyFormulaBlock = {
+  _type: "technologyFormulaBlock";
+  eyebrow?: string;
+  headingPrefix?: string;
+  highlight?: string;
+  headingSuffix?: string;
+  equationLeft?: string;
+  equationRight?: string;
+  note?: string;
+};
+
+export type TechnologyCompareBlock = {
+  _type: "technologyCompareBlock";
+  eyebrow?: string;
+  heading?: string;
+  footerRight?: string;
+  bioMaterials?: Array<{
+    name?: string;
+    sub?: string;
+    feedstock?: string;
+    tensile?: number;
+    tensileMax?: number;
+    thermal?: number;
+    thermalMax?: number;
+    barrier?: number;
+    biocontent?: number;
+    co2?: number;
+    eol?: string;
+    eolLabel?: string;
+    _key: string;
+  }>;
+  petroleumMaterials?: Array<{
+    name?: string;
+    sub?: string;
+    feedstock?: string;
+    tensile?: number;
+    tensileMax?: number;
+    thermal?: number;
+    thermalMax?: number;
+    barrier?: number;
+    biocontent?: number;
+    co2?: number;
+    eol?: string;
+    eolLabel?: string;
+    _key: string;
+  }>;
+};
+
+export type TechnologySpecStripBlock = {
+  _type: "technologySpecStripBlock";
+  specs?: Array<{
+    eyebrow?: string;
+    value?: string;
+    suffix?: string;
+    description?: string;
+    _key: string;
+  }>;
+};
+
+export type TechnologyPageHeroBlock = {
+  _type: "technologyPageHeroBlock";
+  eyebrowLeft?: string;
+  eyebrowRight?: string;
+  heading: string;
+  emphasis?: string;
+  subheading?: string;
+};
+
 export type ScienceStatsBlock = {
   _type: "scienceStatsBlock";
   eyebrow?: string;
@@ -77,6 +169,59 @@ export type ProblemLoopBlock = {
   }>;
 };
 
+export type InnovationGoalsBlock = {
+  _type: "innovationGoalsBlock";
+  eyebrow?: string;
+  heading: string;
+  subheading?: string;
+  rows?: Array<{
+    year?: string;
+    width?: string;
+    value?: string;
+    tone?: "positive" | "zero" | "negative";
+    _key: string;
+  }>;
+  button?: Button;
+};
+
+export type InnovationClimateBlock = {
+  _type: "innovationClimateBlock";
+  cards?: Array<{
+    number?: string;
+    heading?: string;
+    body?: string;
+    label?: string;
+    corner?: string;
+    tone?: "leaf" | "pulp" | "fiber" | "atmos";
+    reverse?: boolean;
+    _key: string;
+  }>;
+};
+
+export type InnovationPipelineBlock = {
+  _type: "innovationPipelineBlock";
+  labelLeft?: string;
+  labelRight?: string;
+  programs?: Array<{
+    code?: string;
+    title?: string;
+    description?: string;
+    stage?: string;
+    stageTone?: "lab" | "pilot" | "scale";
+    progress?: number;
+    _key: string;
+  }>;
+};
+
+export type InnovationPageHeroBlock = {
+  _type: "innovationPageHeroBlock";
+  eyebrowLeft?: string;
+  eyebrowRight?: string;
+  heading: string;
+  emphasis?: string;
+  subheading?: string;
+};
+
 export type HomeHeroBlock = {
   _type: "homeHeroBlock";
   eyebrowLeft?: string;
@@ -94,6 +239,61 @@ export type HomeHeroBlock = {
     _key: string;
   }>;
   marqueeItems?: Array<string>;
+};
+
+export type ApplicationsCtaBlock = {
+  _type: "applicationsCtaBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  body?: string;
+  button?: Button;
+};
+
+export type ApplicationsCatalogueBlock = {
+  _type: "applicationsCatalogueBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  columns?: Array<string>;
+  rows?: Array<{
+    code?: string;
+    material?: string;
+    form?: string;
+    tensile?: string;
+    thermal?: string;
+    endOfLife?: string;
+    _key: string;
+  }>;
+};
+
+export type ApplicationsIndustryBlock = {
+  _type: "applicationsIndustryBlock";
+  industries?: Array<{
+    number?: string;
+    heading?: string;
+    body?: string;
+    label?: string;
+    corner?: string;
+    tone?: "leaf" | "pulp" | "fiber" | "atmos";
+    size?: "default" | "tall" | "wide";
+    reverse?: boolean;
+    specs?: Array<{
+      label?: string;
+      value?: string;
+      _key: string;
+    }>;
+    _key: string;
+  }>;
+};
+
+export type ApplicationsPageHeroBlock = {
+  _type: "applicationsPageHeroBlock";
+  eyebrowLeft?: string;
+  eyebrowRight?: string;
+  heading: string;
+  emphasis?: string;
+  subheading?: string;
 };
 
 export type SanityImageAssetReference = {
@@ -215,6 +415,135 @@ export type Button = {
   _type: "button";
   buttonText?: string;
   link?: Link;
+};
+
+export type ContactFaqBlock = {
+  _type: "contactFaqBlock";
+  eyebrow?: string;
+  heading?: string;
+  items?: Array<{
+    question?: string;
+    answer?: string;
+    _key: string;
+  }>;
+};
+
+export type ContactFormBlock = {
+  _type: "contactFormBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  whoHeading?: string;
+  whoDescription?: string;
+  whatHeading?: string;
+  whatDescription?: string;
+  challengeHeading?: string;
+  challengeDescription?: string;
+  reviewHeading?: string;
+  reviewDescription?: string;
+  steps?: Array<{
+    label?: string;
+    _key: string;
+  }>;
+  industries?: Array<string>;
+  volumes?: Array<string>;
+  timingOptions?: Array<string>;
+  challengePlaceholder?: string;
+  sampleLabel?: string;
+  successBody?: string;
+};
+
+export type ContactStripBlock = {
+  _type: "contactStripBlock";
+  cards?: Array<{
+    eyebrow?: string;
+    value?: string;
+    note?: string;
+    _key: string;
+  }>;
+};
+
+export type ContactPageHeroBlock = {
+  _type: "contactPageHeroBlock";
+  eyebrowLeft?: string;
+  eyebrowRight?: string;
+  heading: string;
+  emphasis?: string;
+  subheading?: string;
+};
+
+export type AboutCtaBlock = {
+  _type: "aboutCtaBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  body?: string;
+  button?: Button;
+};
+
+export type AboutTimelineBlock = {
+  _type: "aboutTimelineBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  events?: Array<{
+    year?: string;
+    title?: string;
+    body?: string;
+    dotTone?: "default" | "active" | "future";
+    _key: string;
+  }>;
+};
+
+export type AboutTeamBlock = {
+  _type: "aboutTeamBlock";
+  eyebrow?: string;
+  heading?: string;
+  emphasis?: string;
+  members?: Array<{
+    label?: string;
+    name?: string;
+    role?: string;
+    tone?: "leaf" | "pulp" | "fiber" | "atmos";
+    _key: string;
+  }>;
+};
+
+export type AboutNumbersBlock = {
+  _type: "aboutNumbersBlock";
+  stats?: Array<{
+    value?: string;
+    suffix?: string;
+    label?: string;
+    _key: string;
+  }>;
+};
+
+export type AboutPillarsBlock = {
+  _type: "aboutPillarsBlock";
+  pillars?: Array<{
+    number?: string;
+    heading?: string;
+    body?: string;
+    _key: string;
+  }>;
+};
+
+export type AboutMissionBlock = {
+  _type: "aboutMissionBlock";
+  eyebrow?: string;
+  heading: string;
+  emphasis?: string;
+  body?: string;
+};
+
+export type AboutPageHeroBlock = {
+  _type: "aboutPageHeroBlock";
+  eyebrowLeft?: string;
+  eyebrowRight?: string;
+  heading: string;
+  emphasis?: string;
+  subheading?: string;
 };
 
 export type Settings = {
@@ -349,7 +678,82 @@ export type Page = {
       } & CallToAction)
     | ({
         _key: string;
+      } & AboutPageHeroBlock)
+    | ({
+        _key: string;
+      } & AboutMissionBlock)
+    | ({
+        _key: string;
+      } & AboutPillarsBlock)
+    | ({
+        _key: string;
+      } & AboutNumbersBlock)
+    | ({
+        _key: string;
+      } & AboutTeamBlock)
+    | ({
+        _key: string;
+      } & AboutTimelineBlock)
+    | ({
+        _key: string;
+      } & AboutCtaBlock)
+    | ({
+        _key: string;
+      } & ContactPageHeroBlock)
+    | ({
+        _key: string;
+      } & ContactStripBlock)
+    | ({
+        _key: string;
+      } & ContactFormBlock)
+    | ({
+        _key: string;
+      } & ContactFaqBlock)
+    | ({
+        _key: string;
+      } & ApplicationsPageHeroBlock)
+    | ({
+        _key: string;
+      } & ApplicationsIndustryBlock)
+    | ({
+        _key: string;
+      } & ApplicationsCatalogueBlock)
+    | ({
+        _key: string;
+      } & ApplicationsCtaBlock)
+    | ({
+        _key: string;
       } & HomeHeroBlock)
+    | ({
+        _key: string;
+      } & InnovationPageHeroBlock)
+    | ({
+        _key: string;
+      } & InnovationPipelineBlock)
+    | ({
+        _key: string;
+      } & InnovationClimateBlock)
+    | ({
+        _key: string;
+      } & InnovationGoalsBlock)
+    | ({
+        _key: string;
+      } & TechnologyPageHeroBlock)
+    | ({
+        _key: string;
+      } & TechnologySpecStripBlock)
+    | ({
+        _key: string;
+      } & TechnologyCompareBlock)
+    | ({
+        _key: string;
+      } & TechnologyFormulaBlock)
+    | ({
+        _key: string;
+      } & TechnologyDetailBlock)
+    | ({
+        _key: string;
+      } & TechnologyCtaBlock)
     | ({
         _key: string;
       } & ProblemLoopBlock)
@@ -601,10 +1005,24 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | TransitionCtaBlock
+  | TechnologyCtaBlock
+  | TechnologyDetailBlock
+  | TechnologyFormulaBlock
+  | TechnologyCompareBlock
+  | TechnologySpecStripBlock
+  | TechnologyPageHeroBlock
   | ScienceStatsBlock
   | ApplicationsGlanceBlock
   | ProblemLoopBlock
+  | InnovationGoalsBlock
+  | InnovationClimateBlock
+  | InnovationPipelineBlock
+  | InnovationPageHeroBlock
   | HomeHeroBlock
+  | ApplicationsCtaBlock
+  | ApplicationsCatalogueBlock
+  | ApplicationsIndustryBlock
+  | ApplicationsPageHeroBlock
   | SanityImageAssetReference
   | CallToAction
   | Hero
@@ -614,6 +1032,17 @@ export type AllSanitySchemaTypes =
   | BlockContentTextOnly
   | BlockContent
   | Button
+  | ContactFaqBlock
+  | ContactFormBlock
+  | ContactStripBlock
+  | ContactPageHeroBlock
+  | AboutCtaBlock
+  | AboutTimelineBlock
+  | AboutTeamBlock
+  | AboutNumbersBlock
+  | AboutPillarsBlock
+  | AboutMissionBlock
+  | AboutPageHeroBlock
   | Settings
   | SanityImageCrop
   | SanityImageHotspot
@@ -702,7 +1131,7 @@ export type SettingsQueryResult = {
 
 // Source: sanity/lib/queries.ts
 // Variable: getPageQuery
-// Query: *[_type == 'page' && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "callToAction" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "hero" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "homeHeroBlock" => {        ...,        primaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        },        secondaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "applicationsGlanceBlock" => {        ...,        cards[]{          ...,          link {              ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }          }        }      },      _type == "transitionCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      }      // Add GROQ expansions for your custom block types here    }  }
+// Query: *[_type == 'page' && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "aboutPageHeroBlock" => {        ...      },      _type == "aboutMissionBlock" => {        ...      },      _type == "aboutPillarsBlock" => {        ...      },      _type == "aboutNumbersBlock" => {        ...      },      _type == "aboutTeamBlock" => {        ...      },      _type == "aboutTimelineBlock" => {        ...      },      _type == "aboutCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "contactPageHeroBlock" => {        ...      },      _type == "contactStripBlock" => {        ...      },      _type == "contactFormBlock" => {        ...      },      _type == "contactFaqBlock" => {        ...      },      _type == "applicationsPageHeroBlock" => {        ...      },      _type == "applicationsIndustryBlock" => {        ...      },      _type == "applicationsCatalogueBlock" => {        ...      },      _type == "applicationsCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "callToAction" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "hero" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "homeHeroBlock" => {        ...,        primaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        },        secondaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "innovationPageHeroBlock" => {        ...      },      _type == "innovationPipelineBlock" => {        ...      },      _type == "innovationClimateBlock" => {        ...      },      _type == "innovationGoalsBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "technologyPageHeroBlock" => {        ...      },      _type == "technologySpecStripBlock" => {        ...      },      _type == "technologyCompareBlock" => {        ...      },      _type == "technologyFormulaBlock" => {        ...      },      _type == "technologyDetailBlock" => {        ...      },      _type == "technologyCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "applicationsGlanceBlock" => {        ...,        cards[]{          ...,          link {              ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }          }        }      },      _type == "transitionCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      }      // Add GROQ expansions for your custom block types here    }  }
 export type GetPageQueryResult = {
   _id: string;
   _type: "page";
@@ -711,6 +1140,128 @@ export type GetPageQueryResult = {
   heading: string | null;
   subheading: string | null;
   pageBuilder: Array<
+    | {
+        _key: string;
+        _type: "aboutCtaBlock";
+        eyebrow?: string;
+        heading?: string;
+        emphasis?: string;
+        body?: string;
+        button: {
+          _type: "button";
+          buttonText?: string;
+          link: {
+            _type: "link";
+            linkType?: "contact" | "href" | "page" | "post";
+            href?: string;
+            page: string | null;
+            post: string | null;
+            openInNewTab?: boolean;
+          } | null;
+        } | null;
+      }
+    | {
+        _key: string;
+        _type: "aboutMissionBlock";
+        eyebrow?: string;
+        heading: string;
+        emphasis?: string;
+        body?: string;
+      }
+    | {
+        _key: string;
+        _type: "aboutNumbersBlock";
+        stats?: Array<{
+          value?: string;
+          suffix?: string;
+          label?: string;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "aboutPageHeroBlock";
+        eyebrowLeft?: string;
+        eyebrowRight?: string;
+        heading: string;
+        emphasis?: string;
+        subheading?: string;
+      }
+    | {
+        _key: string;
+        _type: "aboutPillarsBlock";
+        pillars?: Array<{
+          number?: string;
+          heading?: string;
+          body?: string;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "aboutTeamBlock";
+        eyebrow?: string;
+        heading?: string;
+        emphasis?: string;
+        members?: Array<{
+          label?: string;
+          name?: string;
+          role?: string;
+          tone?: "atmos" | "fiber" | "leaf" | "pulp";
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "aboutTimelineBlock";
+        eyebrow?: string;
+        heading?: string;
+        emphasis?: string;
+        events?: Array<{
+          year?: string;
+          title?: string;
+          body?: string;
+          dotTone?: "active" | "default" | "future";
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "applicationsCatalogueBlock";
+        eyebrow?: string;
+        heading?: string;
+        emphasis?: string;
+        columns?: Array<string>;
+        rows?: Array<{
+          code?: string;
+          material?: string;
+          form?: string;
+          tensile?: string;
+          thermal?: string;
+          endOfLife?: string;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "applicationsCtaBlock";
+        eyebrow?: string;
+        heading?: string;
+        emphasis?: string;
+        body?: string;
+        button: {
+          _type: "button";
+          buttonText?: string;
+          link: {
+            _type: "link";
+            linkType?: "contact" | "href" | "page" | "post";
+            href?: string;
+            page: string | null;
+            post: string | null;
+            openInNewTab?: boolean;
+          } | null;
+        } | null;
+      }
     | {
         _key: string;
         _type: "applicationsGlanceBlock";
@@ -733,6 +1284,35 @@ export type GetPageQueryResult = {
           } | null;
           _key: string;
         }> | null;
+      }
+    | {
+        _key: string;
+        _type: "applicationsIndustryBlock";
+        industries?: Array<{
+          number?: string;
+          heading?: string;
+          body?: string;
+          label?: string;
+          corner?: string;
+          tone?: "atmos" | "fiber" | "leaf" | "pulp";
+          size?: "default" | "tall" | "wide";
+          reverse?: boolean;
+          specs?: Array<{
+            label?: string;
+            value?: string;
+            _key: string;
+          }>;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "applicationsPageHeroBlock";
+        eyebrowLeft?: string;
+        eyebrowRight?: string;
+        heading: string;
+        emphasis?: string;
+        subheading?: string;
       }
     | {
         _key: string;
@@ -762,6 +1342,61 @@ export type GetPageQueryResult = {
         };
         theme?: "dark" | "light";
         contentAlignment?: "contentFirst" | "imageFirst";
+      }
+    | {
+        _key: string;
+        _type: "contactFaqBlock";
+        eyebrow?: string;
+        heading?: string;
+        items?: Array<{
+          question?: string;
+          answer?: string;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "contactFormBlock";
+        eyebrow?: string;
+        heading?: string;
+        emphasis?: string;
+        whoHeading?: string;
+        whoDescription?: string;
+        whatHeading?: string;
+        whatDescription?: string;
+        challengeHeading?: string;
+        challengeDescription?: string;
+        reviewHeading?: string;
+        reviewDescription?: string;
+        steps?: Array<{
+          label?: string;
+          _key: string;
+        }>;
+        industries?: Array<string>;
+        volumes?: Array<string>;
+        timingOptions?: Array<string>;
+        challengePlaceholder?: string;
+        sampleLabel?: string;
+        successBody?: string;
+      }
+    | {
+        _key: string;
+        _type: "contactPageHeroBlock";
+        eyebrowLeft?: string;
+        eyebrowRight?: string;
+        heading: string;
+        emphasis?: string;
+        subheading?: string;
+      }
+    | {
+        _key: string;
+        _type: "contactStripBlock";
+        cards?: Array<{
+          eyebrow?: string;
+          value?: string;
+          note?: string;
+          _key: string;
+        }>;
       }
     | {
         _key: string;
@@ -834,6 +1469,70 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string;
+        _type: "innovationClimateBlock";
+        cards?: Array<{
+          number?: string;
+          heading?: string;
+          body?: string;
+          label?: string;
+          corner?: string;
+          tone?: "atmos" | "fiber" | "leaf" | "pulp";
+          reverse?: boolean;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "innovationGoalsBlock";
+        eyebrow?: string;
+        heading: string;
+        subheading?: string;
+        rows?: Array<{
+          year?: string;
+          width?: string;
+          value?: string;
+          tone?: "negative" | "positive" | "zero";
+          _key: string;
+        }>;
+        button: {
+          _type: "button";
+          buttonText?: string;
+          link: {
+            _type: "link";
+            linkType?: "contact" | "href" | "page" | "post";
+            href?: string;
+            page: string | null;
+            post: string | null;
+            openInNewTab?: boolean;
+          } | null;
+        } | null;
+      }
+    | {
+        _key: string;
+        _type: "innovationPageHeroBlock";
+        eyebrowLeft?: string;
+        eyebrowRight?: string;
+        heading: string;
+        emphasis?: string;
+        subheading?: string;
+      }
+    | {
+        _key: string;
+        _type: "innovationPipelineBlock";
+        labelLeft?: string;
+        labelRight?: string;
+        programs?: Array<{
+          code?: string;
+          title?: string;
+          description?: string;
+          stage?: string;
+          stageTone?: "lab" | "pilot" | "scale";
+          progress?: number;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
         _type: "problemLoopBlock";
         sectionLabel?: string;
         sectionLabelSecondary?: string;
@@ -864,6 +1563,109 @@ export type GetPageQueryResult = {
         certifications?: Array<{
           title?: string;
           detail?: string;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "technologyCompareBlock";
+        eyebrow?: string;
+        heading?: string;
+        footerRight?: string;
+        bioMaterials?: Array<{
+          name?: string;
+          sub?: string;
+          feedstock?: string;
+          tensile?: number;
+          tensileMax?: number;
+          thermal?: number;
+          thermalMax?: number;
+          barrier?: number;
+          biocontent?: number;
+          co2?: number;
+          eol?: string;
+          eolLabel?: string;
+          _key: string;
+        }>;
+        petroleumMaterials?: Array<{
+          name?: string;
+          sub?: string;
+          feedstock?: string;
+          tensile?: number;
+          tensileMax?: number;
+          thermal?: number;
+          thermalMax?: number;
+          barrier?: number;
+          biocontent?: number;
+          co2?: number;
+          eol?: string;
+          eolLabel?: string;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "technologyCtaBlock";
+        eyebrow?: string;
+        heading?: string;
+        emphasis?: string;
+        body?: string;
+        button: {
+          _type: "button";
+          buttonText?: string;
+          link: {
+            _type: "link";
+            linkType?: "contact" | "href" | "page" | "post";
+            href?: string;
+            page: string | null;
+            post: string | null;
+            openInNewTab?: boolean;
+          } | null;
+        } | null;
+      }
+    | {
+        _key: string;
+        _type: "technologyDetailBlock";
+        cards?: Array<{
+          number?: string;
+          heading?: string;
+          body?: string;
+          label?: string;
+          corner?: string;
+          tone?: "atmos" | "fiber" | "leaf" | "pulp";
+          size?: "default" | "tall" | "wide";
+          reverse?: boolean;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "technologyFormulaBlock";
+        eyebrow?: string;
+        headingPrefix?: string;
+        highlight?: string;
+        headingSuffix?: string;
+        equationLeft?: string;
+        equationRight?: string;
+        note?: string;
+      }
+    | {
+        _key: string;
+        _type: "technologyPageHeroBlock";
+        eyebrowLeft?: string;
+        eyebrowRight?: string;
+        heading: string;
+        emphasis?: string;
+        subheading?: string;
+      }
+    | {
+        _key: string;
+        _type: "technologySpecStripBlock";
+        specs?: Array<{
+          eyebrow?: string;
+          value?: string;
+          suffix?: string;
+          description?: string;
           _key: string;
         }>;
       }
@@ -904,7 +1706,7 @@ import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     '\n  *[_type == "settings"][0]{\n    ...,\n    footerButton {\n      ...,\n      link {\n        ...,\n        "page": page->slug.current,\n        "post": post->slug.current\n      }\n    }\n  }\n': SettingsQueryResult;
-    '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "callToAction" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "homeHeroBlock" => {\n        ...,\n        primaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        },\n        secondaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "applicationsGlanceBlock" => {\n        ...,\n        cards[]{\n          ...,\n          link {\n            \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n          }\n        }\n      },\n      _type == "transitionCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      }\n      // Add GROQ expansions for your custom block types here\n    }\n  }\n': GetPageQueryResult;
+    '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "aboutPageHeroBlock" => {\n        ...\n      },\n      _type == "aboutMissionBlock" => {\n        ...\n      },\n      _type == "aboutPillarsBlock" => {\n        ...\n      },\n      _type == "aboutNumbersBlock" => {\n        ...\n      },\n      _type == "aboutTeamBlock" => {\n        ...\n      },\n      _type == "aboutTimelineBlock" => {\n        ...\n      },\n      _type == "aboutCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "contactPageHeroBlock" => {\n        ...\n      },\n      _type == "contactStripBlock" => {\n        ...\n      },\n      _type == "contactFormBlock" => {\n        ...\n      },\n      _type == "contactFaqBlock" => {\n        ...\n      },\n      _type == "applicationsPageHeroBlock" => {\n        ...\n      },\n      _type == "applicationsIndustryBlock" => {\n        ...\n      },\n      _type == "applicationsCatalogueBlock" => {\n        ...\n      },\n      _type == "applicationsCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "callToAction" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "homeHeroBlock" => {\n        ...,\n        primaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        },\n        secondaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "innovationPageHeroBlock" => {\n        ...\n      },\n      _type == "innovationPipelineBlock" => {\n        ...\n      },\n      _type == "innovationClimateBlock" => {\n        ...\n      },\n      _type == "innovationGoalsBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "technologyPageHeroBlock" => {\n        ...\n      },\n      _type == "technologySpecStripBlock" => {\n        ...\n      },\n      _type == "technologyCompareBlock" => {\n        ...\n      },\n      _type == "technologyFormulaBlock" => {\n        ...\n      },\n      _type == "technologyDetailBlock" => {\n        ...\n      },\n      _type == "technologyCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "applicationsGlanceBlock" => {\n        ...,\n        cards[]{\n          ...,\n          link {\n            \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n          }\n        }\n      },\n      _type == "transitionCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      }\n      // Add GROQ expansions for your custom block types here\n    }\n  }\n': GetPageQueryResult;
     "\n  *[_type == 'page' && defined(slug.current)]{\n    \"slug\": slug.current\n  }\n": AllPagesQueryResult;
   }
 }

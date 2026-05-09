@@ -1,0 +1,165 @@
+'use client'
+
+import {useState} from 'react'
+
+import {ExtractPageBuilderType} from '@/sanity/lib/types'
+
+type TechnologyCompareBlockType = ExtractPageBuilderType<'technologyCompareBlock'>
+
+type Material = NonNullable<TechnologyCompareBlockType['bioMaterials']>[number]
+
+function MetricRow({label, value, pct, tone = 'bio'}: {label: string; value: string; pct: number; tone?: 'bio' | 'pet'}) {
+  return (
+    <div className="grid grid-cols-[1fr_auto] gap-2 text-[13px]">
+      <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-biopack-text-muted">{label}</span>
+      <span className="font-mono text-[13px] text-biopack-text-strong">{value}</span>
+      <div className="col-span-full mt-1 h-1 overflow-hidden rounded-[2px] bg-biopack-line">
+        <i
+          className={[
+            'block h-full rounded-[2px]',
+            tone === 'bio' ? 'bg-biopack-forest' : 'bg-biopack-text-muted',
+          ].join(' ')}
+          style={{width: `${pct}%`}}
+        />
+      </div>
+    </div>
+  )
+}
+
+function MaterialCard({material, tone}: {material: Material; tone: 'bio' | 'pet'}) {
+  const tensileMax = material.tensileMax || 50
+  const thermalMax = material.thermalMax || 200
+
+  return (
+    <div
+      className={[
+        'relative flex flex-col gap-4 overflow-hidden rounded-[6px] border p-6',
+        tone === 'bio'
+          ? 'border-[color:color-mix(in_oklch,var(--biopack-sage)_30%,var(--biopack-line))] bg-[color:color-mix(in_oklch,var(--biopack-sage)_8%,var(--biopack-bg))]'
+          : 'border-biopack-line bg-biopack-bg-muted',
+      ].join(' ')}
+    >
+      <div className="flex items-baseline justify-between gap-4 border-b border-biopack-line pb-4">
+        <div className="font-serif text-2xl leading-[1.1] tracking-[-0.01em] text-biopack-text-strong">
+          {material.name}
+          <small className="mt-1 block font-mono text-[10px] uppercase tracking-[0.18em] text-biopack-text-muted">
+            {material.sub}
+          </small>
+        </div>
+        <span
+          className={[
+            'rounded-full px-2 py-1 font-mono text-[10px] uppercase tracking-[0.15em]',
+            tone === 'bio' ? 'bg-biopack-forest text-biopack-bg' : 'bg-biopack-text-muted text-biopack-bg',
+          ].join(' ')}
+        >
+          {tone === 'bio' ? 'Bio-based' : 'Petroleum'}
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-[14px]">
+        <MetricRow label="Feedstock" value={material.feedstock || ''} pct={material.biocontent || 0} tone={tone} />
+        <MetricRow label="Tensile" value={`${material.tensile} MPa`} pct={((material.tensile || 0) / tensileMax) * 100} tone={tone} />
+        <MetricRow label="Thermal max" value={`${material.thermal} °C`} pct={((material.thermal || 0) / thermalMax) * 100} tone={tone} />
+        <MetricRow label="Barrier index" value={`${material.barrier}/100`} pct={material.barrier || 0} tone={tone} />
+        <MetricRow
+          label="Cradle-to-gate CO2e"
+          value={`${(material.co2 || 0) > 0 ? '+' : ''}${Number(material.co2 || 0).toFixed(1)} kg/kg`}
+          pct={Math.min(100, Math.abs(Number(material.co2 || 0)) * 30)}
+          tone={tone}
+        />
+      </div>
+
+      <div className="mt-auto flex flex-col gap-2 border-t border-biopack-line pt-4">
+        <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-biopack-text-muted">End of life</span>
+        <span className="font-serif text-[32px] leading-none tracking-[-0.015em] text-biopack-text-strong">{material.eol}</span>
+        <span className="text-[13px] tracking-[0.02em] text-biopack-text-body">{material.eolLabel}</span>
+      </div>
+    </div>
+  )
+}
+
+export default function TechnologyCompareBlock({block}: {block: TechnologyCompareBlockType}) {
+  const bioMaterials = block.bioMaterials || []
+  const petroleumMaterials = block.petroleumMaterials || []
+  const [bioId, setBioId] = useState(bioMaterials[0]?._key || '')
+  const [petroleumId, setPetroleumId] = useState(petroleumMaterials[0]?._key || '')
+
+  const bio = bioMaterials.find((material) => material._key === bioId) || bioMaterials[0]
+  const petroleum = petroleumMaterials.find((material) => material._key === petroleumId) || petroleumMaterials[0]
+
+  const co2Delta = petroleum && bio ? Number(petroleum.co2 || 0) - Number(bio.co2 || 0) : 0
+
+  return (
+    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text-strong">
+      <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr]">
+        {block.eyebrow ? (
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
+        ) : null}
+        <h2 className="max-w-[12ch] whitespace-pre-line font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text-strong">
+          {block.heading}
+        </h2>
+      </div>
+
+      <div className="grid gap-8 rounded-[6px] border border-biopack-line bg-biopack-bg p-8 lg:grid-cols-[280px_1fr]">
+        <div className="flex flex-col gap-3">
+          <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">Bio (BioPack)</h4>
+          <div className="overflow-hidden rounded-[6px] border border-biopack-line">
+            {bioMaterials.map((material, index) => {
+              const isActive = bio?._key === material._key
+              return (
+                <button
+                  key={material._key || `${material.name}-${index}`}
+                  type="button"
+                  onClick={() => setBioId(material._key || '')}
+                  className={[
+                    'grid w-full grid-cols-[28px_1fr_auto] items-center gap-[10px] border-b border-biopack-line px-4 py-[14px] text-left text-[13px] transition-colors last:border-b-0',
+                    isActive
+                      ? 'bg-biopack-forest text-biopack-bg'
+                      : 'bg-transparent text-biopack-text-body hover:bg-biopack-bg-muted hover:text-biopack-text-strong',
+                  ].join(' ')}
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] opacity-70">B-0{index + 1}</span>
+                  <span>{material.name}</span>
+                  <span className={isActive ? 'opacity-100' : 'opacity-0'} aria-hidden="true">→</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <h4 className="mb-2 mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">Petroleum baseline</h4>
+          <div className="overflow-hidden rounded-[6px] border border-biopack-line">
+            {petroleumMaterials.map((material, index) => {
+              const isActive = petroleum?._key === material._key
+              return (
+                <button
+                  key={material._key || `${material.name}-${index}`}
+                  type="button"
+                  onClick={() => setPetroleumId(material._key || '')}
+                  className={[
+                    'grid w-full grid-cols-[28px_1fr_auto] items-center gap-[10px] border-b border-biopack-line px-4 py-[14px] text-left text-[13px] transition-colors last:border-b-0',
+                    isActive
+                      ? 'bg-biopack-forest text-biopack-bg'
+                      : 'bg-transparent text-biopack-text-body hover:bg-biopack-bg-muted hover:text-biopack-text-strong',
+                  ].join(' ')}
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] opacity-70">P-0{index + 1}</span>
+                  <span>{material.name}</span>
+                  <span className={isActive ? 'opacity-100' : 'opacity-0'} aria-hidden="true">→</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          {bio ? <MaterialCard material={bio} tone="bio" /> : null}
+          {petroleum ? <MaterialCard material={petroleum} tone="pet" /> : null}
+          <div className="flex flex-col gap-2 border-t border-biopack-line pt-6 font-mono text-[11px] uppercase tracking-[0.1em] text-biopack-text-muted md:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+            <span>Delta CO2e / {co2Delta.toFixed(1)} kg/kg saved</span>
+            <span>{block.footerRight}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
