@@ -45,4 +45,7 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
+# Prototype source
+biopacking_claude_V3/
+
 .cssmap-continents

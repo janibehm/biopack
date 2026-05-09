@@ -2,13 +2,13 @@
   "name": "biopack",
   "private": true,
   "scripts": {
-    "prebuild": "sanity typegen generate",
+    "prebuild": "npm run sanity:typegen",
     "build": "next build",
     "dev": "concurrently \"next dev\" \"npm run studio:dev\" --names next,sanity --prefix-colors blue,magenta",
     "studio:dev": "npm --prefix studio run dev",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "sanity:typegen": "sanity schema extract --enforce-required-fields --path ../sanity.schema.json && sanity typegen generate",
+    "sanity:typegen": "cd studio && ../node_modules/.bin/sanity schemas extract --enforce-required-fields --workspace default --path ../sanity.schema.json && ../node_modules/.bin/sanity typegen generate --config-path ./sanity-typegen.json && cd .. && ./node_modules/.bin/sanity typegen generate --config-path ./sanity-typegen.json",
     "start": "next start",
     "type-check": "tsc --noEmit"
   },

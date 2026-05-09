@@ -45,7 +45,11 @@ export const page = defineType({
       of: [
         {type: 'hero'},
         {type: 'callToAction'},
-        // Add more block types here as you create them
+        {type: 'homeHeroBlock'},
+        {type: 'problemLoopBlock'},
+        {type: 'applicationsGlanceBlock'},
+        {type: 'scienceStatsBlock'},
+        {type: 'transitionCtaBlock'},
       ],
     }),
   ],

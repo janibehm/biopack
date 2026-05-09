@@ -21,11 +21,16 @@ const linkReference = /* groq */ `
   }
 `
 
-const linkFields = /* groq */ `
+const resolvedLinkFields = /* groq */ `
+  ...,
+  ${linkReference}
+`
+
+const buttonFields = /* groq */ `
+  ...,
   link {
-      ...,
-      ${linkReference}
-      }
+    ${resolvedLinkFields}
+  }
 `
 
 export const getPageQuery = defineQuery(`
@@ -41,15 +46,37 @@ export const getPageQuery = defineQuery(`
       _type == "callToAction" => {
         ...,
         button {
-          ...,
-          ${linkFields}
+          ${buttonFields}
         }
       },
       _type == "hero" => {
         ...,
         button {
+          ${buttonFields}
+        }
+      },
+      _type == "homeHeroBlock" => {
+        ...,
+        primaryButton {
+          ${buttonFields}
+        },
+        secondaryButton {
+          ${buttonFields}
+        }
+      },
+      _type == "applicationsGlanceBlock" => {
+        ...,
+        cards[]{
           ...,
-          ${linkFields}
+          link {
+            ${resolvedLinkFields}
+          }
+        }
+      },
+      _type == "transitionCtaBlock" => {
+        ...,
+        button {
+          ${buttonFields}
         }
       }
       // Add GROQ expansions for your custom block types here

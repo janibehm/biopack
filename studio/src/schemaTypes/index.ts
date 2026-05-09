@@ -6,7 +6,12 @@ import {link} from './objects/link'
 import {blockContent} from './objects/blockContent'
 import {blockContentTextOnly} from './objects/blockContentTextOnly'
 import button from './objects/button'
+import {applicationsGlanceBlock} from './objects/applications-glance-block'
 import {hero} from './objects/hero'
+import {homeHeroBlock} from './objects/home-hero-block'
+import {problemLoopBlock} from './objects/problem-loop-block'
+import {scienceStatsBlock} from './objects/science-stats-block'
+import {transitionCtaBlock} from './objects/transition-cta-block'
 import {callToAction} from './objects/callToAction'
 
 // Export an array of all the schema types
@@ -26,5 +31,10 @@ export const schemaTypes = [
   link,
   hero,
   callToAction,
+  homeHeroBlock,
+  problemLoopBlock,
+  applicationsGlanceBlock,
+  scienceStatsBlock,
+  transitionCtaBlock,
   // Add your custom block schemas here
 ]

@@ -1,5 +1,10 @@
 import React from 'react'
 
+import ApplicationsGlanceBlock from '@/app/blocks/applications-glance-block'
+import HomeHeroBlock from '@/app/blocks/home-hero-block'
+import ProblemLoopBlock from '@/app/blocks/problem-loop-block'
+import ScienceStatsBlock from '@/app/blocks/science-stats-block'
+import TransitionCtaBlock from '@/app/blocks/transition-cta-block'
 import {dataAttr} from '@/sanity/lib/utils'
 import {PageBuilderSection} from '@/sanity/lib/types'
 
@@ -22,7 +27,11 @@ type BlocksType = {
  *   hero: HeroBlock,
  */
 const Blocks = {
-  // Add your block components here
+  applicationsGlanceBlock: ApplicationsGlanceBlock,
+  homeHeroBlock: HomeHeroBlock,
+  problemLoopBlock: ProblemLoopBlock,
+  scienceStatsBlock: ScienceStatsBlock,
+  transitionCtaBlock: TransitionCtaBlock,
 } as BlocksType
 
 /**

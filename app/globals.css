@@ -2,6 +2,60 @@
 
 @plugin "@tailwindcss/typography";
 
+@utility biopack-cta-gradient {
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--biopack-bg-soft) 82%, white 18%) 0%,
+    var(--biopack-bg-accent) 54%,
+    color-mix(in oklch, var(--biopack-bg-accent) 75%, var(--biopack-sage-soft) 25%) 100%
+  );
+}
+
+:root {
+  --biopack-bg: #f4f0e8;
+  --biopack-bg-soft: #fbf8f1;
+  --biopack-bg-muted: #efe9da;
+  --biopack-bg-accent: #dfe9d7;
+  --biopack-bg-panel: #f5f0e4;
+  --biopack-text: #1a1d18;
+  --biopack-text-strong: #15281f;
+  --biopack-text-body: #3d4138;
+  --biopack-text-muted: #6b6f63;
+  --biopack-text-soft: #556451;
+  --biopack-forest: #1f3a2e;
+  --biopack-forest-strong: #15281f;
+  --biopack-forest-soft: #36503f;
+  --biopack-sage: #7a8a5c;
+  --biopack-sage-soft: #9aaa7c;
+  --biopack-wheat: #c9a876;
+  --biopack-wheat-soft: #d9bc8e;
+  --biopack-line: #d4cdb9;
+  --biopack-line-strong: #c0b89f;
+  --biopack-white-rgb: 255 255 255;
+}
+
+[data-theme='dark'] {
+  --biopack-bg: #13160f;
+  --biopack-bg-soft: #1a1e16;
+  --biopack-bg-muted: #232820;
+  --biopack-bg-accent: #243024;
+  --biopack-bg-panel: #1f241c;
+  --biopack-text: #e8e3d6;
+  --biopack-text-strong: #f3eedf;
+  --biopack-text-body: #c4c0b3;
+  --biopack-text-muted: #8b8878;
+  --biopack-text-soft: #a6a28f;
+  --biopack-forest: #9aaa7c;
+  --biopack-forest-strong: #b4c293;
+  --biopack-forest-soft: #d1dcb7;
+  --biopack-sage: #7a8a5c;
+  --biopack-sage-soft: #9aaa7c;
+  --biopack-wheat: #d9bc8e;
+  --biopack-wheat-soft: #e8cda3;
+  --biopack-line: #2d3329;
+  --biopack-line-strong: #3d4438;
+}
+
 @layer base {
   html, body {
     overflow-x: hidden;
@@ -75,28 +129,48 @@
 @theme {
   --shadow-layer: 0 35px 60px -15px rgba(0, 0, 0, 0.3);
 
-  --color-primary: #5438FF;
-  --color-secondary: #8A33FF;
-  --color-tertiary: #FCB540;
-  --color-tertiary-dark: #654200;
-  --color-neutral: #1E0E67;
-  --color-bg: #EDEAF8;
-  --color-brand: #5438FF;
-  --color-brand-strong: #3A00E7;
-  --color-brand-accent: #7100E2;
-  --color-surface-soft: #F6F1FF;
-  --color-surface-soft-alt: #FCF8FF;
-  --color-surface-soft-hover: #F0EBFF;
-  --color-surface-soft-tint: #F1ECFF;
-  --color-surface-soft-emphasis: #D5CEFF;
-  --color-brand-contrast-soft: #E4DFFF;
-  --color-text-muted: #474557;
-  --color-badge-warm-bg: #FFDDB1;
-  --color-badge-warm-text: #291800;
+  --color-primary: var(--biopack-forest);
+  --color-secondary: var(--biopack-sage);
+  --color-tertiary: var(--biopack-wheat);
+  --color-tertiary-dark: var(--biopack-forest-strong);
+  --color-neutral: var(--biopack-text);
+  --color-bg: var(--biopack-bg);
+  --color-brand: var(--biopack-forest);
+  --color-brand-strong: var(--biopack-forest-strong);
+  --color-brand-accent: var(--biopack-sage-soft);
+  --color-surface-soft: var(--biopack-bg-soft);
+  --color-surface-soft-alt: var(--biopack-bg-panel);
+  --color-surface-soft-hover: var(--biopack-bg-muted);
+  --color-surface-soft-tint: var(--biopack-bg-accent);
+  --color-surface-soft-emphasis: var(--biopack-line);
+  --color-brand-contrast-soft: var(--biopack-wheat-soft);
+  --color-text-muted: var(--biopack-text-body);
+  --color-badge-warm-bg: var(--biopack-wheat-soft);
+  --color-badge-warm-text: var(--biopack-forest-strong);
   --color-state-danger: #BA1A1A;
-  --color-code-surface: #170361;
-  --color-code-surface-alt: #0F0431;
-  --color-code-text-accent: #C5C0FF;
+  --color-code-surface: var(--biopack-forest-strong);
+  --color-code-surface-alt: var(--biopack-text);
+  --color-code-text-accent: var(--biopack-wheat-soft);
+
+  --color-biopack-bg: var(--biopack-bg);
+  --color-biopack-bg-soft: var(--biopack-bg-soft);
+  --color-biopack-bg-muted: var(--biopack-bg-muted);
+  --color-biopack-bg-accent: var(--biopack-bg-accent);
+  --color-biopack-bg-panel: var(--biopack-bg-panel);
+  --color-biopack-text: var(--biopack-text);
+  --color-biopack-text-strong: var(--biopack-text-strong);
+  --color-biopack-text-body: var(--biopack-text-body);
+  --color-biopack-text-muted: var(--biopack-text-muted);
+  --color-biopack-text-soft: var(--biopack-text-soft);
+  --color-biopack-forest: var(--biopack-forest);
+  --color-biopack-forest-strong: var(--biopack-forest-strong);
+  --color-biopack-forest-soft: var(--biopack-forest-soft);
+  --color-biopack-sage: var(--biopack-sage);
+  --color-biopack-sage-soft: var(--biopack-sage-soft);
+  --color-biopack-wheat: var(--biopack-wheat);
+  --color-biopack-wheat-soft: var(--biopack-wheat-soft);
+  --color-biopack-line: var(--biopack-line);
+  --color-biopack-line-strong: var(--biopack-line-strong);
 
   --color-framework: #000;
   --color-black: #0b0b0b;
