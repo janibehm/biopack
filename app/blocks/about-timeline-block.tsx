@@ -1,6 +1,6 @@
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
-type AboutTimelineBlockType = ExtractPageBuilderType<'aboutTimelineBlock'>
+type AboutGrowthTimelineBlockType = ExtractPageBuilderType<'aboutGrowthTimelineBlock'>
 
 function renderHighlightedLine(text: string, emphasis?: string | null) {
   if (!emphasis) {
@@ -36,7 +36,7 @@ function renderMarkedText(text: string) {
   })
 }
 
-export default function AboutTimelineBlock({block}: {block: AboutTimelineBlockType}) {
+export default function AboutGrowthTimelineBlock({block}: {block: AboutGrowthTimelineBlockType}) {
   return (
     <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
       <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] min-[801px]:grid-cols-[1fr_2fr]">

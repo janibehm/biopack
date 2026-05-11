@@ -15,8 +15,8 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: ../sanity.schema.json
-export type TransitionCtaBlock = {
-  _type: "transitionCtaBlock";
+export type HomeSubscriptionCtaBlock = {
+  _type: "homeSubscriptionCtaBlock";
   eyebrow?: string;
   heading: string;
   emphasis?: string;
@@ -26,8 +26,8 @@ export type TransitionCtaBlock = {
   button?: Button;
 };
 
-export type TechnologyCtaBlock = {
-  _type: "technologyCtaBlock";
+export type RoastingSpecSheetsCtaBlock = {
+  _type: "roastingSpecSheetsCtaBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -35,8 +35,8 @@ export type TechnologyCtaBlock = {
   button?: Button;
 };
 
-export type TechnologyDetailBlock = {
-  _type: "technologyDetailBlock";
+export type RoastingProcessCardsBlock = {
+  _type: "roastingProcessCardsBlock";
   cards?: Array<{
     number?: string;
     heading?: string;
@@ -50,8 +50,8 @@ export type TechnologyDetailBlock = {
   }>;
 };
 
-export type TechnologyFormulaBlock = {
-  _type: "technologyFormulaBlock";
+export type RoastingMaillardWindowBlock = {
+  _type: "roastingMaillardWindowBlock";
   eyebrow?: string;
   headingPrefix?: string;
   highlight?: string;
@@ -61,8 +61,8 @@ export type TechnologyFormulaBlock = {
   note?: string;
 };
 
-export type TechnologyCompareBlock = {
-  _type: "technologyCompareBlock";
+export type RoastingComparisonToolBlock = {
+  _type: "roastingComparisonToolBlock";
   eyebrow?: string;
   heading?: string;
   footerRight?: string;
@@ -98,8 +98,8 @@ export type TechnologyCompareBlock = {
   }>;
 };
 
-export type TechnologySpecStripBlock = {
-  _type: "technologySpecStripBlock";
+export type RoastingMetricsStripBlock = {
+  _type: "roastingMetricsStripBlock";
   specs?: Array<{
     eyebrow?: string;
     value?: string;
@@ -109,8 +109,8 @@ export type TechnologySpecStripBlock = {
   }>;
 };
 
-export type TechnologyPageHeroBlock = {
-  _type: "technologyPageHeroBlock";
+export type RoastingHeroBlock = {
+  _type: "roastingHeroBlock";
   eyebrowLeft?: string;
   eyebrowRight?: string;
   heading: string;
@@ -118,8 +118,8 @@ export type TechnologyPageHeroBlock = {
   subheading?: string;
 };
 
-export type ScienceStatsBlock = {
-  _type: "scienceStatsBlock";
+export type HomeProofStatsBlock = {
+  _type: "homeProofStatsBlock";
   eyebrow?: string;
   heading: string;
   emphasis?: string;
@@ -137,8 +137,8 @@ export type ScienceStatsBlock = {
   }>;
 };
 
-export type ApplicationsGlanceBlock = {
-  _type: "applicationsGlanceBlock";
+export type HomeReleaseCardsBlock = {
+  _type: "homeReleaseCardsBlock";
   eyebrow?: string;
   heading: string;
   cards?: Array<{
@@ -153,8 +153,8 @@ export type ApplicationsGlanceBlock = {
   }>;
 };
 
-export type ProblemLoopBlock = {
-  _type: "problemLoopBlock";
+export type HomeValueLoopBlock = {
+  _type: "homeValueLoopBlock";
   sectionLabel?: string;
   sectionLabelSecondary?: string;
   eyebrow?: string;
@@ -169,8 +169,8 @@ export type ProblemLoopBlock = {
   }>;
 };
 
-export type InnovationGoalsBlock = {
-  _type: "innovationGoalsBlock";
+export type OriginsPriceTransparencyBlock = {
+  _type: "originsPriceTransparencyBlock";
   eyebrow?: string;
   heading: string;
   subheading?: string;
@@ -184,8 +184,8 @@ export type InnovationGoalsBlock = {
   button?: Button;
 };
 
-export type InnovationClimateBlock = {
-  _type: "innovationClimateBlock";
+export type OriginsStoryCardsBlock = {
+  _type: "originsStoryCardsBlock";
   cards?: Array<{
     number?: string;
     heading?: string;
@@ -198,8 +198,8 @@ export type InnovationClimateBlock = {
   }>;
 };
 
-export type InnovationPipelineBlock = {
-  _type: "innovationPipelineBlock";
+export type OriginsHarvestTrackerBlock = {
+  _type: "originsHarvestTrackerBlock";
   labelLeft?: string;
   labelRight?: string;
   programs?: Array<{
@@ -213,8 +213,8 @@ export type InnovationPipelineBlock = {
   }>;
 };
 
-export type InnovationPageHeroBlock = {
-  _type: "innovationPageHeroBlock";
+export type OriginsHeroBlock = {
+  _type: "originsHeroBlock";
   eyebrowLeft?: string;
   eyebrowRight?: string;
   heading: string;
@@ -241,8 +241,8 @@ export type HomeHeroBlock = {
   marqueeItems?: Array<string>;
 };
 
-export type ApplicationsCtaBlock = {
-  _type: "applicationsCtaBlock";
+export type CoffeesWholesaleSampleCtaBlock = {
+  _type: "coffeesWholesaleSampleCtaBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -250,8 +250,8 @@ export type ApplicationsCtaBlock = {
   button?: Button;
 };
 
-export type ApplicationsCatalogueBlock = {
-  _type: "applicationsCatalogueBlock";
+export type CoffeesBeanCatalogueBlock = {
+  _type: "coffeesBeanCatalogueBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -267,8 +267,8 @@ export type ApplicationsCatalogueBlock = {
   }>;
 };
 
-export type ApplicationsIndustryBlock = {
-  _type: "applicationsIndustryBlock";
+export type CoffeesCategoriesBlock = {
+  _type: "coffeesCategoriesBlock";
   industries?: Array<{
     number?: string;
     heading?: string;
@@ -287,8 +287,8 @@ export type ApplicationsIndustryBlock = {
   }>;
 };
 
-export type ApplicationsPageHeroBlock = {
-  _type: "applicationsPageHeroBlock";
+export type CoffeesHeroBlock = {
+  _type: "coffeesHeroBlock";
   eyebrowLeft?: string;
   eyebrowRight?: string;
   heading: string;
@@ -417,8 +417,8 @@ export type Button = {
   link?: Link;
 };
 
-export type ContactFaqBlock = {
-  _type: "contactFaqBlock";
+export type ContactFaqAccordionBlock = {
+  _type: "contactFaqAccordionBlock";
   eyebrow?: string;
   heading?: string;
   items?: Array<{
@@ -428,8 +428,8 @@ export type ContactFaqBlock = {
   }>;
 };
 
-export type ContactFormBlock = {
-  _type: "contactFormBlock";
+export type ContactInquiryFormBlock = {
+  _type: "contactInquiryFormBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -453,8 +453,8 @@ export type ContactFormBlock = {
   successBody?: string;
 };
 
-export type ContactStripBlock = {
-  _type: "contactStripBlock";
+export type ContactDetailsStripBlock = {
+  _type: "contactDetailsStripBlock";
   cards?: Array<{
     eyebrow?: string;
     value?: string;
@@ -463,8 +463,8 @@ export type ContactStripBlock = {
   }>;
 };
 
-export type ContactPageHeroBlock = {
-  _type: "contactPageHeroBlock";
+export type ContactHeroBlock = {
+  _type: "contactHeroBlock";
   eyebrowLeft?: string;
   eyebrowRight?: string;
   heading: string;
@@ -472,8 +472,8 @@ export type ContactPageHeroBlock = {
   subheading?: string;
 };
 
-export type AboutCtaBlock = {
-  _type: "aboutCtaBlock";
+export type AboutCuppingCtaBlock = {
+  _type: "aboutCuppingCtaBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -481,8 +481,8 @@ export type AboutCtaBlock = {
   button?: Button;
 };
 
-export type AboutTimelineBlock = {
-  _type: "aboutTimelineBlock";
+export type AboutGrowthTimelineBlock = {
+  _type: "aboutGrowthTimelineBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -495,8 +495,8 @@ export type AboutTimelineBlock = {
   }>;
 };
 
-export type AboutTeamBlock = {
-  _type: "aboutTeamBlock";
+export type AboutRoasteryTeamBlock = {
+  _type: "aboutRoasteryTeamBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -509,8 +509,8 @@ export type AboutTeamBlock = {
   }>;
 };
 
-export type AboutNumbersBlock = {
-  _type: "aboutNumbersBlock";
+export type AboutStatsBlock = {
+  _type: "aboutStatsBlock";
   stats?: Array<{
     value?: string;
     suffix?: string;
@@ -519,8 +519,8 @@ export type AboutNumbersBlock = {
   }>;
 };
 
-export type AboutPillarsBlock = {
-  _type: "aboutPillarsBlock";
+export type AboutPrinciplesGridBlock = {
+  _type: "aboutPrinciplesGridBlock";
   pillars?: Array<{
     number?: string;
     heading?: string;
@@ -529,16 +529,16 @@ export type AboutPillarsBlock = {
   }>;
 };
 
-export type AboutMissionBlock = {
-  _type: "aboutMissionBlock";
+export type AboutMissionStatementBlock = {
+  _type: "aboutMissionStatementBlock";
   eyebrow?: string;
   heading: string;
   emphasis?: string;
   body?: string;
 };
 
-export type AboutPageHeroBlock = {
-  _type: "aboutPageHeroBlock";
+export type AboutHeroBlock = {
+  _type: "aboutHeroBlock";
   eyebrowLeft?: string;
   eyebrowRight?: string;
   heading: string;
@@ -678,94 +678,94 @@ export type Page = {
       } & CallToAction)
     | ({
         _key: string;
-      } & AboutPageHeroBlock)
+      } & AboutHeroBlock)
     | ({
         _key: string;
-      } & AboutMissionBlock)
+      } & AboutMissionStatementBlock)
     | ({
         _key: string;
-      } & AboutPillarsBlock)
+      } & AboutPrinciplesGridBlock)
     | ({
         _key: string;
-      } & AboutNumbersBlock)
+      } & AboutStatsBlock)
     | ({
         _key: string;
-      } & AboutTeamBlock)
+      } & AboutRoasteryTeamBlock)
     | ({
         _key: string;
-      } & AboutTimelineBlock)
+      } & AboutGrowthTimelineBlock)
     | ({
         _key: string;
-      } & AboutCtaBlock)
+      } & AboutCuppingCtaBlock)
     | ({
         _key: string;
-      } & ContactPageHeroBlock)
+      } & ContactHeroBlock)
     | ({
         _key: string;
-      } & ContactStripBlock)
+      } & ContactDetailsStripBlock)
     | ({
         _key: string;
-      } & ContactFormBlock)
+      } & ContactInquiryFormBlock)
     | ({
         _key: string;
-      } & ContactFaqBlock)
+      } & ContactFaqAccordionBlock)
     | ({
         _key: string;
-      } & ApplicationsPageHeroBlock)
+      } & CoffeesHeroBlock)
     | ({
         _key: string;
-      } & ApplicationsIndustryBlock)
+      } & CoffeesCategoriesBlock)
     | ({
         _key: string;
-      } & ApplicationsCatalogueBlock)
+      } & CoffeesBeanCatalogueBlock)
     | ({
         _key: string;
-      } & ApplicationsCtaBlock)
+      } & CoffeesWholesaleSampleCtaBlock)
     | ({
         _key: string;
       } & HomeHeroBlock)
     | ({
         _key: string;
-      } & InnovationPageHeroBlock)
+      } & OriginsHeroBlock)
     | ({
         _key: string;
-      } & InnovationPipelineBlock)
+      } & OriginsHarvestTrackerBlock)
     | ({
         _key: string;
-      } & InnovationClimateBlock)
+      } & OriginsStoryCardsBlock)
     | ({
         _key: string;
-      } & InnovationGoalsBlock)
+      } & OriginsPriceTransparencyBlock)
     | ({
         _key: string;
-      } & TechnologyPageHeroBlock)
+      } & RoastingHeroBlock)
     | ({
         _key: string;
-      } & TechnologySpecStripBlock)
+      } & RoastingMetricsStripBlock)
     | ({
         _key: string;
-      } & TechnologyCompareBlock)
+      } & RoastingComparisonToolBlock)
     | ({
         _key: string;
-      } & TechnologyFormulaBlock)
+      } & RoastingMaillardWindowBlock)
     | ({
         _key: string;
-      } & TechnologyDetailBlock)
+      } & RoastingProcessCardsBlock)
     | ({
         _key: string;
-      } & TechnologyCtaBlock)
+      } & RoastingSpecSheetsCtaBlock)
     | ({
         _key: string;
-      } & ProblemLoopBlock)
+      } & HomeValueLoopBlock)
     | ({
         _key: string;
-      } & ApplicationsGlanceBlock)
+      } & HomeReleaseCardsBlock)
     | ({
         _key: string;
-      } & ScienceStatsBlock)
+      } & HomeProofStatsBlock)
     | ({
         _key: string;
-      } & TransitionCtaBlock)
+      } & HomeSubscriptionCtaBlock)
   >;
 };
 
@@ -1004,25 +1004,25 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | TransitionCtaBlock
-  | TechnologyCtaBlock
-  | TechnologyDetailBlock
-  | TechnologyFormulaBlock
-  | TechnologyCompareBlock
-  | TechnologySpecStripBlock
-  | TechnologyPageHeroBlock
-  | ScienceStatsBlock
-  | ApplicationsGlanceBlock
-  | ProblemLoopBlock
-  | InnovationGoalsBlock
-  | InnovationClimateBlock
-  | InnovationPipelineBlock
-  | InnovationPageHeroBlock
+  | HomeSubscriptionCtaBlock
+  | RoastingSpecSheetsCtaBlock
+  | RoastingProcessCardsBlock
+  | RoastingMaillardWindowBlock
+  | RoastingComparisonToolBlock
+  | RoastingMetricsStripBlock
+  | RoastingHeroBlock
+  | HomeProofStatsBlock
+  | HomeReleaseCardsBlock
+  | HomeValueLoopBlock
+  | OriginsPriceTransparencyBlock
+  | OriginsStoryCardsBlock
+  | OriginsHarvestTrackerBlock
+  | OriginsHeroBlock
   | HomeHeroBlock
-  | ApplicationsCtaBlock
-  | ApplicationsCatalogueBlock
-  | ApplicationsIndustryBlock
-  | ApplicationsPageHeroBlock
+  | CoffeesWholesaleSampleCtaBlock
+  | CoffeesBeanCatalogueBlock
+  | CoffeesCategoriesBlock
+  | CoffeesHeroBlock
   | SanityImageAssetReference
   | CallToAction
   | Hero
@@ -1032,17 +1032,17 @@ export type AllSanitySchemaTypes =
   | BlockContentTextOnly
   | BlockContent
   | Button
-  | ContactFaqBlock
-  | ContactFormBlock
-  | ContactStripBlock
-  | ContactPageHeroBlock
-  | AboutCtaBlock
-  | AboutTimelineBlock
-  | AboutTeamBlock
-  | AboutNumbersBlock
-  | AboutPillarsBlock
-  | AboutMissionBlock
-  | AboutPageHeroBlock
+  | ContactFaqAccordionBlock
+  | ContactInquiryFormBlock
+  | ContactDetailsStripBlock
+  | ContactHeroBlock
+  | AboutCuppingCtaBlock
+  | AboutGrowthTimelineBlock
+  | AboutRoasteryTeamBlock
+  | AboutStatsBlock
+  | AboutPrinciplesGridBlock
+  | AboutMissionStatementBlock
+  | AboutHeroBlock
   | Settings
   | SanityImageCrop
   | SanityImageHotspot

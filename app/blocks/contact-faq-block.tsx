@@ -4,9 +4,9 @@ import {useState} from 'react'
 
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
-type ContactFaqBlockType = ExtractPageBuilderType<'contactFaqBlock'>
+type ContactFaqAccordionBlockType = ExtractPageBuilderType<'contactFaqAccordionBlock'>
 
-export default function ContactFaqBlock({block}: {block: ContactFaqBlockType}) {
+export default function ContactFaqAccordionBlock({block}: {block: ContactFaqAccordionBlockType}) {
   const [openIndex, setOpenIndex] = useState(0)
 
   return (

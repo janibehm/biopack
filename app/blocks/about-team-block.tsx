@@ -1,6 +1,6 @@
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
-type AboutTeamBlockType = ExtractPageBuilderType<'aboutTeamBlock'>
+type AboutRoasteryTeamBlockType = ExtractPageBuilderType<'aboutRoasteryTeamBlock'>
 
 const toneClasses: Record<string, string> = {
   atmos: 'bg-[radial-gradient(circle_at_30%_20%,var(--biopack-sage-soft)_0%,transparent_50%),radial-gradient(circle_at_80%_70%,var(--biopack-wheat)_0%,transparent_60%),radial-gradient(circle_at_50%_50%,var(--biopack-forest)_0%,var(--biopack-forest-soft)_80%)]',
@@ -29,7 +29,7 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
   )
 }
 
-export default function AboutTeamBlock({block}: {block: AboutTeamBlockType}) {
+export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTeamBlockType}) {
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
       <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] min-[801px]:grid-cols-[1fr_2fr]">

@@ -8,6 +8,25 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [new URL('https://cdn.sanity.io/**')],
   },
+  async redirects() {
+    return [
+      {
+        source: '/innovation',
+        destination: '/origins',
+        permanent: true,
+      },
+      {
+        source: '/technology',
+        destination: '/roasting',
+        permanent: true,
+      },
+      {
+        source: '/applications',
+        destination: '/coffees',
+        permanent: true,
+      },
+    ]
+  },
 }
 
 export default nextConfig

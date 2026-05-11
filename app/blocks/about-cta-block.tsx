@@ -1,7 +1,7 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
-type AboutCtaBlockType = ExtractPageBuilderType<'aboutCtaBlock'>
+type AboutCuppingCtaBlockType = ExtractPageBuilderType<'aboutCuppingCtaBlock'>
 
 function renderHighlightedLine(text: string, emphasis?: string | null) {
   if (!emphasis) {
@@ -23,7 +23,7 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
   )
 }
 
-export default function AboutCtaBlock({block}: {block: AboutCtaBlockType}) {
+export default function AboutCuppingCtaBlock({block}: {block: AboutCuppingCtaBlockType}) {
   return (
     <section className="relative w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)] text-biopack-text">
       <div className="absolute inset-y-[-10%] left-1/2 right-[-10%] z-0 opacity-45 bg-[radial-gradient(ellipse_at_60%_30%,var(--biopack-sage-soft)_0%,transparent_50%),linear-gradient(180deg,var(--biopack-sage)_0%,var(--biopack-forest)_100%)]" />

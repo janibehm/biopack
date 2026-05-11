@@ -1,8 +1,8 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
-export const contactFormBlock = defineType({
-  name: 'contactFormBlock',
-  title: 'Contact Form Block',
+export const contactInquiryFormBlock = defineType({
+  name: 'contactInquiryFormBlock',
+  title: 'Inquiry Form',
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Drop us a message'}),

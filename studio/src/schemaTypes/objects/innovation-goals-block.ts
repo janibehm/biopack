@@ -1,8 +1,8 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
-export const innovationGoalsBlock = defineType({
-  name: 'innovationGoalsBlock',
-  title: 'Innovation Goals Block',
+export const originsPriceTransparencyBlock = defineType({
+  name: 'originsPriceTransparencyBlock',
+  title: 'Price Transparency Graph',
   type: 'object',
   fields: [
     defineField({

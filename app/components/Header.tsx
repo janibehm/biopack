@@ -6,9 +6,9 @@ import {usePathname} from 'next/navigation'
 
 const navLinks = [
   {label: 'Home', href: '/'},
-  {label: 'Origins', href: '/innovation'},
-  {label: 'Roasting', href: '/technology'},
-  {label: 'Coffees', href: '/applications'},
+  {label: 'Origins', href: '/origins'},
+  {label: 'Roasting', href: '/roasting'},
+  {label: 'Coffees', href: '/coffees'},
   {label: 'About', href: '/about'},
   {label: 'Contact', href: '/contact'},
 ]

@@ -1,6 +1,6 @@
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
-type ContactPageHeroBlockType = ExtractPageBuilderType<'contactPageHeroBlock'>
+type ContactHeroBlockType = ExtractPageBuilderType<'contactHeroBlock'>
 
 function renderHighlightedLine(text: string, emphasis?: string | null) {
   if (!emphasis) {
@@ -36,7 +36,7 @@ function renderMarkedText(text: string) {
   })
 }
 
-export default function ContactPageHeroBlock({block}: {block: ContactPageHeroBlockType}) {
+export default function ContactHeroBlock({block}: {block: ContactHeroBlockType}) {
   return (
     <section className="w-full overflow-hidden border-b border-biopack-line bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-16 pt-[112px] text-biopack-text">
       <div className="mb-[clamp(36px,5vh,60px)] flex flex-wrap items-center justify-between gap-3 border-b border-biopack-line pb-[20px] font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">

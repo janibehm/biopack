@@ -43,52 +43,52 @@ export const getPageQuery = defineQuery(`
     subheading,
     "pageBuilder": pageBuilder[]{
       ...,
-      _type == "aboutPageHeroBlock" => {
+      _type == "aboutHeroBlock" => {
         ...
       },
-      _type == "aboutMissionBlock" => {
+      _type == "aboutMissionStatementBlock" => {
         ...
       },
-      _type == "aboutPillarsBlock" => {
+      _type == "aboutPrinciplesGridBlock" => {
         ...
       },
-      _type == "aboutNumbersBlock" => {
+      _type == "aboutStatsBlock" => {
         ...
       },
-      _type == "aboutTeamBlock" => {
+      _type == "aboutRoasteryTeamBlock" => {
         ...
       },
-      _type == "aboutTimelineBlock" => {
+      _type == "aboutGrowthTimelineBlock" => {
         ...
       },
-      _type == "aboutCtaBlock" => {
+      _type == "aboutCuppingCtaBlock" => {
         ...,
         button {
           ${buttonFields}
         }
       },
-      _type == "contactPageHeroBlock" => {
+      _type == "contactHeroBlock" => {
         ...
       },
-      _type == "contactStripBlock" => {
+      _type == "contactDetailsStripBlock" => {
         ...
       },
-      _type == "contactFormBlock" => {
+      _type == "contactInquiryFormBlock" => {
         ...
       },
-      _type == "contactFaqBlock" => {
+      _type == "contactFaqAccordionBlock" => {
         ...
       },
-      _type == "applicationsPageHeroBlock" => {
+      _type == "coffeesHeroBlock" => {
         ...
       },
-      _type == "applicationsIndustryBlock" => {
+      _type == "coffeesCategoriesBlock" => {
         ...
       },
-      _type == "applicationsCatalogueBlock" => {
+      _type == "coffeesBeanCatalogueBlock" => {
         ...
       },
-      _type == "applicationsCtaBlock" => {
+      _type == "coffeesWholesaleSampleCtaBlock" => {
         ...,
         button {
           ${buttonFields}
@@ -115,43 +115,43 @@ export const getPageQuery = defineQuery(`
           ${buttonFields}
         }
       },
-      _type == "innovationPageHeroBlock" => {
+      _type == "originsHeroBlock" => {
         ...
       },
-      _type == "innovationPipelineBlock" => {
+      _type == "originsHarvestTrackerBlock" => {
         ...
       },
-      _type == "innovationClimateBlock" => {
+      _type == "originsStoryCardsBlock" => {
         ...
       },
-      _type == "innovationGoalsBlock" => {
+      _type == "originsPriceTransparencyBlock" => {
         ...,
         button {
           ${buttonFields}
         }
       },
-      _type == "technologyPageHeroBlock" => {
+      _type == "roastingHeroBlock" => {
         ...
       },
-      _type == "technologySpecStripBlock" => {
+      _type == "roastingMetricsStripBlock" => {
         ...
       },
-      _type == "technologyCompareBlock" => {
+      _type == "roastingComparisonToolBlock" => {
         ...
       },
-      _type == "technologyFormulaBlock" => {
+      _type == "roastingMaillardWindowBlock" => {
         ...
       },
-      _type == "technologyDetailBlock" => {
+      _type == "roastingProcessCardsBlock" => {
         ...
       },
-      _type == "technologyCtaBlock" => {
+      _type == "roastingSpecSheetsCtaBlock" => {
         ...,
         button {
           ${buttonFields}
         }
       },
-      _type == "applicationsGlanceBlock" => {
+      _type == "homeReleaseCardsBlock" => {
         ...,
         cards[]{
           ...,
@@ -160,7 +160,7 @@ export const getPageQuery = defineQuery(`
           }
         }
       },
-      _type == "transitionCtaBlock" => {
+      _type == "homeSubscriptionCtaBlock" => {
         ...,
         button {
           ${buttonFields}

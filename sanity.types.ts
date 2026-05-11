@@ -15,8 +15,8 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: sanity.schema.json
-export type TransitionCtaBlock = {
-  _type: "transitionCtaBlock";
+export type HomeSubscriptionCtaBlock = {
+  _type: "homeSubscriptionCtaBlock";
   eyebrow?: string;
   heading: string;
   emphasis?: string;
@@ -26,8 +26,8 @@ export type TransitionCtaBlock = {
   button?: Button;
 };
 
-export type TechnologyCtaBlock = {
-  _type: "technologyCtaBlock";
+export type RoastingSpecSheetsCtaBlock = {
+  _type: "roastingSpecSheetsCtaBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -35,8 +35,8 @@ export type TechnologyCtaBlock = {
   button?: Button;
 };
 
-export type TechnologyDetailBlock = {
-  _type: "technologyDetailBlock";
+export type RoastingProcessCardsBlock = {
+  _type: "roastingProcessCardsBlock";
   cards?: Array<{
     number?: string;
     heading?: string;
@@ -50,8 +50,8 @@ export type TechnologyDetailBlock = {
   }>;
 };
 
-export type TechnologyFormulaBlock = {
-  _type: "technologyFormulaBlock";
+export type RoastingMaillardWindowBlock = {
+  _type: "roastingMaillardWindowBlock";
   eyebrow?: string;
   headingPrefix?: string;
   highlight?: string;
@@ -61,8 +61,8 @@ export type TechnologyFormulaBlock = {
   note?: string;
 };
 
-export type TechnologyCompareBlock = {
-  _type: "technologyCompareBlock";
+export type RoastingComparisonToolBlock = {
+  _type: "roastingComparisonToolBlock";
   eyebrow?: string;
   heading?: string;
   footerRight?: string;
@@ -98,8 +98,8 @@ export type TechnologyCompareBlock = {
   }>;
 };
 
-export type TechnologySpecStripBlock = {
-  _type: "technologySpecStripBlock";
+export type RoastingMetricsStripBlock = {
+  _type: "roastingMetricsStripBlock";
   specs?: Array<{
     eyebrow?: string;
     value?: string;
@@ -109,8 +109,8 @@ export type TechnologySpecStripBlock = {
   }>;
 };
 
-export type TechnologyPageHeroBlock = {
-  _type: "technologyPageHeroBlock";
+export type RoastingHeroBlock = {
+  _type: "roastingHeroBlock";
   eyebrowLeft?: string;
   eyebrowRight?: string;
   heading: string;
@@ -118,8 +118,8 @@ export type TechnologyPageHeroBlock = {
   subheading?: string;
 };
 
-export type ScienceStatsBlock = {
-  _type: "scienceStatsBlock";
+export type HomeProofStatsBlock = {
+  _type: "homeProofStatsBlock";
   eyebrow?: string;
   heading: string;
   emphasis?: string;
@@ -137,8 +137,8 @@ export type ScienceStatsBlock = {
   }>;
 };
 
-export type ApplicationsGlanceBlock = {
-  _type: "applicationsGlanceBlock";
+export type HomeReleaseCardsBlock = {
+  _type: "homeReleaseCardsBlock";
   eyebrow?: string;
   heading: string;
   cards?: Array<{
@@ -153,8 +153,8 @@ export type ApplicationsGlanceBlock = {
   }>;
 };
 
-export type ProblemLoopBlock = {
-  _type: "problemLoopBlock";
+export type HomeValueLoopBlock = {
+  _type: "homeValueLoopBlock";
   sectionLabel?: string;
   sectionLabelSecondary?: string;
   eyebrow?: string;
@@ -169,8 +169,8 @@ export type ProblemLoopBlock = {
   }>;
 };
 
-export type InnovationGoalsBlock = {
-  _type: "innovationGoalsBlock";
+export type OriginsPriceTransparencyBlock = {
+  _type: "originsPriceTransparencyBlock";
   eyebrow?: string;
   heading: string;
   subheading?: string;
@@ -184,8 +184,8 @@ export type InnovationGoalsBlock = {
   button?: Button;
 };
 
-export type InnovationClimateBlock = {
-  _type: "innovationClimateBlock";
+export type OriginsStoryCardsBlock = {
+  _type: "originsStoryCardsBlock";
   cards?: Array<{
     number?: string;
     heading?: string;
@@ -198,8 +198,8 @@ export type InnovationClimateBlock = {
   }>;
 };
 
-export type InnovationPipelineBlock = {
-  _type: "innovationPipelineBlock";
+export type OriginsHarvestTrackerBlock = {
+  _type: "originsHarvestTrackerBlock";
   labelLeft?: string;
   labelRight?: string;
   programs?: Array<{
@@ -213,8 +213,8 @@ export type InnovationPipelineBlock = {
   }>;
 };
 
-export type InnovationPageHeroBlock = {
-  _type: "innovationPageHeroBlock";
+export type OriginsHeroBlock = {
+  _type: "originsHeroBlock";
   eyebrowLeft?: string;
   eyebrowRight?: string;
   heading: string;
@@ -241,8 +241,8 @@ export type HomeHeroBlock = {
   marqueeItems?: Array<string>;
 };
 
-export type ApplicationsCtaBlock = {
-  _type: "applicationsCtaBlock";
+export type CoffeesWholesaleSampleCtaBlock = {
+  _type: "coffeesWholesaleSampleCtaBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -250,8 +250,8 @@ export type ApplicationsCtaBlock = {
   button?: Button;
 };
 
-export type ApplicationsCatalogueBlock = {
-  _type: "applicationsCatalogueBlock";
+export type CoffeesBeanCatalogueBlock = {
+  _type: "coffeesBeanCatalogueBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -267,8 +267,8 @@ export type ApplicationsCatalogueBlock = {
   }>;
 };
 
-export type ApplicationsIndustryBlock = {
-  _type: "applicationsIndustryBlock";
+export type CoffeesCategoriesBlock = {
+  _type: "coffeesCategoriesBlock";
   industries?: Array<{
     number?: string;
     heading?: string;
@@ -287,8 +287,8 @@ export type ApplicationsIndustryBlock = {
   }>;
 };
 
-export type ApplicationsPageHeroBlock = {
-  _type: "applicationsPageHeroBlock";
+export type CoffeesHeroBlock = {
+  _type: "coffeesHeroBlock";
   eyebrowLeft?: string;
   eyebrowRight?: string;
   heading: string;
@@ -417,8 +417,8 @@ export type Button = {
   link?: Link;
 };
 
-export type ContactFaqBlock = {
-  _type: "contactFaqBlock";
+export type ContactFaqAccordionBlock = {
+  _type: "contactFaqAccordionBlock";
   eyebrow?: string;
   heading?: string;
   items?: Array<{
@@ -428,8 +428,8 @@ export type ContactFaqBlock = {
   }>;
 };
 
-export type ContactFormBlock = {
-  _type: "contactFormBlock";
+export type ContactInquiryFormBlock = {
+  _type: "contactInquiryFormBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -453,8 +453,8 @@ export type ContactFormBlock = {
   successBody?: string;
 };
 
-export type ContactStripBlock = {
-  _type: "contactStripBlock";
+export type ContactDetailsStripBlock = {
+  _type: "contactDetailsStripBlock";
   cards?: Array<{
     eyebrow?: string;
     value?: string;
@@ -463,8 +463,8 @@ export type ContactStripBlock = {
   }>;
 };
 
-export type ContactPageHeroBlock = {
-  _type: "contactPageHeroBlock";
+export type ContactHeroBlock = {
+  _type: "contactHeroBlock";
   eyebrowLeft?: string;
   eyebrowRight?: string;
   heading: string;
@@ -472,8 +472,8 @@ export type ContactPageHeroBlock = {
   subheading?: string;
 };
 
-export type AboutCtaBlock = {
-  _type: "aboutCtaBlock";
+export type AboutCuppingCtaBlock = {
+  _type: "aboutCuppingCtaBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -481,8 +481,8 @@ export type AboutCtaBlock = {
   button?: Button;
 };
 
-export type AboutTimelineBlock = {
-  _type: "aboutTimelineBlock";
+export type AboutGrowthTimelineBlock = {
+  _type: "aboutGrowthTimelineBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -495,8 +495,8 @@ export type AboutTimelineBlock = {
   }>;
 };
 
-export type AboutTeamBlock = {
-  _type: "aboutTeamBlock";
+export type AboutRoasteryTeamBlock = {
+  _type: "aboutRoasteryTeamBlock";
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
@@ -509,8 +509,8 @@ export type AboutTeamBlock = {
   }>;
 };
 
-export type AboutNumbersBlock = {
-  _type: "aboutNumbersBlock";
+export type AboutStatsBlock = {
+  _type: "aboutStatsBlock";
   stats?: Array<{
     value?: string;
     suffix?: string;
@@ -519,8 +519,8 @@ export type AboutNumbersBlock = {
   }>;
 };
 
-export type AboutPillarsBlock = {
-  _type: "aboutPillarsBlock";
+export type AboutPrinciplesGridBlock = {
+  _type: "aboutPrinciplesGridBlock";
   pillars?: Array<{
     number?: string;
     heading?: string;
@@ -529,16 +529,16 @@ export type AboutPillarsBlock = {
   }>;
 };
 
-export type AboutMissionBlock = {
-  _type: "aboutMissionBlock";
+export type AboutMissionStatementBlock = {
+  _type: "aboutMissionStatementBlock";
   eyebrow?: string;
   heading: string;
   emphasis?: string;
   body?: string;
 };
 
-export type AboutPageHeroBlock = {
-  _type: "aboutPageHeroBlock";
+export type AboutHeroBlock = {
+  _type: "aboutHeroBlock";
   eyebrowLeft?: string;
   eyebrowRight?: string;
   heading: string;
@@ -678,94 +678,94 @@ export type Page = {
       } & CallToAction)
     | ({
         _key: string;
-      } & AboutPageHeroBlock)
+      } & AboutHeroBlock)
     | ({
         _key: string;
-      } & AboutMissionBlock)
+      } & AboutMissionStatementBlock)
     | ({
         _key: string;
-      } & AboutPillarsBlock)
+      } & AboutPrinciplesGridBlock)
     | ({
         _key: string;
-      } & AboutNumbersBlock)
+      } & AboutStatsBlock)
     | ({
         _key: string;
-      } & AboutTeamBlock)
+      } & AboutRoasteryTeamBlock)
     | ({
         _key: string;
-      } & AboutTimelineBlock)
+      } & AboutGrowthTimelineBlock)
     | ({
         _key: string;
-      } & AboutCtaBlock)
+      } & AboutCuppingCtaBlock)
     | ({
         _key: string;
-      } & ContactPageHeroBlock)
+      } & ContactHeroBlock)
     | ({
         _key: string;
-      } & ContactStripBlock)
+      } & ContactDetailsStripBlock)
     | ({
         _key: string;
-      } & ContactFormBlock)
+      } & ContactInquiryFormBlock)
     | ({
         _key: string;
-      } & ContactFaqBlock)
+      } & ContactFaqAccordionBlock)
     | ({
         _key: string;
-      } & ApplicationsPageHeroBlock)
+      } & CoffeesHeroBlock)
     | ({
         _key: string;
-      } & ApplicationsIndustryBlock)
+      } & CoffeesCategoriesBlock)
     | ({
         _key: string;
-      } & ApplicationsCatalogueBlock)
+      } & CoffeesBeanCatalogueBlock)
     | ({
         _key: string;
-      } & ApplicationsCtaBlock)
+      } & CoffeesWholesaleSampleCtaBlock)
     | ({
         _key: string;
       } & HomeHeroBlock)
     | ({
         _key: string;
-      } & InnovationPageHeroBlock)
+      } & OriginsHeroBlock)
     | ({
         _key: string;
-      } & InnovationPipelineBlock)
+      } & OriginsHarvestTrackerBlock)
     | ({
         _key: string;
-      } & InnovationClimateBlock)
+      } & OriginsStoryCardsBlock)
     | ({
         _key: string;
-      } & InnovationGoalsBlock)
+      } & OriginsPriceTransparencyBlock)
     | ({
         _key: string;
-      } & TechnologyPageHeroBlock)
+      } & RoastingHeroBlock)
     | ({
         _key: string;
-      } & TechnologySpecStripBlock)
+      } & RoastingMetricsStripBlock)
     | ({
         _key: string;
-      } & TechnologyCompareBlock)
+      } & RoastingComparisonToolBlock)
     | ({
         _key: string;
-      } & TechnologyFormulaBlock)
+      } & RoastingMaillardWindowBlock)
     | ({
         _key: string;
-      } & TechnologyDetailBlock)
+      } & RoastingProcessCardsBlock)
     | ({
         _key: string;
-      } & TechnologyCtaBlock)
+      } & RoastingSpecSheetsCtaBlock)
     | ({
         _key: string;
-      } & ProblemLoopBlock)
+      } & HomeValueLoopBlock)
     | ({
         _key: string;
-      } & ApplicationsGlanceBlock)
+      } & HomeReleaseCardsBlock)
     | ({
         _key: string;
-      } & ScienceStatsBlock)
+      } & HomeProofStatsBlock)
     | ({
         _key: string;
-      } & TransitionCtaBlock)
+      } & HomeSubscriptionCtaBlock)
   >;
 };
 
@@ -1004,25 +1004,25 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | TransitionCtaBlock
-  | TechnologyCtaBlock
-  | TechnologyDetailBlock
-  | TechnologyFormulaBlock
-  | TechnologyCompareBlock
-  | TechnologySpecStripBlock
-  | TechnologyPageHeroBlock
-  | ScienceStatsBlock
-  | ApplicationsGlanceBlock
-  | ProblemLoopBlock
-  | InnovationGoalsBlock
-  | InnovationClimateBlock
-  | InnovationPipelineBlock
-  | InnovationPageHeroBlock
+  | HomeSubscriptionCtaBlock
+  | RoastingSpecSheetsCtaBlock
+  | RoastingProcessCardsBlock
+  | RoastingMaillardWindowBlock
+  | RoastingComparisonToolBlock
+  | RoastingMetricsStripBlock
+  | RoastingHeroBlock
+  | HomeProofStatsBlock
+  | HomeReleaseCardsBlock
+  | HomeValueLoopBlock
+  | OriginsPriceTransparencyBlock
+  | OriginsStoryCardsBlock
+  | OriginsHarvestTrackerBlock
+  | OriginsHeroBlock
   | HomeHeroBlock
-  | ApplicationsCtaBlock
-  | ApplicationsCatalogueBlock
-  | ApplicationsIndustryBlock
-  | ApplicationsPageHeroBlock
+  | CoffeesWholesaleSampleCtaBlock
+  | CoffeesBeanCatalogueBlock
+  | CoffeesCategoriesBlock
+  | CoffeesHeroBlock
   | SanityImageAssetReference
   | CallToAction
   | Hero
@@ -1032,17 +1032,17 @@ export type AllSanitySchemaTypes =
   | BlockContentTextOnly
   | BlockContent
   | Button
-  | ContactFaqBlock
-  | ContactFormBlock
-  | ContactStripBlock
-  | ContactPageHeroBlock
-  | AboutCtaBlock
-  | AboutTimelineBlock
-  | AboutTeamBlock
-  | AboutNumbersBlock
-  | AboutPillarsBlock
-  | AboutMissionBlock
-  | AboutPageHeroBlock
+  | ContactFaqAccordionBlock
+  | ContactInquiryFormBlock
+  | ContactDetailsStripBlock
+  | ContactHeroBlock
+  | AboutCuppingCtaBlock
+  | AboutGrowthTimelineBlock
+  | AboutRoasteryTeamBlock
+  | AboutStatsBlock
+  | AboutPrinciplesGridBlock
+  | AboutMissionStatementBlock
+  | AboutHeroBlock
   | Settings
   | SanityImageCrop
   | SanityImageHotspot
@@ -1131,7 +1131,7 @@ export type SettingsQueryResult = {
 
 // Source: sanity/lib/queries.ts
 // Variable: getPageQuery
-// Query: *[_type == 'page' && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "aboutPageHeroBlock" => {        ...      },      _type == "aboutMissionBlock" => {        ...      },      _type == "aboutPillarsBlock" => {        ...      },      _type == "aboutNumbersBlock" => {        ...      },      _type == "aboutTeamBlock" => {        ...      },      _type == "aboutTimelineBlock" => {        ...      },      _type == "aboutCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "contactPageHeroBlock" => {        ...      },      _type == "contactStripBlock" => {        ...      },      _type == "contactFormBlock" => {        ...      },      _type == "contactFaqBlock" => {        ...      },      _type == "applicationsPageHeroBlock" => {        ...      },      _type == "applicationsIndustryBlock" => {        ...      },      _type == "applicationsCatalogueBlock" => {        ...      },      _type == "applicationsCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "callToAction" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "hero" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "homeHeroBlock" => {        ...,        primaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        },        secondaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "innovationPageHeroBlock" => {        ...      },      _type == "innovationPipelineBlock" => {        ...      },      _type == "innovationClimateBlock" => {        ...      },      _type == "innovationGoalsBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "technologyPageHeroBlock" => {        ...      },      _type == "technologySpecStripBlock" => {        ...      },      _type == "technologyCompareBlock" => {        ...      },      _type == "technologyFormulaBlock" => {        ...      },      _type == "technologyDetailBlock" => {        ...      },      _type == "technologyCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "applicationsGlanceBlock" => {        ...,        cards[]{          ...,          link {              ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }          }        }      },      _type == "transitionCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      }      // Add GROQ expansions for your custom block types here    }  }
+// Query: *[_type == 'page' && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "aboutHeroBlock" => {        ...      },      _type == "aboutMissionStatementBlock" => {        ...      },      _type == "aboutPrinciplesGridBlock" => {        ...      },      _type == "aboutStatsBlock" => {        ...      },      _type == "aboutRoasteryTeamBlock" => {        ...      },      _type == "aboutGrowthTimelineBlock" => {        ...      },      _type == "aboutCuppingCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "contactHeroBlock" => {        ...      },      _type == "contactDetailsStripBlock" => {        ...      },      _type == "contactInquiryFormBlock" => {        ...      },      _type == "contactFaqAccordionBlock" => {        ...      },      _type == "coffeesHeroBlock" => {        ...      },      _type == "coffeesCategoriesBlock" => {        ...      },      _type == "coffeesBeanCatalogueBlock" => {        ...      },      _type == "coffeesWholesaleSampleCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "callToAction" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "hero" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "homeHeroBlock" => {        ...,        primaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        },        secondaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "originsHeroBlock" => {        ...      },      _type == "originsHarvestTrackerBlock" => {        ...      },      _type == "originsStoryCardsBlock" => {        ...      },      _type == "originsPriceTransparencyBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "roastingHeroBlock" => {        ...      },      _type == "roastingMetricsStripBlock" => {        ...      },      _type == "roastingComparisonToolBlock" => {        ...      },      _type == "roastingMaillardWindowBlock" => {        ...      },      _type == "roastingProcessCardsBlock" => {        ...      },      _type == "roastingSpecSheetsCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "homeReleaseCardsBlock" => {        ...,        cards[]{          ...,          link {              ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }          }        }      },      _type == "homeSubscriptionCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      }      // Add GROQ expansions for your custom block types here    }  }
 export type GetPageQueryResult = {
   _id: string;
   _type: "page";
@@ -1142,7 +1142,7 @@ export type GetPageQueryResult = {
   pageBuilder: Array<
     | {
         _key: string;
-        _type: "aboutCtaBlock";
+        _type: "aboutCuppingCtaBlock";
         eyebrow?: string;
         heading?: string;
         emphasis?: string;
@@ -1162,58 +1162,7 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string;
-        _type: "aboutMissionBlock";
-        eyebrow?: string;
-        heading: string;
-        emphasis?: string;
-        body?: string;
-      }
-    | {
-        _key: string;
-        _type: "aboutNumbersBlock";
-        stats?: Array<{
-          value?: string;
-          suffix?: string;
-          label?: string;
-          _key: string;
-        }>;
-      }
-    | {
-        _key: string;
-        _type: "aboutPageHeroBlock";
-        eyebrowLeft?: string;
-        eyebrowRight?: string;
-        heading: string;
-        emphasis?: string;
-        subheading?: string;
-      }
-    | {
-        _key: string;
-        _type: "aboutPillarsBlock";
-        pillars?: Array<{
-          number?: string;
-          heading?: string;
-          body?: string;
-          _key: string;
-        }>;
-      }
-    | {
-        _key: string;
-        _type: "aboutTeamBlock";
-        eyebrow?: string;
-        heading?: string;
-        emphasis?: string;
-        members?: Array<{
-          label?: string;
-          name?: string;
-          role?: string;
-          tone?: "atmos" | "fiber" | "leaf" | "pulp";
-          _key: string;
-        }>;
-      }
-    | {
-        _key: string;
-        _type: "aboutTimelineBlock";
+        _type: "aboutGrowthTimelineBlock";
         eyebrow?: string;
         heading?: string;
         emphasis?: string;
@@ -1227,92 +1176,54 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string;
-        _type: "applicationsCatalogueBlock";
-        eyebrow?: string;
-        heading?: string;
-        emphasis?: string;
-        columns?: Array<string>;
-        rows?: Array<{
-          code?: string;
-          material?: string;
-          form?: string;
-          tensile?: string;
-          thermal?: string;
-          endOfLife?: string;
-          _key: string;
-        }>;
-      }
-    | {
-        _key: string;
-        _type: "applicationsCtaBlock";
-        eyebrow?: string;
-        heading?: string;
-        emphasis?: string;
-        body?: string;
-        button: {
-          _type: "button";
-          buttonText?: string;
-          link: {
-            _type: "link";
-            linkType?: "contact" | "href" | "page" | "post";
-            href?: string;
-            page: string | null;
-            post: string | null;
-            openInNewTab?: boolean;
-          } | null;
-        } | null;
-      }
-    | {
-        _key: string;
-        _type: "applicationsGlanceBlock";
-        eyebrow?: string;
-        heading: string;
-        cards: Array<{
-          number?: string;
-          title?: string;
-          description?: string;
-          label?: string;
-          tone?: "fiber" | "leaf" | "pulp";
-          featured?: boolean;
-          link: {
-            _type: "link";
-            linkType?: "contact" | "href" | "page" | "post";
-            href?: string;
-            page: string | null;
-            post: string | null;
-            openInNewTab?: boolean;
-          } | null;
-          _key: string;
-        }> | null;
-      }
-    | {
-        _key: string;
-        _type: "applicationsIndustryBlock";
-        industries?: Array<{
-          number?: string;
-          heading?: string;
-          body?: string;
-          label?: string;
-          corner?: string;
-          tone?: "atmos" | "fiber" | "leaf" | "pulp";
-          size?: "default" | "tall" | "wide";
-          reverse?: boolean;
-          specs?: Array<{
-            label?: string;
-            value?: string;
-            _key: string;
-          }>;
-          _key: string;
-        }>;
-      }
-    | {
-        _key: string;
-        _type: "applicationsPageHeroBlock";
+        _type: "aboutHeroBlock";
         eyebrowLeft?: string;
         eyebrowRight?: string;
         heading: string;
         emphasis?: string;
         subheading?: string;
+      }
+    | {
+        _key: string;
+        _type: "aboutMissionStatementBlock";
+        eyebrow?: string;
+        heading: string;
+        emphasis?: string;
+        body?: string;
+      }
+    | {
+        _key: string;
+        _type: "aboutPrinciplesGridBlock";
+        pillars?: Array<{
+          number?: string;
+          heading?: string;
+          body?: string;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "aboutRoasteryTeamBlock";
+        eyebrow?: string;
+        heading?: string;
+        emphasis?: string;
+        members?: Array<{
+          label?: string;
+          name?: string;
+          role?: string;
+          tone?: "atmos" | "fiber" | "leaf" | "pulp";
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "aboutStatsBlock";
+        stats?: Array<{
+          value?: string;
+          suffix?: string;
+          label?: string;
+          _key: string;
+        }>;
       }
     | {
         _key: string;
@@ -1345,7 +1256,83 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string;
-        _type: "contactFaqBlock";
+        _type: "coffeesBeanCatalogueBlock";
+        eyebrow?: string;
+        heading?: string;
+        emphasis?: string;
+        columns?: Array<string>;
+        rows?: Array<{
+          code?: string;
+          material?: string;
+          form?: string;
+          tensile?: string;
+          thermal?: string;
+          endOfLife?: string;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "coffeesCategoriesBlock";
+        industries?: Array<{
+          number?: string;
+          heading?: string;
+          body?: string;
+          label?: string;
+          corner?: string;
+          tone?: "atmos" | "fiber" | "leaf" | "pulp";
+          size?: "default" | "tall" | "wide";
+          reverse?: boolean;
+          specs?: Array<{
+            label?: string;
+            value?: string;
+            _key: string;
+          }>;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "coffeesHeroBlock";
+        eyebrowLeft?: string;
+        eyebrowRight?: string;
+        heading: string;
+        emphasis?: string;
+        subheading?: string;
+      }
+    | {
+        _key: string;
+        _type: "coffeesWholesaleSampleCtaBlock";
+        eyebrow?: string;
+        heading?: string;
+        emphasis?: string;
+        body?: string;
+        button: {
+          _type: "button";
+          buttonText?: string;
+          link: {
+            _type: "link";
+            linkType?: "contact" | "href" | "page" | "post";
+            href?: string;
+            page: string | null;
+            post: string | null;
+            openInNewTab?: boolean;
+          } | null;
+        } | null;
+      }
+    | {
+        _key: string;
+        _type: "contactDetailsStripBlock";
+        cards?: Array<{
+          eyebrow?: string;
+          value?: string;
+          note?: string;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "contactFaqAccordionBlock";
         eyebrow?: string;
         heading?: string;
         items?: Array<{
@@ -1356,7 +1343,16 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string;
-        _type: "contactFormBlock";
+        _type: "contactHeroBlock";
+        eyebrowLeft?: string;
+        eyebrowRight?: string;
+        heading: string;
+        emphasis?: string;
+        subheading?: string;
+      }
+    | {
+        _key: string;
+        _type: "contactInquiryFormBlock";
         eyebrow?: string;
         heading?: string;
         emphasis?: string;
@@ -1378,25 +1374,6 @@ export type GetPageQueryResult = {
         challengePlaceholder?: string;
         sampleLabel?: string;
         successBody?: string;
-      }
-    | {
-        _key: string;
-        _type: "contactPageHeroBlock";
-        eyebrowLeft?: string;
-        eyebrowRight?: string;
-        heading: string;
-        emphasis?: string;
-        subheading?: string;
-      }
-    | {
-        _key: string;
-        _type: "contactStripBlock";
-        cards?: Array<{
-          eyebrow?: string;
-          value?: string;
-          note?: string;
-          _key: string;
-        }>;
       }
     | {
         _key: string;
@@ -1469,21 +1446,111 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string;
-        _type: "innovationClimateBlock";
-        cards?: Array<{
-          number?: string;
-          heading?: string;
-          body?: string;
+        _type: "homeProofStatsBlock";
+        eyebrow?: string;
+        heading: string;
+        emphasis?: string;
+        lede?: string;
+        stats?: Array<{
+          value?: string;
+          suffix?: string;
           label?: string;
-          corner?: string;
-          tone?: "atmos" | "fiber" | "leaf" | "pulp";
-          reverse?: boolean;
+          _key: string;
+        }>;
+        certifications?: Array<{
+          title?: string;
+          detail?: string;
           _key: string;
         }>;
       }
     | {
         _key: string;
-        _type: "innovationGoalsBlock";
+        _type: "homeReleaseCardsBlock";
+        eyebrow?: string;
+        heading: string;
+        cards: Array<{
+          number?: string;
+          title?: string;
+          description?: string;
+          label?: string;
+          tone?: "fiber" | "leaf" | "pulp";
+          featured?: boolean;
+          link: {
+            _type: "link";
+            linkType?: "contact" | "href" | "page" | "post";
+            href?: string;
+            page: string | null;
+            post: string | null;
+            openInNewTab?: boolean;
+          } | null;
+          _key: string;
+        }> | null;
+      }
+    | {
+        _key: string;
+        _type: "homeSubscriptionCtaBlock";
+        eyebrow?: string;
+        heading: string;
+        emphasis?: string;
+        statValue?: string;
+        statLabel?: string;
+        body?: string;
+        button: {
+          _type: "button";
+          buttonText?: string;
+          link: {
+            _type: "link";
+            linkType?: "contact" | "href" | "page" | "post";
+            href?: string;
+            page: string | null;
+            post: string | null;
+            openInNewTab?: boolean;
+          } | null;
+        } | null;
+      }
+    | {
+        _key: string;
+        _type: "homeValueLoopBlock";
+        sectionLabel?: string;
+        sectionLabelSecondary?: string;
+        eyebrow?: string;
+        heading: string;
+        emphasis?: string;
+        lede?: string;
+        body?: string;
+        steps?: Array<{
+          number?: string;
+          label?: string;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "originsHarvestTrackerBlock";
+        labelLeft?: string;
+        labelRight?: string;
+        programs?: Array<{
+          code?: string;
+          title?: string;
+          description?: string;
+          stage?: string;
+          stageTone?: "lab" | "pilot" | "scale";
+          progress?: number;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "originsHeroBlock";
+        eyebrowLeft?: string;
+        eyebrowRight?: string;
+        heading: string;
+        emphasis?: string;
+        subheading?: string;
+      }
+    | {
+        _key: string;
+        _type: "originsPriceTransparencyBlock";
         eyebrow?: string;
         heading: string;
         subheading?: string;
@@ -1509,66 +1576,21 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string;
-        _type: "innovationPageHeroBlock";
-        eyebrowLeft?: string;
-        eyebrowRight?: string;
-        heading: string;
-        emphasis?: string;
-        subheading?: string;
-      }
-    | {
-        _key: string;
-        _type: "innovationPipelineBlock";
-        labelLeft?: string;
-        labelRight?: string;
-        programs?: Array<{
-          code?: string;
-          title?: string;
-          description?: string;
-          stage?: string;
-          stageTone?: "lab" | "pilot" | "scale";
-          progress?: number;
-          _key: string;
-        }>;
-      }
-    | {
-        _key: string;
-        _type: "problemLoopBlock";
-        sectionLabel?: string;
-        sectionLabelSecondary?: string;
-        eyebrow?: string;
-        heading: string;
-        emphasis?: string;
-        lede?: string;
-        body?: string;
-        steps?: Array<{
+        _type: "originsStoryCardsBlock";
+        cards?: Array<{
           number?: string;
+          heading?: string;
+          body?: string;
           label?: string;
+          corner?: string;
+          tone?: "atmos" | "fiber" | "leaf" | "pulp";
+          reverse?: boolean;
           _key: string;
         }>;
       }
     | {
         _key: string;
-        _type: "scienceStatsBlock";
-        eyebrow?: string;
-        heading: string;
-        emphasis?: string;
-        lede?: string;
-        stats?: Array<{
-          value?: string;
-          suffix?: string;
-          label?: string;
-          _key: string;
-        }>;
-        certifications?: Array<{
-          title?: string;
-          detail?: string;
-          _key: string;
-        }>;
-      }
-    | {
-        _key: string;
-        _type: "technologyCompareBlock";
+        _type: "roastingComparisonToolBlock";
         eyebrow?: string;
         heading?: string;
         footerRight?: string;
@@ -1605,27 +1627,38 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string;
-        _type: "technologyCtaBlock";
-        eyebrow?: string;
-        heading?: string;
+        _type: "roastingHeroBlock";
+        eyebrowLeft?: string;
+        eyebrowRight?: string;
+        heading: string;
         emphasis?: string;
-        body?: string;
-        button: {
-          _type: "button";
-          buttonText?: string;
-          link: {
-            _type: "link";
-            linkType?: "contact" | "href" | "page" | "post";
-            href?: string;
-            page: string | null;
-            post: string | null;
-            openInNewTab?: boolean;
-          } | null;
-        } | null;
+        subheading?: string;
       }
     | {
         _key: string;
-        _type: "technologyDetailBlock";
+        _type: "roastingMaillardWindowBlock";
+        eyebrow?: string;
+        headingPrefix?: string;
+        highlight?: string;
+        headingSuffix?: string;
+        equationLeft?: string;
+        equationRight?: string;
+        note?: string;
+      }
+    | {
+        _key: string;
+        _type: "roastingMetricsStripBlock";
+        specs?: Array<{
+          eyebrow?: string;
+          value?: string;
+          suffix?: string;
+          description?: string;
+          _key: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "roastingProcessCardsBlock";
         cards?: Array<{
           number?: string;
           heading?: string;
@@ -1640,43 +1673,10 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string;
-        _type: "technologyFormulaBlock";
+        _type: "roastingSpecSheetsCtaBlock";
         eyebrow?: string;
-        headingPrefix?: string;
-        highlight?: string;
-        headingSuffix?: string;
-        equationLeft?: string;
-        equationRight?: string;
-        note?: string;
-      }
-    | {
-        _key: string;
-        _type: "technologyPageHeroBlock";
-        eyebrowLeft?: string;
-        eyebrowRight?: string;
-        heading: string;
+        heading?: string;
         emphasis?: string;
-        subheading?: string;
-      }
-    | {
-        _key: string;
-        _type: "technologySpecStripBlock";
-        specs?: Array<{
-          eyebrow?: string;
-          value?: string;
-          suffix?: string;
-          description?: string;
-          _key: string;
-        }>;
-      }
-    | {
-        _key: string;
-        _type: "transitionCtaBlock";
-        eyebrow?: string;
-        heading: string;
-        emphasis?: string;
-        statValue?: string;
-        statLabel?: string;
         body?: string;
         button: {
           _type: "button";
@@ -1706,7 +1706,7 @@ import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     '\n  *[_type == "settings"][0]{\n    ...,\n    footerButton {\n      ...,\n      link {\n        ...,\n        "page": page->slug.current,\n        "post": post->slug.current\n      }\n    }\n  }\n': SettingsQueryResult;
-    '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "aboutPageHeroBlock" => {\n        ...\n      },\n      _type == "aboutMissionBlock" => {\n        ...\n      },\n      _type == "aboutPillarsBlock" => {\n        ...\n      },\n      _type == "aboutNumbersBlock" => {\n        ...\n      },\n      _type == "aboutTeamBlock" => {\n        ...\n      },\n      _type == "aboutTimelineBlock" => {\n        ...\n      },\n      _type == "aboutCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "contactPageHeroBlock" => {\n        ...\n      },\n      _type == "contactStripBlock" => {\n        ...\n      },\n      _type == "contactFormBlock" => {\n        ...\n      },\n      _type == "contactFaqBlock" => {\n        ...\n      },\n      _type == "applicationsPageHeroBlock" => {\n        ...\n      },\n      _type == "applicationsIndustryBlock" => {\n        ...\n      },\n      _type == "applicationsCatalogueBlock" => {\n        ...\n      },\n      _type == "applicationsCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "callToAction" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "homeHeroBlock" => {\n        ...,\n        primaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        },\n        secondaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "innovationPageHeroBlock" => {\n        ...\n      },\n      _type == "innovationPipelineBlock" => {\n        ...\n      },\n      _type == "innovationClimateBlock" => {\n        ...\n      },\n      _type == "innovationGoalsBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "technologyPageHeroBlock" => {\n        ...\n      },\n      _type == "technologySpecStripBlock" => {\n        ...\n      },\n      _type == "technologyCompareBlock" => {\n        ...\n      },\n      _type == "technologyFormulaBlock" => {\n        ...\n      },\n      _type == "technologyDetailBlock" => {\n        ...\n      },\n      _type == "technologyCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "applicationsGlanceBlock" => {\n        ...,\n        cards[]{\n          ...,\n          link {\n            \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n          }\n        }\n      },\n      _type == "transitionCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      }\n      // Add GROQ expansions for your custom block types here\n    }\n  }\n': GetPageQueryResult;
+    '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "aboutHeroBlock" => {\n        ...\n      },\n      _type == "aboutMissionStatementBlock" => {\n        ...\n      },\n      _type == "aboutPrinciplesGridBlock" => {\n        ...\n      },\n      _type == "aboutStatsBlock" => {\n        ...\n      },\n      _type == "aboutRoasteryTeamBlock" => {\n        ...\n      },\n      _type == "aboutGrowthTimelineBlock" => {\n        ...\n      },\n      _type == "aboutCuppingCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "contactHeroBlock" => {\n        ...\n      },\n      _type == "contactDetailsStripBlock" => {\n        ...\n      },\n      _type == "contactInquiryFormBlock" => {\n        ...\n      },\n      _type == "contactFaqAccordionBlock" => {\n        ...\n      },\n      _type == "coffeesHeroBlock" => {\n        ...\n      },\n      _type == "coffeesCategoriesBlock" => {\n        ...\n      },\n      _type == "coffeesBeanCatalogueBlock" => {\n        ...\n      },\n      _type == "coffeesWholesaleSampleCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "callToAction" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "homeHeroBlock" => {\n        ...,\n        primaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        },\n        secondaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "originsHeroBlock" => {\n        ...\n      },\n      _type == "originsHarvestTrackerBlock" => {\n        ...\n      },\n      _type == "originsStoryCardsBlock" => {\n        ...\n      },\n      _type == "originsPriceTransparencyBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "roastingHeroBlock" => {\n        ...\n      },\n      _type == "roastingMetricsStripBlock" => {\n        ...\n      },\n      _type == "roastingComparisonToolBlock" => {\n        ...\n      },\n      _type == "roastingMaillardWindowBlock" => {\n        ...\n      },\n      _type == "roastingProcessCardsBlock" => {\n        ...\n      },\n      _type == "roastingSpecSheetsCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "homeReleaseCardsBlock" => {\n        ...,\n        cards[]{\n          ...,\n          link {\n            \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n          }\n        }\n      },\n      _type == "homeSubscriptionCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      }\n      // Add GROQ expansions for your custom block types here\n    }\n  }\n': GetPageQueryResult;
     "\n  *[_type == 'page' && defined(slug.current)]{\n    \"slug\": slug.current\n  }\n": AllPagesQueryResult;
   }
 }

@@ -4,7 +4,7 @@ import {useState} from 'react'
 
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
-type ContactFormBlockType = ExtractPageBuilderType<'contactFormBlock'>
+type ContactInquiryFormBlockType = ExtractPageBuilderType<'contactInquiryFormBlock'>
 
 type FormState = {
   challenge: string
@@ -38,7 +38,7 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
   )
 }
 
-export default function ContactFormBlock({block}: {block: ContactFormBlockType}) {
+export default function ContactInquiryFormBlock({block}: {block: ContactInquiryFormBlockType}) {
   const steps = block.steps || []
   const industries = block.industries || []
   const volumes = block.volumes || []

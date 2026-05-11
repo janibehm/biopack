@@ -1,6 +1,6 @@
 [
   {
-    "name": "transitionCtaBlock",
+    "name": "homeSubscriptionCtaBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -9,7 +9,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "transitionCtaBlock"
+            "value": "homeSubscriptionCtaBlock"
           }
         },
         "eyebrow": {
@@ -66,7 +66,7 @@
     }
   },
   {
-    "name": "technologyCtaBlock",
+    "name": "roastingSpecSheetsCtaBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -75,7 +75,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "technologyCtaBlock"
+            "value": "roastingSpecSheetsCtaBlock"
           }
         },
         "eyebrow": {
@@ -118,7 +118,7 @@
     }
   },
   {
-    "name": "technologyDetailBlock",
+    "name": "roastingProcessCardsBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -127,7 +127,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "technologyDetailBlock"
+            "value": "roastingProcessCardsBlock"
           }
         },
         "cards": {
@@ -245,7 +245,7 @@
     }
   },
   {
-    "name": "technologyFormulaBlock",
+    "name": "roastingMaillardWindowBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -254,7 +254,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "technologyFormulaBlock"
+            "value": "roastingMaillardWindowBlock"
           }
         },
         "eyebrow": {
@@ -310,7 +310,7 @@
     }
   },
   {
-    "name": "technologyCompareBlock",
+    "name": "roastingComparisonToolBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -319,7 +319,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "technologyCompareBlock"
+            "value": "roastingComparisonToolBlock"
           }
         },
         "eyebrow": {
@@ -561,7 +561,7 @@
     }
   },
   {
-    "name": "technologySpecStripBlock",
+    "name": "roastingMetricsStripBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -570,7 +570,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "technologySpecStripBlock"
+            "value": "roastingMetricsStripBlock"
           }
         },
         "specs": {
@@ -628,7 +628,7 @@
     }
   },
   {
-    "name": "technologyPageHeroBlock",
+    "name": "roastingHeroBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -637,7 +637,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "technologyPageHeroBlock"
+            "value": "roastingHeroBlock"
           }
         },
         "eyebrowLeft": {
@@ -679,7 +679,7 @@
     }
   },
   {
-    "name": "scienceStatsBlock",
+    "name": "homeProofStatsBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -688,7 +688,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "scienceStatsBlock"
+            "value": "homeProofStatsBlock"
           }
         },
         "eyebrow": {
@@ -804,7 +804,7 @@
     }
   },
   {
-    "name": "applicationsGlanceBlock",
+    "name": "homeReleaseCardsBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -813,7 +813,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "applicationsGlanceBlock"
+            "value": "homeReleaseCardsBlock"
           }
         },
         "eyebrow": {
@@ -921,7 +921,7 @@
     }
   },
   {
-    "name": "problemLoopBlock",
+    "name": "homeValueLoopBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -930,7 +930,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "problemLoopBlock"
+            "value": "homeValueLoopBlock"
           }
         },
         "sectionLabel": {
@@ -1023,7 +1023,7 @@
     }
   },
   {
-    "name": "innovationGoalsBlock",
+    "name": "originsPriceTransparencyBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -1032,7 +1032,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "innovationGoalsBlock"
+            "value": "originsPriceTransparencyBlock"
           }
         },
         "eyebrow": {
@@ -1133,7 +1133,7 @@
     }
   },
   {
-    "name": "innovationClimateBlock",
+    "name": "originsStoryCardsBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -1142,7 +1142,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "innovationClimateBlock"
+            "value": "originsStoryCardsBlock"
           }
         },
         "cards": {
@@ -1239,7 +1239,7 @@
     }
   },
   {
-    "name": "innovationPipelineBlock",
+    "name": "originsHarvestTrackerBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -1248,7 +1248,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "innovationPipelineBlock"
+            "value": "originsHarvestTrackerBlock"
           }
         },
         "labelLeft": {
@@ -1348,7 +1348,7 @@
     }
   },
   {
-    "name": "innovationPageHeroBlock",
+    "name": "originsHeroBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -1357,7 +1357,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "innovationPageHeroBlock"
+            "value": "originsHeroBlock"
           }
         },
         "eyebrowLeft": {
@@ -1527,7 +1527,7 @@
     }
   },
   {
-    "name": "applicationsCtaBlock",
+    "name": "coffeesWholesaleSampleCtaBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -1536,7 +1536,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "applicationsCtaBlock"
+            "value": "coffeesWholesaleSampleCtaBlock"
           }
         },
         "eyebrow": {
@@ -1579,7 +1579,7 @@
     }
   },
   {
-    "name": "applicationsCatalogueBlock",
+    "name": "coffeesBeanCatalogueBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -1588,7 +1588,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "applicationsCatalogueBlock"
+            "value": "coffeesBeanCatalogueBlock"
           }
         },
         "eyebrow": {
@@ -1691,7 +1691,7 @@
     }
   },
   {
-    "name": "applicationsIndustryBlock",
+    "name": "coffeesCategoriesBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -1700,7 +1700,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "applicationsIndustryBlock"
+            "value": "coffeesCategoriesBlock"
           }
         },
         "industries": {
@@ -1855,7 +1855,7 @@
     }
   },
   {
-    "name": "applicationsPageHeroBlock",
+    "name": "coffeesHeroBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -1864,7 +1864,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "applicationsPageHeroBlock"
+            "value": "coffeesHeroBlock"
           }
         },
         "eyebrowLeft": {
@@ -2772,7 +2772,7 @@
     }
   },
   {
-    "name": "contactFaqBlock",
+    "name": "contactFaqAccordionBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -2781,7 +2781,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "contactFaqBlock"
+            "value": "contactFaqAccordionBlock"
           }
         },
         "eyebrow": {
@@ -2839,7 +2839,7 @@
     }
   },
   {
-    "name": "contactFormBlock",
+    "name": "contactInquiryFormBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -2848,7 +2848,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "contactFormBlock"
+            "value": "contactInquiryFormBlock"
           }
         },
         "eyebrow": {
@@ -3013,7 +3013,7 @@
     }
   },
   {
-    "name": "contactStripBlock",
+    "name": "contactDetailsStripBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -3022,7 +3022,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "contactStripBlock"
+            "value": "contactDetailsStripBlock"
           }
         },
         "cards": {
@@ -3073,7 +3073,7 @@
     }
   },
   {
-    "name": "contactPageHeroBlock",
+    "name": "contactHeroBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -3082,7 +3082,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "contactPageHeroBlock"
+            "value": "contactHeroBlock"
           }
         },
         "eyebrowLeft": {
@@ -3124,7 +3124,7 @@
     }
   },
   {
-    "name": "aboutCtaBlock",
+    "name": "aboutCuppingCtaBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -3133,7 +3133,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "aboutCtaBlock"
+            "value": "aboutCuppingCtaBlock"
           }
         },
         "eyebrow": {
@@ -3176,7 +3176,7 @@
     }
   },
   {
-    "name": "aboutTimelineBlock",
+    "name": "aboutGrowthTimelineBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -3185,7 +3185,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "aboutTimelineBlock"
+            "value": "aboutGrowthTimelineBlock"
           }
         },
         "eyebrow": {
@@ -3278,7 +3278,7 @@
     }
   },
   {
-    "name": "aboutTeamBlock",
+    "name": "aboutRoasteryTeamBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -3287,7 +3287,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "aboutTeamBlock"
+            "value": "aboutRoasteryTeamBlock"
           }
         },
         "eyebrow": {
@@ -3384,7 +3384,7 @@
     }
   },
   {
-    "name": "aboutNumbersBlock",
+    "name": "aboutStatsBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -3393,7 +3393,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "aboutNumbersBlock"
+            "value": "aboutStatsBlock"
           }
         },
         "stats": {
@@ -3444,7 +3444,7 @@
     }
   },
   {
-    "name": "aboutPillarsBlock",
+    "name": "aboutPrinciplesGridBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -3453,7 +3453,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "aboutPillarsBlock"
+            "value": "aboutPrinciplesGridBlock"
           }
         },
         "pillars": {
@@ -3504,7 +3504,7 @@
     }
   },
   {
-    "name": "aboutMissionBlock",
+    "name": "aboutMissionStatementBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -3513,7 +3513,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "aboutMissionBlock"
+            "value": "aboutMissionStatementBlock"
           }
         },
         "eyebrow": {
@@ -3548,7 +3548,7 @@
     }
   },
   {
-    "name": "aboutPageHeroBlock",
+    "name": "aboutHeroBlock",
     "type": "type",
     "value": {
       "type": "object",
@@ -3557,7 +3557,7 @@
           "type": "objectAttribute",
           "value": {
             "type": "string",
-            "value": "aboutPageHeroBlock"
+            "value": "aboutHeroBlock"
           }
         },
         "eyebrowLeft": {
@@ -4420,7 +4420,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "aboutPageHeroBlock"
+                  "name": "aboutHeroBlock"
                 }
               },
               {
@@ -4435,7 +4435,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "aboutMissionBlock"
+                  "name": "aboutMissionStatementBlock"
                 }
               },
               {
@@ -4450,7 +4450,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "aboutPillarsBlock"
+                  "name": "aboutPrinciplesGridBlock"
                 }
               },
               {
@@ -4465,7 +4465,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "aboutNumbersBlock"
+                  "name": "aboutStatsBlock"
                 }
               },
               {
@@ -4480,7 +4480,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "aboutTeamBlock"
+                  "name": "aboutRoasteryTeamBlock"
                 }
               },
               {
@@ -4495,7 +4495,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "aboutTimelineBlock"
+                  "name": "aboutGrowthTimelineBlock"
                 }
               },
               {
@@ -4510,7 +4510,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "aboutCtaBlock"
+                  "name": "aboutCuppingCtaBlock"
                 }
               },
               {
@@ -4525,7 +4525,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "contactPageHeroBlock"
+                  "name": "contactHeroBlock"
                 }
               },
               {
@@ -4540,7 +4540,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "contactStripBlock"
+                  "name": "contactDetailsStripBlock"
                 }
               },
               {
@@ -4555,7 +4555,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "contactFormBlock"
+                  "name": "contactInquiryFormBlock"
                 }
               },
               {
@@ -4570,7 +4570,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "contactFaqBlock"
+                  "name": "contactFaqAccordionBlock"
                 }
               },
               {
@@ -4585,7 +4585,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "applicationsPageHeroBlock"
+                  "name": "coffeesHeroBlock"
                 }
               },
               {
@@ -4600,7 +4600,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "applicationsIndustryBlock"
+                  "name": "coffeesCategoriesBlock"
                 }
               },
               {
@@ -4615,7 +4615,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "applicationsCatalogueBlock"
+                  "name": "coffeesBeanCatalogueBlock"
                 }
               },
               {
@@ -4630,7 +4630,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "applicationsCtaBlock"
+                  "name": "coffeesWholesaleSampleCtaBlock"
                 }
               },
               {
@@ -4660,7 +4660,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "innovationPageHeroBlock"
+                  "name": "originsHeroBlock"
                 }
               },
               {
@@ -4675,7 +4675,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "innovationPipelineBlock"
+                  "name": "originsHarvestTrackerBlock"
                 }
               },
               {
@@ -4690,7 +4690,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "innovationClimateBlock"
+                  "name": "originsStoryCardsBlock"
                 }
               },
               {
@@ -4705,7 +4705,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "innovationGoalsBlock"
+                  "name": "originsPriceTransparencyBlock"
                 }
               },
               {
@@ -4720,7 +4720,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "technologyPageHeroBlock"
+                  "name": "roastingHeroBlock"
                 }
               },
               {
@@ -4735,7 +4735,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "technologySpecStripBlock"
+                  "name": "roastingMetricsStripBlock"
                 }
               },
               {
@@ -4750,7 +4750,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "technologyCompareBlock"
+                  "name": "roastingComparisonToolBlock"
                 }
               },
               {
@@ -4765,7 +4765,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "technologyFormulaBlock"
+                  "name": "roastingMaillardWindowBlock"
                 }
               },
               {
@@ -4780,7 +4780,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "technologyDetailBlock"
+                  "name": "roastingProcessCardsBlock"
                 }
               },
               {
@@ -4795,7 +4795,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "technologyCtaBlock"
+                  "name": "roastingSpecSheetsCtaBlock"
                 }
               },
               {
@@ -4810,7 +4810,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "problemLoopBlock"
+                  "name": "homeValueLoopBlock"
                 }
               },
               {
@@ -4825,7 +4825,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "applicationsGlanceBlock"
+                  "name": "homeReleaseCardsBlock"
                 }
               },
               {
@@ -4840,7 +4840,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "scienceStatsBlock"
+                  "name": "homeProofStatsBlock"
                 }
               },
               {
@@ -4855,7 +4855,7 @@
                 },
                 "rest": {
                   "type": "inline",
-                  "name": "transitionCtaBlock"
+                  "name": "homeSubscriptionCtaBlock"
                 }
               }
             ]

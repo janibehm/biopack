@@ -1,8 +1,8 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
-export const contactStripBlock = defineType({
-  name: 'contactStripBlock',
-  title: 'Contact Strip Block',
+export const contactDetailsStripBlock = defineType({
+  name: 'contactDetailsStripBlock',
+  title: 'Contact Details Strip',
   type: 'object',
   fields: [
     defineField({

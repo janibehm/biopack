@@ -4,9 +4,9 @@ const footerSections = [
   {
     title: 'Shop',
     links: [
-      {label: 'Single origin', href: '/applications'},
-      {label: 'Espresso', href: '/applications'},
-      {label: 'Filter', href: '/applications'},
+      {label: 'Single origin', href: '/coffees'},
+      {label: 'Espresso', href: '/coffees'},
+      {label: 'Filter', href: '/coffees'},
       {label: 'Subscriptions', href: '/contact'},
     ],
   },

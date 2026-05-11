@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const homeHeroBlock = defineType({
   name: 'homeHeroBlock',
-  title: 'Home Hero Block',
+  title: 'Home Hero',
   type: 'object',
   fields: [
     defineField({

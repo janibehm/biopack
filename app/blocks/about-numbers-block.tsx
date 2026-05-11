@@ -1,8 +1,8 @@
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
-type AboutNumbersBlockType = ExtractPageBuilderType<'aboutNumbersBlock'>
+type AboutStatsBlockType = ExtractPageBuilderType<'aboutStatsBlock'>
 
-export default function AboutNumbersBlock({block}: {block: AboutNumbersBlockType}) {
+export default function AboutStatsBlock({block}: {block: AboutStatsBlockType}) {
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
       <div className="grid grid-cols-2 gap-6 min-[801px]:grid-cols-4">

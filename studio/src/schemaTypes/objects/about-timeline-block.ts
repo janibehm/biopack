@@ -1,8 +1,8 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
-export const aboutTimelineBlock = defineType({
-  name: 'aboutTimelineBlock',
-  title: 'About Timeline Block',
+export const aboutGrowthTimelineBlock = defineType({
+  name: 'aboutGrowthTimelineBlock',
+  title: 'Growth Timeline',
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Trajectory'}),

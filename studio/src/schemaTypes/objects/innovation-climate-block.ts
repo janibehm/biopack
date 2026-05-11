@@ -1,8 +1,8 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
-export const innovationClimateBlock = defineType({
-  name: 'innovationClimateBlock',
-  title: 'Innovation Climate Block',
+export const originsStoryCardsBlock = defineType({
+  name: 'originsStoryCardsBlock',
+  title: 'Origin Story Cards',
   type: 'object',
   fields: [
     defineField({

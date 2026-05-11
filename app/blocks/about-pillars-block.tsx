@@ -1,8 +1,8 @@
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
-type AboutPillarsBlockType = ExtractPageBuilderType<'aboutPillarsBlock'>
+type AboutPrinciplesGridBlockType = ExtractPageBuilderType<'aboutPrinciplesGridBlock'>
 
-export default function AboutPillarsBlock({block}: {block: AboutPillarsBlockType}) {
+export default function AboutPrinciplesGridBlock({block}: {block: AboutPrinciplesGridBlockType}) {
   return (
     <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
       <div className="grid grid-cols-1 border-t border-biopack-line min-[801px]:grid-cols-2">

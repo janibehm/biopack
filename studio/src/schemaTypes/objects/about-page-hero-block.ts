@@ -1,8 +1,8 @@
 import {defineField, defineType} from 'sanity'
 
-export const aboutPageHeroBlock = defineType({
-  name: 'aboutPageHeroBlock',
-  title: 'About Page Hero Block',
+export const aboutHeroBlock = defineType({
+  name: 'aboutHeroBlock',
+  title: 'About Hero',
   type: 'object',
   fields: [
     defineField({name: 'eyebrowLeft', title: 'Left Eyebrow', type: 'string', initialValue: '05 / About'}),
