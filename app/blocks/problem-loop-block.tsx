@@ -24,13 +24,16 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
 
 export default function ProblemLoopBlock({block}: {block: ProblemLoopBlockType}) {
   const steps = block.steps ?? []
+  const hasSectionLabels = Boolean(block.sectionLabel || block.sectionLabelSecondary)
 
   return (
     <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text-strong">
-        <div className="flex flex-col gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-soft sm:flex-row sm:items-center sm:justify-between">
-          <span>{block.sectionLabel}</span>
-          <span>{block.sectionLabelSecondary}</span>
-        </div>
+        {hasSectionLabels ? (
+          <div className="flex flex-col gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-soft sm:flex-row sm:items-center sm:justify-between">
+            <span>{block.sectionLabel}</span>
+            <span>{block.sectionLabelSecondary}</span>
+          </div>
+        ) : null}
 
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
@@ -58,18 +61,14 @@ export default function ProblemLoopBlock({block}: {block: ProblemLoopBlockType})
             ) : null}
 
             {steps.length ? (
-              <div className="flex flex-wrap items-center gap-3 border-t border-biopack-line pt-6">
+              <div className="flex flex-wrap items-center gap-4 border-t border-biopack-line pt-6">
                 {steps.map((step, index) => (
                   <div key={step._key ?? `${step.number}-${index}`} className="contents">
-                    <div className="min-w-[110px] border border-biopack-line bg-biopack-bg px-[18px] py-[14px] text-xs leading-[1.3]">
+                    <div className="min-w-[112px] rounded-[8px] border border-biopack-line bg-biopack-bg px-5 py-4 text-xs leading-[1.3]">
                       <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-biopack-text-muted">{step.number}</div>
                       <div className="mt-2 text-sm leading-5 text-biopack-forest">{step.label}</div>
                     </div>
-                    {index < steps.length - 1 ? (
-                      <span className="font-mono text-lg text-biopack-text-muted">-&gt;</span>
-                    ) : (
-                      <span className="font-mono text-2xl text-biopack-sage">*</span>
-                    )}
+                    {index < steps.length - 1 ? <span className="font-mono text-xl text-biopack-text-muted">→</span> : null}
                   </div>
                 ))}
               </div>

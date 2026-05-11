@@ -47,7 +47,7 @@ export default function AboutCtaBlock({block}: {block: AboutCtaBlockType}) {
         {block.button?.buttonText ? (
           <ResolvedLink
             link={block.button.link}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-biopack-text px-7 py-[18px] text-sm text-biopack-bg transition hover:bg-biopack-forest"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-biopack-text px-8 py-5 text-[15px] text-biopack-bg transition hover:bg-biopack-forest"
           >
             <span>{block.button.buttonText}</span>
             <span aria-hidden="true">↗</span>

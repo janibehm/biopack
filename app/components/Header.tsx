@@ -6,9 +6,9 @@ import {usePathname} from 'next/navigation'
 
 const navLinks = [
   {label: 'Home', href: '/'},
-  {label: 'Innovation', href: '/innovation'},
-  {label: 'Technology', href: '/technology'},
-  {label: 'Applications', href: '/applications'},
+  {label: 'Origins', href: '/innovation'},
+  {label: 'Roasting', href: '/technology'},
+  {label: 'Coffees', href: '/applications'},
   {label: 'About', href: '/about'},
   {label: 'Contact', href: '/contact'},
 ]
@@ -17,6 +17,7 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const pathname = usePathname()
+  const closeMobileMenu = () => setMobileOpen(false)
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 12)
@@ -27,10 +28,6 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => {
-    setMobileOpen(false)
-  }, [pathname])
-
   const isActiveLink = (href: string) => {
     if (href === '/') return pathname === '/'
     return pathname === href || pathname.startsWith(`${href}/`)
@@ -39,18 +36,18 @@ export default function Header() {
   return (
     <header
       className={[
-        'fixed inset-x-0 top-0 z-50 border-b px-[clamp(20px,4vw,64px)] py-[14px] backdrop-blur-[20px] transition-colors duration-300',
+        'fixed inset-x-0 top-0 z-50 border-b px-[clamp(20px,4vw,64px)] py-4 backdrop-blur-[20px] transition-colors duration-300',
         isScrolled
           ? 'border-biopack-line bg-[color:color-mix(in_oklch,var(--biopack-bg)_88%,transparent)]'
           : 'border-transparent bg-[color:color-mix(in_oklch,var(--biopack-bg)_80%,transparent)]',
       ].join(' ')}
     >
       <div className="grid grid-cols-[auto_1fr_auto] items-center gap-6 max-[900px]:grid-cols-[1fr_auto]">
-        <Link href="/" className="flex items-baseline gap-2 font-serif text-[22px] tracking-[-0.015em] text-biopack-text-strong">
-          <span className="mt-1 inline-block h-[10px] w-[10px] rounded-full bg-biopack-forest" aria-hidden="true" />
-          <span>BioPack</span>
-          <span className="hidden whitespace-nowrap rounded-full border border-biopack-line px-2 py-[3px] font-mono text-[10px] uppercase tracking-[0.12em] text-biopack-text-muted min-[1100px]:inline-flex">
-            B-001 / 26
+        <Link href="/" onClick={closeMobileMenu} className="flex items-baseline gap-2 font-serif text-[24px] tracking-[-0.015em] text-biopack-text-strong">
+          <span className="mt-[1px] inline-block h-3 w-3 rounded-full bg-biopack-forest" aria-hidden="true" />
+          <span>Meridian</span>
+          <span className="hidden whitespace-nowrap rounded-full border border-biopack-line px-2 py-1 font-mono text-[12px] uppercase tracking-[0.12em] text-biopack-text-muted min-[1100px]:inline-flex">
+            M-001 / 26
           </span>
         </Link>
 
@@ -63,9 +60,10 @@ export default function Header() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    onClick={closeMobileMenu}
                     aria-current={isActive ? 'page' : undefined}
                     className={[
-                      'group relative block py-1 text-[13px] tracking-[0.02em] transition-colors',
+                      'group relative block py-1 text-[12px] tracking-[0.02em] transition-colors',
                       isActive
                         ? 'text-biopack-text-strong'
                         : 'text-biopack-text-body hover:text-biopack-text-strong',
@@ -89,9 +87,10 @@ export default function Header() {
         <div className="flex items-center justify-end gap-3">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-biopack-forest px-[18px] py-[10px] text-[13px] tracking-[0.01em] text-biopack-bg transition-transform duration-200 hover:-translate-y-px hover:bg-biopack-forest-soft max-[900px]:hidden"
+            onClick={closeMobileMenu}
+            className="inline-flex items-center gap-2 rounded-full bg-biopack-forest px-5 py-3 text-[12px] tracking-[0.01em] text-biopack-bg transition-transform duration-200 hover:-translate-y-px hover:bg-biopack-forest-soft max-[900px]:hidden"
           >
-            <span>Request samples</span>
+            <span>Order beans</span>
             <span aria-hidden="true">↗</span>
           </Link>
 
@@ -134,6 +133,7 @@ export default function Header() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
+                      onClick={closeMobileMenu}
                       aria-current={isActive ? 'page' : undefined}
                       className={[
                         'flex items-center justify-between border-b border-biopack-line py-3 text-sm transition-colors',
@@ -154,9 +154,10 @@ export default function Header() {
 
             <Link
               href="/contact"
+              onClick={closeMobileMenu}
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-biopack-forest px-5 py-3 text-sm text-biopack-bg"
             >
-              <span>Request samples</span>
+              <span>Order beans</span>
               <span aria-hidden="true">↗</span>
             </Link>
           </div>

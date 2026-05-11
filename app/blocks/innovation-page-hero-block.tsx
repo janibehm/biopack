@@ -38,8 +38,8 @@ function renderMarkedText(text: string) {
 
 export default function InnovationPageHeroBlock({block}: {block: InnovationPageHeroBlockType}) {
   return (
-    <section className="w-full overflow-hidden border-b border-biopack-line bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-16 pt-[110px] text-biopack-text-strong">
-      <div className="mb-[clamp(36px,5vh,60px)] flex flex-col gap-3 border-b border-biopack-line pb-[18px] font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted sm:flex-row sm:items-center sm:justify-between">
+    <section className="w-full overflow-hidden border-b border-biopack-line bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-16 pt-[112px] text-biopack-text-strong">
+      <div className="mb-[clamp(36px,5vh,60px)] flex flex-col gap-3 border-b border-biopack-line pb-[20px] font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted sm:flex-row sm:items-center sm:justify-between">
         <span>{block.eyebrowLeft}</span>
         <span>{block.eyebrowRight}</span>
       </div>

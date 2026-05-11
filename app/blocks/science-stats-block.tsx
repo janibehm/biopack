@@ -23,20 +23,26 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
 }
 
 export default function ScienceStatsBlock({block}: {block: ScienceStatsBlockType}) {
+  const hasHeading = Boolean(block.heading?.trim()) && block.heading?.trim() !== block.eyebrow?.trim()
+
   return (
     <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text-strong">
-        <div className="grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr] mb-14">
-          {block.eyebrow ? (
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
-          ) : null}
-          <h2 className="max-w-[10ch] font-serif text-4xl font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text-strong sm:text-5xl lg:text-6xl">
-            {(block.heading || '').split('\n').map((line, index) => (
-              <span key={`${line}-${index}`} className="block">
-                {renderHighlightedLine(line, block.emphasis)}
-              </span>
-            ))}
-          </h2>
-        </div>
+        {hasHeading ? (
+          <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr]">
+            {block.eyebrow ? (
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
+            ) : null}
+            <h2 className="max-w-[10ch] font-serif text-4xl font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text-strong sm:text-5xl lg:text-6xl">
+              {(block.heading || '').split('\n').map((line, index) => (
+                <span key={`${line}-${index}`} className="block">
+                  {renderHighlightedLine(line, block.emphasis)}
+                </span>
+              ))}
+            </h2>
+          </div>
+        ) : block.eyebrow ? (
+          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
+        ) : null}
 
         {block.lede ? (
           <p className="mb-16 max-w-[30ch] font-serif text-2xl leading-[1.18] tracking-[-0.02em] text-biopack-forest sm:text-3xl lg:text-4xl">

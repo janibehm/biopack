@@ -2,30 +2,30 @@ import Link from 'next/link'
 
 const footerSections = [
   {
-    title: 'Company',
+    title: 'Shop',
     links: [
-      {label: 'About', href: '/about'},
-      {label: 'Innovation', href: '/innovation'},
-      {label: 'Press', href: '/contact'},
-      {label: 'Careers', href: '/contact'},
+      {label: 'Single origin', href: '/applications'},
+      {label: 'Espresso', href: '/applications'},
+      {label: 'Filter', href: '/applications'},
+      {label: 'Subscriptions', href: '/contact'},
     ],
   },
   {
-    title: 'Materials',
+    title: 'Visit',
     links: [
-      {label: 'PHA biopolymers', href: '/technology'},
-      {label: 'Nano-cellulose', href: '/technology'},
-      {label: 'Molded pulp', href: '/applications'},
-      {label: 'Bio-foam', href: '/applications'},
+      {label: 'Cafe — Punavuori', href: '/about'},
+      {label: 'Roastery — Sornainen', href: '/about'},
+      {label: 'Wholesale', href: '/contact'},
+      {label: 'Press', href: '/contact'},
     ],
   },
 ]
 
 const reachItems = [
-  {label: 'hello@biopack-solutions.com', href: 'mailto:hello@biopack-solutions.com'},
-  {label: 'engineering@biopack-solutions.com', href: 'mailto:engineering@biopack-solutions.com'},
-  {label: '123 Green-Tech Way'},
-  {label: 'Helsinki / Singapore'},
+  {label: 'hello@meridiancoffee.fi', href: 'mailto:hello@meridiancoffee.fi'},
+  {label: 'roast@meridiancoffee.fi', href: 'mailto:roast@meridiancoffee.fi'},
+  {label: 'Punavuorenkatu 12'},
+  {label: 'Helsinki, Finland'},
 ]
 
 export default function Footer() {
@@ -36,19 +36,19 @@ export default function Footer() {
       <div className="grid gap-10 border-b border-[color:color-mix(in_oklch,var(--biopack-bg)_20%,transparent)] pb-12 md:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[color:color-mix(in_oklch,var(--biopack-bg)_60%,var(--biopack-text))] opacity-70">
-            BioPack / Material Science
+            Meridian — Specialty Coffee
           </p>
-          <p className="mt-4 max-w-[14ch] font-serif text-[clamp(26px,3vw,40px)] leading-[1.1] tracking-[-0.015em]">
-            Render petroleum-based single-use packaging <span className="italic">obsolete by 2040.</span>
+          <p className="mt-4 max-w-[16ch] font-serif text-[clamp(28px,3vw,40px)] leading-[1.1] tracking-[-0.015em]">
+            Single-origin coffee,<br />roasted with a steady hand,<br /><span className="italic">shipped the week it&apos;s ready.</span>
           </p>
         </div>
 
         {footerSections.map((section) => (
           <div key={section.title}>
-            <h4 className="mb-[18px] font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[color:color-mix(in_oklch,var(--biopack-bg)_60%,var(--biopack-text))]">
+            <h4 className="mb-5 font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-[color:color-mix(in_oklch,var(--biopack-bg)_60%,var(--biopack-text))]">
               {section.title}
             </h4>
-            <ul className="flex flex-col gap-[10px] text-sm">
+            <ul className="flex flex-col gap-3 text-base">
               {section.links.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className="opacity-85 transition-opacity hover:opacity-100">
@@ -61,10 +61,10 @@ export default function Footer() {
         ))}
 
         <div>
-          <h4 className="mb-[18px] font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[color:color-mix(in_oklch,var(--biopack-bg)_60%,var(--biopack-text))]">
+          <h4 className="mb-5 font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-[color:color-mix(in_oklch,var(--biopack-bg)_60%,var(--biopack-text))]">
             Reach
           </h4>
-          <ul className="flex flex-col gap-[10px] text-sm">
+          <ul className="flex flex-col gap-3 text-base">
             {reachItems.map((item) => (
               <li key={item.label}>
                 {item.href ? (
@@ -81,11 +81,10 @@ export default function Footer() {
       </div>
 
       <div className="flex flex-col gap-3 pt-6 font-mono text-[11px] uppercase tracking-[0.1em] text-[color:color-mix(in_oklch,var(--biopack-bg)_60%,var(--biopack-text))] sm:flex-row sm:items-center sm:justify-between">
-        <span>© {year} BioPack Solutions</span>
-        <span>All materials carbon-accounted</span>
-        <span>v.26.04 / build 4012</span>
+        <span>© {year} Meridian Coffee Roasters Oy</span>
+        <span>Direct-trade · transparent pricing</span>
+        <span>v.26.04 · build 4012</span>
       </div>
-
     </footer>
   )
 }

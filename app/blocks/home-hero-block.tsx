@@ -29,8 +29,8 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
     : []
 
   return (
-    <section className="relative flex w-full flex-col overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-16 pt-[110px] text-biopack-text-strong">
-        <div className="mb-[clamp(36px,5vh,64px)] flex flex-col gap-3 border-b border-biopack-line pb-[18px] font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-forest-soft sm:flex-row sm:items-center sm:justify-between">
+    <section className="relative flex w-full flex-col overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-16 pt-[112px] text-biopack-text-strong">
+        <div className="mb-[clamp(36px,5vh,64px)] flex flex-col gap-3 border-b border-biopack-line pb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-forest-soft sm:flex-row sm:items-center sm:justify-between">
           <span>{block.eyebrowLeft}</span>
           <span>{block.eyebrowRight}</span>
         </div>
@@ -55,18 +55,20 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
               {block.primaryButton?.buttonText ? (
                 <ResolvedLink
                   link={block.primaryButton.link}
-                  className="inline-flex items-center justify-center rounded-full bg-biopack-forest px-6 py-3 text-sm font-medium text-white transition hover:bg-biopack-forest-strong"
+                  className="inline-flex items-center justify-center gap-3 rounded-full bg-biopack-forest px-7 py-5 text-base font-medium text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-biopack-forest-strong"
                 >
-                  {block.primaryButton.buttonText}
+                  <span>{block.primaryButton.buttonText}</span>
+                  <span aria-hidden="true">↗</span>
                 </ResolvedLink>
               ) : null}
 
               {block.secondaryButton?.buttonText ? (
                 <ResolvedLink
                   link={block.secondaryButton.link}
-                  className="inline-flex items-center justify-center rounded-full border border-biopack-forest px-6 py-3 text-sm font-medium text-biopack-forest transition hover:bg-biopack-bg-accent"
+                  className="inline-flex items-center justify-center gap-3 rounded-full border border-biopack-line-strong px-7 py-5 text-base font-medium text-biopack-text-strong transition-transform duration-200 hover:-translate-y-0.5 hover:border-biopack-text-strong"
                 >
-                  {block.secondaryButton.buttonText}
+                  <span>{block.secondaryButton.buttonText}</span>
+                  <span aria-hidden="true">→</span>
                 </ResolvedLink>
               ) : null}
             </div>
@@ -76,21 +78,21 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
             <div className="relative aspect-[4/5] w-full max-h-[540px] overflow-hidden rounded-[4px] border border-biopack-line bg-[radial-gradient(circle_at_top_left,_rgba(248,245,236,0.94),_rgba(205,223,188,0.76)_45%,_rgba(90,122,88,0.95)_100%)] text-biopack-forest-strong">
               <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.18),transparent_48%,rgba(20,40,24,0.16))]" />
               <div className="relative h-full">
-                <span className="absolute left-[14px] top-[14px] rounded-[2px] border border-biopack-line bg-[color:color-mix(in_oklch,var(--biopack-bg)_90%,transparent)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-biopack-text-muted">
+                <span className="absolute left-4 top-4 rounded-[2px] border border-biopack-line bg-[color:color-mix(in_oklch,var(--biopack-bg)_90%,transparent)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-biopack-text-muted">
                   {block.materialLabel}
                 </span>
-                <span className="absolute bottom-[14px] right-[14px] font-mono text-[10px] uppercase tracking-[0.1em] text-biopack-text-muted">
+                <span className="absolute bottom-4 right-4 font-mono text-[10px] uppercase tracking-[0.1em] text-biopack-text-muted">
                   {block.materialCode}
                 </span>
               </div>
             </div>
 
             {block.specs?.length ? (
-              <div className="flex flex-col gap-[10px] border-t border-biopack-line pt-4">
+              <div className="flex flex-col gap-3 border-t border-biopack-line pt-4">
                 {block.specs.map((spec, index) => (
                   <div
                     key={spec._key ?? `${spec.label}-${index}`}
-                    className="flex items-center justify-between gap-4 font-mono text-xs tracking-[0.06em]"
+                    className="flex items-center justify-between gap-4 font-mono text-[12px] tracking-[0.06em]"
                   >
                     <span className="uppercase text-biopack-text-muted">{spec.label}</span>
                     <span className="text-biopack-text-strong">{spec.value}</span>
@@ -103,9 +105,14 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
 
         {marqueeItems.length ? (
           <div className="relative mt-[clamp(40px,7vh,72px)] overflow-hidden border-y border-biopack-line py-[18px]">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-[linear-gradient(90deg,var(--biopack-bg),transparent)]" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-[linear-gradient(270deg,var(--biopack-bg),transparent)]" />
             <div className="animate-carousel flex min-w-max gap-8 whitespace-nowrap font-mono text-xs uppercase tracking-[0.15em] text-biopack-text-body">
               {marqueeItems.map((item, index) => (
-                <span key={`${item}-${index}`}>{item}</span>
+                <span key={`${item}-${index}`} className="inline-flex items-center gap-8">
+                  <span>{item}</span>
+                  <span aria-hidden="true">·</span>
+                </span>
               ))}
             </div>
           </div>

@@ -25,6 +25,7 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
 
 export default function TransitionCtaBlock({block}: {block: TransitionCtaBlockType}) {
   const bodyText = block.body ?? ''
+  const hasStat = Boolean(block.statValue)
   const bodyWithoutLeadIn = bodyText.replace(/^Join the\s+/i, '')
 
   return (
@@ -32,10 +33,10 @@ export default function TransitionCtaBlock({block}: {block: TransitionCtaBlockTy
         <div className="absolute inset-y-[-10%] left-1/2 right-[-10%] z-0 opacity-45 biopack-cta-gradient" />
         <div className="relative z-10 max-w-[20ch]">
           {block.eyebrow ? (
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-soft">{block.eyebrow}</p>
+            <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-soft">{block.eyebrow}</p>
           ) : null}
 
-          <h2 className="mb-12 mt-8 font-serif text-4xl font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text-strong sm:text-5xl lg:text-[clamp(48px,7vw,112px)]">
+          <h2 className="mb-12 font-serif text-4xl font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text-strong sm:text-5xl lg:text-[clamp(48px,7vw,112px)]">
             {(block.heading || '').split('\n').map((line, index) => (
               <span key={`${line}-${index}`} className="block">
                 {renderHighlightedLine(line, block.emphasis)}
@@ -45,12 +46,14 @@ export default function TransitionCtaBlock({block}: {block: TransitionCtaBlockTy
 
           {block.body ? (
             <p className="mb-12 max-w-[42ch] text-base leading-[1.65] text-biopack-text-body">
-              {bodyText.match(/^Join the\s+/i) ? 'Join the ' : null}
-              <strong className="mr-1 font-mono text-[22px] font-normal not-italic text-biopack-text-strong">
-                <span>{block.statValue}</span>
-                <span>{block.statLabel ? `${block.statLabel === 'brands' ? '+' : ''}` : ''}</span>
-              </strong>
-              {bodyText.match(/^Join the\s+/i) ? bodyWithoutLeadIn : ` ${bodyText}`}
+              {hasStat && bodyText.match(/^Join the\s+/i) ? 'Join the ' : null}
+              {hasStat ? (
+                <strong className="mr-1 font-mono text-[22px] font-normal not-italic text-biopack-text-strong">
+                  <span>{block.statValue}</span>
+                  <span>{block.statLabel ? `${block.statLabel === 'brands' ? '+' : ''}` : ''}</span>
+                </strong>
+              ) : null}
+              {hasStat && bodyText.match(/^Join the\s+/i) ? bodyWithoutLeadIn : bodyText}
             </p>
           ) : null}
 
@@ -58,9 +61,10 @@ export default function TransitionCtaBlock({block}: {block: TransitionCtaBlockTy
             <div>
               <ResolvedLink
                 link={block.button.link}
-                className="inline-flex items-center justify-center rounded-full bg-biopack-forest px-6 py-3 text-sm font-medium text-white transition hover:bg-biopack-forest-strong"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-biopack-forest px-7 py-5 text-base font-medium text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-biopack-forest-strong"
               >
-                {block.button.buttonText}
+                <span>{block.button.buttonText}</span>
+                <span aria-hidden="true">↗</span>
               </ResolvedLink>
             </div>
           ) : null}

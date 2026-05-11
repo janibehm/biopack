@@ -65,7 +65,7 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
 
   const canProceed = () => {
     if (step === 0) {
-      return Boolean(data.name && data.email && data.company)
+      return Boolean(data.name && data.email)
     }
 
     if (step === 1) {
@@ -80,7 +80,7 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
   }
 
   const submit = () => {
-    setTicket(`BP-${Math.random().toString(36).slice(2, 8).toUpperCase()}`)
+    setTicket(`MR-${Math.random().toString(36).slice(2, 8).toUpperCase()}`)
     setSubmitted(true)
   }
 
@@ -144,7 +144,7 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
             <div className="flex flex-1 flex-col items-center justify-center gap-6 px-4 py-10 text-center">
               <div className="flex h-16 w-16 items-center justify-center bg-biopack-forest text-[28px] text-biopack-bg">✓</div>
               <h3 className="font-serif text-[clamp(28px,3vw,40px)] leading-[1.1] tracking-[-0.01em] text-biopack-text-strong">
-                Message received,
+                Thanks,
                 <br />
                 <em>{data.name.split(' ')[0] || 'friend'}.</em>
               </h3>
@@ -152,7 +152,7 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
                 {block.successBody}
               </p>
               <div className="border border-dashed border-biopack-line-strong px-[14px] py-[10px] font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">
-                Ticket #{ticket}
+                Order #{ticket}
               </div>
             </div>
           ) : (
@@ -173,29 +173,29 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
                         type="text"
                         value={data.name}
                         onChange={(event) => update('name', event.target.value)}
-                        placeholder="Mateo Ferreira"
+                        placeholder="Aino Virtanen"
                         className="border-b border-biopack-line-strong bg-transparent py-[14px] text-[15px] text-biopack-text-strong outline-none transition-colors focus:border-biopack-forest"
                       />
                     </div>
                     <div className="flex flex-col gap-[6px]">
-                      <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Work email</label>
+                      <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Email</label>
                       <input
                         type="email"
                         value={data.email}
                         onChange={(event) => update('email', event.target.value)}
-                        placeholder="you@company.com"
+                        placeholder="you@email.com"
                         className="border-b border-biopack-line-strong bg-transparent py-[14px] text-[15px] text-biopack-text-strong outline-none transition-colors focus:border-biopack-forest"
                       />
                     </div>
                   </div>
                   <div className="grid gap-6 md:grid-cols-2">
                     <div className="flex flex-col gap-[6px]">
-                      <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Company</label>
+                      <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Company / cafe</label>
                       <input
                         type="text"
                         value={data.company}
                         onChange={(event) => update('company', event.target.value)}
-                        placeholder="Brand name"
+                        placeholder="If wholesale"
                         className="border-b border-biopack-line-strong bg-transparent py-[14px] text-[15px] text-biopack-text-strong outline-none transition-colors focus:border-biopack-forest"
                       />
                     </div>
@@ -205,7 +205,7 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
                         type="text"
                         value={data.role}
                         onChange={(event) => update('role', event.target.value)}
-                        placeholder="Head of Packaging"
+                        placeholder="Head barista, home brewer..."
                         className="border-b border-biopack-line-strong bg-transparent py-[14px] text-[15px] text-biopack-text-strong outline-none transition-colors focus:border-biopack-forest"
                       />
                     </div>
@@ -216,7 +216,7 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
               {step === 1 ? (
                 <>
                   <div className="flex flex-col gap-[6px]">
-                    <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Industry</label>
+                    <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Brew method</label>
                     <div className="flex flex-wrap gap-2">
                       {industries.map((industry, index) => (
                         <button
@@ -236,7 +236,7 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
                     </div>
                   </div>
                   <div className="flex flex-col gap-[6px]">
-                    <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Estimated annual volume</label>
+                    <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Cadence</label>
                     <div className="flex flex-wrap gap-2">
                       {volumes.map((volume, index) => (
                         <button
@@ -255,17 +255,17 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
                       ))}
                     </div>
                     <span className="font-mono text-[11px] tracking-[0.05em] text-biopack-text-muted">
-                      Units of finished packaging - rough estimate is fine.
+                      Subscriptions are pause-anytime. Wholesale starts at 2 kg / week.
                     </span>
                   </div>
                   <div className="flex flex-col gap-[6px]">
-                    <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Timing</label>
+                    <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Roast preference</label>
                     <select
                       value={data.timing}
                       onChange={(event) => update('timing', event.target.value)}
                       className="border-b border-biopack-line-strong bg-transparent py-[14px] text-[15px] text-biopack-text-strong outline-none transition-colors focus:border-biopack-forest"
                     >
-                      <option value="">Select...</option>
+                      <option value="">Surprise me</option>
                       {timingOptions.map((option, index) => (
                         <option key={`${option}-${index}`}>{option}</option>
                       ))}
@@ -277,7 +277,7 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
               {step === 2 ? (
                 <>
                   <div className="flex flex-col gap-[6px]">
-                    <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Your challenge</label>
+                    <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Cup preferences</label>
                     <textarea
                       rows={6}
                       value={data.challenge}
@@ -307,11 +307,11 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
                     {[
                       ['Name', data.name || '—'],
                       ['Email', data.email || '—'],
-                      ['Company', `${data.company || '—'}${data.role ? ` / ${data.role}` : ''}`],
-                      ['Industry', data.industry || '—'],
-                      ['Volume', data.volume || '—'],
-                      ['Timing', data.timing || '—'],
-                      ['Sample kit', data.samples ? 'yes - ship it' : 'no'],
+                      ['Company', `${data.company || '—'}${data.role ? ` · ${data.role}` : ''}`],
+                      ['Brew method', data.industry || '—'],
+                      ['Cadence', data.volume || '—'],
+                      ['Roast', data.timing || "roaster's choice"],
+                      ['Sample bag', data.samples ? 'yes — include it' : 'no'],
                     ].map(([label, value]) => (
                       <div key={label} className="grid grid-cols-[1fr_auto] gap-4 border-b border-biopack-line py-4 text-sm">
                         <span className="text-biopack-text-body">{label}</span>
@@ -320,7 +320,7 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
                     ))}
                   </div>
                   <div className="flex flex-col gap-[6px]">
-                    <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Challenge</label>
+                    <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">Cup notes</label>
                     <p className="pt-2 text-sm leading-[1.6] text-biopack-text-body">{data.challenge || '—'}</p>
                   </div>
                 </>
@@ -356,7 +356,7 @@ export default function ContactFormBlock({block}: {block: ContactFormBlockType})
                     className="border border-transparent bg-biopack-text px-5 py-3 text-sm text-biopack-bg transition-colors hover:bg-biopack-forest"
                     onClick={submit}
                   >
-                    Send message ↗
+                    Send order ↗
                   </button>
                 )}
               </div>

@@ -27,8 +27,9 @@ function MetricRow({label, value, pct, tone = 'bio'}: {label: string; value: str
 }
 
 function MaterialCard({material, tone}: {material: Material; tone: 'bio' | 'pet'}) {
-  const tensileMax = material.tensileMax || 50
-  const thermalMax = material.thermalMax || 200
+  const tensileMax = material.tensileMax || 100
+  const thermalMax = material.thermalMax || 25
+  const producerPaid = Number(material.co2 || 0)
 
   return (
     <div
@@ -52,25 +53,25 @@ function MaterialCard({material, tone}: {material: Material; tone: 'bio' | 'pet'
             tone === 'bio' ? 'bg-biopack-forest text-biopack-bg' : 'bg-biopack-text-muted text-biopack-bg',
           ].join(' ')}
         >
-          {tone === 'bio' ? 'Bio-based' : 'Petroleum'}
+          {tone === 'bio' ? 'Direct-trade' : 'Commodity'}
         </span>
       </div>
 
       <div className="flex flex-col gap-[14px]">
-        <MetricRow label="Feedstock" value={material.feedstock || ''} pct={material.biocontent || 0} tone={tone} />
-        <MetricRow label="Tensile" value={`${material.tensile} MPa`} pct={((material.tensile || 0) / tensileMax) * 100} tone={tone} />
-        <MetricRow label="Thermal max" value={`${material.thermal} °C`} pct={((material.thermal || 0) / thermalMax) * 100} tone={tone} />
-        <MetricRow label="Barrier index" value={`${material.barrier}/100`} pct={material.barrier || 0} tone={tone} />
+        <MetricRow label="Origin" value={material.feedstock || ''} pct={material.biocontent || 0} tone={tone} />
+        <MetricRow label="Cup score" value={`${material.tensile} SCA`} pct={((material.tensile || 0) / tensileMax) * 100} tone={tone} />
+        <MetricRow label="Development time" value={`${material.thermal}%`} pct={((material.thermal || 0) / thermalMax) * 100} tone={tone} />
+        <MetricRow label="Roast freshness" value={`${material.barrier}/100`} pct={material.barrier || 0} tone={tone} />
         <MetricRow
-          label="Cradle-to-gate CO2e"
-          value={`${(material.co2 || 0) > 0 ? '+' : ''}${Number(material.co2 || 0).toFixed(1)} kg/kg`}
-          pct={Math.min(100, Math.abs(Number(material.co2 || 0)) * 30)}
+          label="Producer paid"
+          value={`$${producerPaid.toFixed(2)} / lb`}
+          pct={Math.min(100, producerPaid * 8)}
           tone={tone}
         />
       </div>
 
       <div className="mt-auto flex flex-col gap-2 border-t border-biopack-line pt-4">
-        <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-biopack-text-muted">End of life</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-biopack-text-muted">Cupping notes</span>
         <span className="font-serif text-[32px] leading-none tracking-[-0.015em] text-biopack-text-strong">{material.eol}</span>
         <span className="text-[13px] tracking-[0.02em] text-biopack-text-body">{material.eolLabel}</span>
       </div>
@@ -87,7 +88,7 @@ export default function TechnologyCompareBlock({block}: {block: TechnologyCompar
   const bio = bioMaterials.find((material) => material._key === bioId) || bioMaterials[0]
   const petroleum = petroleumMaterials.find((material) => material._key === petroleumId) || petroleumMaterials[0]
 
-  const co2Delta = petroleum && bio ? Number(petroleum.co2 || 0) - Number(bio.co2 || 0) : 0
+  const producerDelta = petroleum && bio ? Number(bio.co2 || 0) - Number(petroleum.co2 || 0) : 0
 
   return (
     <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text-strong">
@@ -102,7 +103,7 @@ export default function TechnologyCompareBlock({block}: {block: TechnologyCompar
 
       <div className="grid gap-8 rounded-[6px] border border-biopack-line bg-biopack-bg p-8 lg:grid-cols-[280px_1fr]">
         <div className="flex flex-col gap-3">
-          <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">Bio (BioPack)</h4>
+          <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">Meridian micro-lot</h4>
           <div className="overflow-hidden rounded-[6px] border border-biopack-line">
             {bioMaterials.map((material, index) => {
               const isActive = bio?._key === material._key
@@ -118,7 +119,7 @@ export default function TechnologyCompareBlock({block}: {block: TechnologyCompar
                       : 'bg-transparent text-biopack-text-body hover:bg-biopack-bg-muted hover:text-biopack-text-strong',
                   ].join(' ')}
                 >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] opacity-70">B-0{index + 1}</span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] opacity-70">L-04{index + 1}</span>
                   <span>{material.name}</span>
                   <span className={isActive ? 'opacity-100' : 'opacity-0'} aria-hidden="true">→</span>
                 </button>
@@ -126,7 +127,7 @@ export default function TechnologyCompareBlock({block}: {block: TechnologyCompar
             })}
           </div>
 
-          <h4 className="mb-2 mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">Petroleum baseline</h4>
+          <h4 className="mb-2 mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">Commodity benchmark</h4>
           <div className="overflow-hidden rounded-[6px] border border-biopack-line">
             {petroleumMaterials.map((material, index) => {
               const isActive = petroleum?._key === material._key
@@ -142,7 +143,7 @@ export default function TechnologyCompareBlock({block}: {block: TechnologyCompar
                       : 'bg-transparent text-biopack-text-body hover:bg-biopack-bg-muted hover:text-biopack-text-strong',
                   ].join(' ')}
                 >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] opacity-70">P-0{index + 1}</span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] opacity-70">C-0{index + 1}</span>
                   <span>{material.name}</span>
                   <span className={isActive ? 'opacity-100' : 'opacity-0'} aria-hidden="true">→</span>
                 </button>
@@ -155,7 +156,7 @@ export default function TechnologyCompareBlock({block}: {block: TechnologyCompar
           {bio ? <MaterialCard material={bio} tone="bio" /> : null}
           {petroleum ? <MaterialCard material={petroleum} tone="pet" /> : null}
           <div className="flex flex-col gap-2 border-t border-biopack-line pt-6 font-mono text-[11px] uppercase tracking-[0.1em] text-biopack-text-muted md:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-            <span>Delta CO2e / {co2Delta.toFixed(1)} kg/kg saved</span>
+            <span>Delta producer / ${producerDelta.toFixed(2)} / lb more, paid direct</span>
             <span>{block.footerRight}</span>
           </div>
         </div>

@@ -12,7 +12,7 @@ const toneClasses: Record<string, string> = {
 export default function ApplicationsGlanceBlock({block}: {block: ApplicationsGlanceBlockType}) {
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text-strong">
-        <div className="grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr] mb-14">
+        <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr]">
           {block.eyebrow ? (
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
           ) : null}
@@ -27,7 +27,7 @@ export default function ApplicationsGlanceBlock({block}: {block: ApplicationsGla
               <ResolvedLink
                 key={card._key ?? `${card.title}-${index}`}
                 link={card.link}
-                className={`group flex h-full flex-col gap-5 ${card.featured ? 'lg:-mt-8' : ''}`}
+                className={`group flex h-full flex-col gap-5 transition-transform duration-300 hover:-translate-y-1.5 ${card.featured ? 'lg:-mt-8' : ''}`}
               >
                 <div className={`relative aspect-[5/6] overflow-hidden rounded-[4px] text-biopack-forest-strong ${toneClasses[card.tone || 'leaf'] || toneClasses.leaf} ${card.featured ? 'lg:aspect-[3/5]' : ''}`}>
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(10,20,14,0.22))] opacity-0 transition group-hover:opacity-100" />
@@ -41,9 +41,9 @@ export default function ApplicationsGlanceBlock({block}: {block: ApplicationsGla
                 <div className="space-y-3">
                   <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-biopack-text-muted">{card.number}</div>
                   <h3 className="font-serif text-2xl font-normal tracking-[-0.01em] text-biopack-text-strong">{card.title}</h3>
-                  <p className="max-w-sm text-sm leading-6 text-biopack-text-soft">{card.description}</p>
+                  <p className="max-w-[38ch] text-base leading-6 text-biopack-text-soft">{card.description}</p>
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-forest transition group-hover:translate-x-1">
-                    More
+                    Read the notes
                     <span aria-hidden="true">↗</span>
                   </span>
                 </div>
