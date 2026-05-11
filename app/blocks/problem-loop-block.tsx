@@ -1,3 +1,5 @@
+import {Fragment} from 'react'
+
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type ProblemLoopBlockType = ExtractPageBuilderType<'problemLoopBlock'>
@@ -27,54 +29,54 @@ export default function ProblemLoopBlock({block}: {block: ProblemLoopBlockType})
   const hasSectionLabels = Boolean(block.sectionLabel || block.sectionLabelSecondary)
 
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text-strong">
-        {hasSectionLabels ? (
-          <div className="flex flex-col gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-soft sm:flex-row sm:items-center sm:justify-between">
-            <span>{block.sectionLabel}</span>
-            <span>{block.sectionLabelSecondary}</span>
-          </div>
-        ) : null}
-
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            {block.eyebrow ? (
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
-            ) : null}
-            <h2 className="mt-3 max-w-[12ch] font-serif text-4xl font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text-strong sm:text-5xl lg:text-6xl">
-              {(block.heading || '').split('\n').map((line, index) => (
-                <span key={`${line}-${index}`} className="block">
-                  {renderHighlightedLine(line, block.emphasis)}
-                </span>
-              ))}
-            </h2>
-          </div>
-
-          <div className="space-y-6 border-t border-biopack-line pt-6 lg:border-t-0 lg:pt-2">
-            {block.lede ? (
-              <p className="max-w-xl font-serif text-2xl leading-[1.22] tracking-[-0.02em] text-biopack-forest sm:text-3xl">
-                {block.lede}
-              </p>
-            ) : null}
-
-            {block.body ? (
-              <p className="max-w-2xl text-base leading-7 text-biopack-text-soft">{block.body}</p>
-            ) : null}
-
-            {steps.length ? (
-              <div className="flex flex-wrap items-center gap-4 border-t border-biopack-line pt-6">
-                {steps.map((step, index) => (
-                  <div key={step._key ?? `${step.number}-${index}`} className="contents">
-                    <div className="min-w-[112px] rounded-[8px] border border-biopack-line bg-biopack-bg px-5 py-4 text-xs leading-[1.3]">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-biopack-text-muted">{step.number}</div>
-                      <div className="mt-2 text-sm leading-5 text-biopack-forest">{step.label}</div>
-                    </div>
-                    {index < steps.length - 1 ? <span className="font-mono text-xl text-biopack-text-muted">→</span> : null}
-                  </div>
-                ))}
-              </div>
-            ) : null}
-          </div>
+    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
+      {hasSectionLabels ? (
+        <div className="mb-8 flex flex-col gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted sm:flex-row sm:items-center sm:justify-between">
+          <span>{block.sectionLabel}</span>
+          <span>{block.sectionLabelSecondary}</span>
         </div>
+      ) : null}
+
+      <div className="grid gap-[clamp(40px,6vw,80px)] lg:grid-cols-2">
+        <div>
+          {block.eyebrow ? (
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
+          ) : null}
+          <h2 className="mt-3 font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text">
+            {(block.heading || '').split('\n').map((line, index) => (
+              <span key={`${line}-${index}`} className="block">
+                {renderHighlightedLine(line, block.emphasis)}
+              </span>
+            ))}
+          </h2>
+        </div>
+
+        <div className="pt-2">
+          {block.lede ? (
+            <p className="mb-5 font-serif text-[clamp(20px,1.8vw,28px)] leading-[1.3] tracking-[-0.008em] text-biopack-text">
+              {block.lede}
+            </p>
+          ) : null}
+
+          {block.body ? (
+            <p className="mb-8 max-w-[52ch] text-base leading-[1.6] text-biopack-text-body">{block.body}</p>
+          ) : null}
+
+          {steps.length ? (
+            <div className="flex flex-wrap items-center gap-4 border-t border-biopack-line pt-6">
+              {steps.map((step, index) => (
+                <Fragment key={step._key ?? `${step.number}-${index}`}>
+                  <div className="flex min-w-[112px] flex-col gap-2 rounded-[8px] border border-biopack-line bg-biopack-bg px-5 py-4 text-xs leading-[1.3]">
+                    <div className="font-mono text-xs uppercase tracking-[0.2em] text-biopack-text-muted">{step.number}</div>
+                    <div className="text-xs leading-[1.3] text-biopack-text">{step.label}</div>
+                  </div>
+                  {index < steps.length - 1 ? <span className="font-mono text-xl text-biopack-text-muted">→</span> : null}
+                </Fragment>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </div>
     </section>
   )
 }
