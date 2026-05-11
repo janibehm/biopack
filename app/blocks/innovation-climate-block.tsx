@@ -3,17 +3,17 @@ import {ExtractPageBuilderType} from '@/sanity/lib/types'
 type InnovationClimateBlockType = ExtractPageBuilderType<'innovationClimateBlock'>
 
 const toneClasses: Record<string, string> = {
-  atmos: 'bg-[radial-gradient(circle_at_30%_20%,rgba(154,170,124,0.95),transparent_50%),radial-gradient(circle_at_80%_70%,rgba(201,168,118,0.9),transparent_60%),radial-gradient(circle_at_50%_50%,rgba(31,58,46,1),rgba(45,82,64,1)_80%)]',
-  fiber: 'bg-[repeating-linear-gradient(72deg,rgba(201,168,118,0.5)_0_1px,transparent_1px_4px),repeating-linear-gradient(108deg,rgba(201,168,118,0.4)_0_1px,transparent_1px_6px),linear-gradient(160deg,rgba(217,188,142,1),rgba(201,168,118,1))]',
-  leaf: 'bg-[radial-gradient(ellipse_at_60%_30%,rgba(154,170,124,0.95)_0%,transparent_50%),linear-gradient(180deg,rgba(122,138,92,1)_0%,rgba(31,58,46,1)_100%)]',
-  pulp: 'bg-[radial-gradient(ellipse_at_30%_40%,rgba(244,240,232,0.6)_0_20%,transparent_60%),radial-gradient(ellipse_at_70%_60%,rgba(217,188,142,0.65)_0_25%,transparent_70%),linear-gradient(140deg,rgba(224,217,202,1),rgba(201,168,118,1))]',
+  atmos: 'bg-[radial-gradient(circle_at_30%_20%,var(--biopack-sage-soft)_0%,transparent_50%),radial-gradient(circle_at_80%_70%,var(--biopack-wheat)_0%,transparent_60%),radial-gradient(circle_at_50%_50%,var(--biopack-forest)_0%,var(--biopack-forest-soft)_80%)]',
+  fiber: 'bg-[repeating-linear-gradient(72deg,color-mix(in_oklch,var(--biopack-wheat)_70%,transparent)_0_1px,transparent_1px_4px),repeating-linear-gradient(108deg,color-mix(in_oklch,var(--biopack-wheat)_60%,transparent)_0_1px,transparent_1px_8px),linear-gradient(160deg,var(--biopack-wheat-soft),var(--biopack-wheat))]',
+  leaf: 'bg-[radial-gradient(ellipse_at_60%_30%,var(--biopack-sage-soft)_0%,transparent_50%),linear-gradient(180deg,var(--biopack-sage)_0%,var(--biopack-forest)_100%)]',
+  pulp: 'bg-[radial-gradient(ellipse_at_30%_40%,color-mix(in_oklch,var(--biopack-bg)_50%,transparent)_0_20%,transparent_60%),radial-gradient(ellipse_at_70%_60%,color-mix(in_oklch,var(--biopack-wheat-soft)_60%,transparent)_0_25%,transparent_70%),linear-gradient(140deg,var(--biopack-bg-muted),var(--biopack-wheat))]',
 }
 
 function renderMarkedText(text: string) {
   return text.split(/(\*[^*]+\*)/g).map((part, index) => {
     if (part.startsWith('*') && part.endsWith('*')) {
       return (
-        <em key={`${part}-${index}`} className="font-serif italic text-biopack-text-strong not-italic">
+        <em key={`${part}-${index}`} className="font-serif italic text-biopack-text [font-size:1.08em]">
           {part.slice(1, -1)}
         </em>
       )
@@ -25,7 +25,7 @@ function renderMarkedText(text: string) {
 
 export default function InnovationClimateBlock({block}: {block: InnovationClimateBlockType}) {
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-0 pt-[clamp(64px,9vh,110px)] text-biopack-text-strong">
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-0 pt-[clamp(64px,9vh,110px)] text-biopack-text">
       {block.cards?.length ? (
         <div className="flex flex-col gap-[clamp(56px,9vh,100px)]">
           {block.cards.map((card, index) => (
@@ -34,13 +34,13 @@ export default function InnovationClimateBlock({block}: {block: InnovationClimat
               className="grid gap-[clamp(40px,6vw,100px)] md:grid-cols-2 md:items-center"
             >
               <div className={card.reverse ? 'md:order-2' : ''}>
-                <span className="mb-3 block border-b border-biopack-line pb-[10px] font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">
+                <span className="mb-3 block border-b border-biopack-line pb-3 font-mono text-xs uppercase tracking-[0.18em] text-biopack-text-muted">
                   {card.number}
                 </span>
-                <h2 className="mb-[18px] whitespace-pre-line font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text-strong">
+                <h2 className="mb-5 whitespace-pre-line font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
                   {card.heading}
                 </h2>
-                <p className="max-w-[52ch] text-[15px] leading-[1.6] text-biopack-text-body">
+                <p className="max-w-[52ch] text-base leading-[1.6] text-biopack-text-body">
                   {renderMarkedText(card.body || '')}
                 </p>
               </div>

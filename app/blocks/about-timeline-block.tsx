@@ -26,7 +26,7 @@ function renderMarkedText(text: string) {
   return text.split(/(\*[^*]+\*)/g).map((part, index) => {
     if (part.startsWith('*') && part.endsWith('*')) {
       return (
-        <em key={`${part}-${index}`} className="font-serif text-biopack-text-strong">
+        <em key={`${part}-${index}`} className="font-serif italic text-biopack-text">
           {part.slice(1, -1)}
         </em>
       )
@@ -38,12 +38,12 @@ function renderMarkedText(text: string) {
 
 export default function AboutTimelineBlock({block}: {block: AboutTimelineBlockType}) {
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text-strong">
-      <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr]">
+    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
+      <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] min-[801px]:grid-cols-[1fr_2fr]">
         {block.eyebrow ? (
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
         ) : null}
-        <h2 className="max-w-[12ch] font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text-strong">
+        <h2 className="font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text">
           {(block.heading || '').split('\n').map((line, index) => (
             <span key={`${line}-${index}`} className="block">
               {renderHighlightedLine(line, block.emphasis)}
@@ -56,12 +56,12 @@ export default function AboutTimelineBlock({block}: {block: AboutTimelineBlockTy
         {block.events?.map((event, index) => (
           <div
             key={event._key ?? `${event.year}-${index}`}
-            className="grid items-start gap-6 border-b border-biopack-line py-5 md:grid-cols-[100px_32px_1fr]"
+            className="grid grid-cols-[100px_32px_1fr] items-start gap-6 border-b border-biopack-line py-5"
           >
-            <span className="pt-1 font-mono text-[13px] uppercase tracking-[0.1em] text-biopack-text-muted">{event.year}</span>
+            <span className="pt-1 font-mono text-xs uppercase tracking-[0.1em] text-biopack-text-muted">{event.year}</span>
             <span
               className={[
-                'mt-[6px] h-3 w-3',
+                'mt-2 h-3 w-3 rounded-full',
                 event.dotTone === 'active'
                   ? 'bg-biopack-forest ring-4 ring-biopack-sage/30'
                   : event.dotTone === 'future'
@@ -70,8 +70,8 @@ export default function AboutTimelineBlock({block}: {block: AboutTimelineBlockTy
               ].join(' ')}
             />
             <div>
-              <h4 className="mb-1 font-serif text-[19px] leading-[1.18] tracking-[-0.008em] text-biopack-text-strong">{event.title}</h4>
-              <p className="max-w-[60ch] text-sm leading-[1.6] text-biopack-text-body">{renderMarkedText(event.body || '')}</p>
+              <h4 className="mb-1 font-serif text-[20px] leading-[1.18] tracking-[-0.008em] text-biopack-text">{event.title}</h4>
+              <p className="max-w-[60ch] text-base leading-[1.6] text-biopack-text-body">{renderMarkedText(event.body || '')}</p>
             </div>
           </div>
         ))}

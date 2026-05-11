@@ -10,7 +10,7 @@ const stageClasses: Record<string, string> = {
 
 export default function InnovationPipelineBlock({block}: {block: InnovationPipelineBlockType}) {
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text-strong">
+    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
       <div className="mb-6 flex flex-col gap-3 border-b border-biopack-line pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted sm:flex-row sm:items-center sm:justify-between">
         <span>{block.labelLeft}</span>
         <span>{block.labelRight}</span>
@@ -21,24 +21,24 @@ export default function InnovationPipelineBlock({block}: {block: InnovationPipel
           {block.programs.map((program, index) => (
             <div
               key={program._key ?? `${program.code}-${index}`}
-              className="grid gap-4 border-b border-biopack-line py-5 transition-colors hover:bg-[color:color-mix(in_oklch,var(--biopack-bg-muted)_55%,var(--biopack-bg-accent))] md:grid-cols-[60px_minmax(0,1.4fr)_90px_1fr_60px] md:items-center md:gap-6"
+              className="grid gap-4 border-b border-biopack-line py-5 transition-colors hover:bg-biopack-bg-accent md:grid-cols-[60px_minmax(0,1.4fr)_92px_1fr_60px] md:items-center md:gap-6"
             >
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-biopack-text-muted">
                 {program.code}
               </span>
 
               <div>
-                <h3 className="mb-1 font-serif text-[clamp(20px,2vw,28px)] font-normal leading-[1.2] tracking-[-0.01em] text-biopack-text-strong">
+                <h3 className="mb-2 font-serif text-[clamp(20px,2vw,28px)] font-normal leading-[1.2] tracking-[-0.01em] text-biopack-text">
                   {program.title}
                 </h3>
-                <p className="max-w-[50ch] text-[13px] leading-[1.55] text-biopack-text-body">
+                <p className="max-w-[50ch] text-xs leading-[1.55] text-biopack-text-body">
                   {program.description}
                 </p>
               </div>
 
               <span
                 className={[
-                  'inline-flex w-fit items-center justify-center rounded-full border px-[10px] py-[6px] font-mono text-[10px] uppercase tracking-[0.15em]',
+                  'inline-flex w-fit items-center justify-center rounded-full border px-3 py-2 font-mono text-xs uppercase tracking-[0.15em]',
                   stageClasses[program.stageTone || 'lab'] || stageClasses.lab,
                 ].join(' ')}
               >

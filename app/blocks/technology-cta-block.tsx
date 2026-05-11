@@ -25,14 +25,14 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
 
 export default function TechnologyCtaBlock({block}: {block: TechnologyCtaBlockType}) {
   return (
-    <section className="relative w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)] text-biopack-text-strong">
-      <div className="absolute inset-y-[-10%] left-1/2 right-[-10%] z-0 opacity-45 bg-[repeating-linear-gradient(72deg,rgba(201,168,118,0.5)_0_1px,transparent_1px_4px),repeating-linear-gradient(108deg,rgba(201,168,118,0.4)_0_1px,transparent_1px_6px),linear-gradient(160deg,rgba(217,188,142,1),rgba(201,168,118,1))]" />
+    <section className="relative w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)] text-biopack-text">
+      <div className="absolute inset-y-[-10%] left-1/2 right-[-10%] z-0 opacity-45 bg-[repeating-linear-gradient(72deg,color-mix(in_oklch,var(--biopack-wheat)_70%,transparent)_0_1px,transparent_1px_4px),repeating-linear-gradient(108deg,color-mix(in_oklch,var(--biopack-wheat)_60%,transparent)_0_1px,transparent_1px_8px),linear-gradient(160deg,var(--biopack-wheat-soft),var(--biopack-wheat))]" />
       <div className="relative z-10 max-w-[20ch]">
         {block.eyebrow ? (
           <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
         ) : null}
 
-        <h2 className="mb-12 font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text-strong">
+        <h2 className="mb-12 font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
           {(block.heading || '').split('\n').map((line, index) => (
             <span key={`${line}-${index}`} className="block">
               {renderHighlightedLine(line, block.emphasis)}
@@ -47,7 +47,7 @@ export default function TechnologyCtaBlock({block}: {block: TechnologyCtaBlockTy
         {block.button?.buttonText ? (
           <ResolvedLink
             link={block.button.link}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-biopack-text px-8 py-5 text-[15px] text-biopack-bg transition hover:bg-biopack-forest"
+            className="inline-flex items-center justify-center gap-3 rounded-full bg-biopack-text px-7 py-5 text-base text-biopack-bg transition hover:bg-biopack-forest"
           >
             <span>{block.button.buttonText}</span>
             <span aria-hidden="true">↗</span>
