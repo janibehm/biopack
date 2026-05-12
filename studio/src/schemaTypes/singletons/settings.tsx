@@ -146,5 +146,14 @@ export const settings = defineType({
         }),
       ],
     }),
+    defineField({
+      name: 'ogVideo',
+      title: 'Open Graph Video',
+      type: 'file',
+      description: 'Optional. Used as og:video metadata when the site is shared.',
+      options: {
+        accept: 'video/*',
+      },
+    }),
   ],
 })

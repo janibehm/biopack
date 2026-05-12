@@ -111,5 +111,52 @@ export const blockContent = defineType({
         }),
       ],
     }),
+    defineArrayMember({
+      name: 'video',
+      title: 'Video',
+      type: 'file',
+      options: {
+        accept: 'video/*',
+      },
+      fields: [
+        defineField({
+          name: 'poster',
+          type: 'image',
+          title: 'Poster Image',
+          options: {
+            hotspot: true,
+          },
+        }),
+        defineField({
+          name: 'caption',
+          type: 'string',
+          title: 'Caption',
+        }),
+        defineField({
+          name: 'autoplay',
+          title: 'Autoplay',
+          type: 'boolean',
+          initialValue: false,
+        }),
+        defineField({
+          name: 'muted',
+          title: 'Muted',
+          type: 'boolean',
+          initialValue: false,
+        }),
+        defineField({
+          name: 'loop',
+          title: 'Loop',
+          type: 'boolean',
+          initialValue: false,
+        }),
+        defineField({
+          name: 'showControls',
+          title: 'Show Controls',
+          type: 'boolean',
+          initialValue: true,
+        }),
+      ],
+    }),
   ],
 })

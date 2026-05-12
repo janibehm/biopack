@@ -1,5 +1,7 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {defineVideoField} from '../lib/videoField'
+
 export const roastingProcessCardsBlock = defineType({
   name: 'roastingProcessCardsBlock',
   title: 'Roasting Process Cards',
@@ -36,6 +38,7 @@ export const roastingProcessCardsBlock = defineType({
                 }),
               ],
             }),
+            defineVideoField(),
             defineField({name: 'tone', title: 'Tone', type: 'string', options: {list: [{title: 'Leaf', value: 'leaf'}, {title: 'Pulp', value: 'pulp'}, {title: 'Fiber', value: 'fiber'}, {title: 'Atmos', value: 'atmos'}]}}),
             defineField({name: 'size', title: 'Visual Size', type: 'string', options: {list: [{title: 'Default', value: 'default'}, {title: 'Tall', value: 'tall'}, {title: 'Wide', value: 'wide'}]}}),
             defineField({name: 'reverse', title: 'Reverse Layout', type: 'boolean'}),

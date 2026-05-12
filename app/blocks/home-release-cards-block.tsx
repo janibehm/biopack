@@ -1,5 +1,5 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
-import SanityImage from '@/app/components/SanityImage'
+import SanityMedia from '@/app/components/SanityMedia'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type HomeReleaseCardsBlockType = ExtractPageBuilderType<'homeReleaseCardsBlock'>
@@ -25,7 +25,7 @@ export default function HomeReleaseCardsBlock({block}: {block: HomeReleaseCardsB
         {block.cards?.length ? (
           <div className="grid gap-6 lg:grid-cols-3">
             {block.cards.map((card, index) => {
-              const imageRef = card.image?.asset?._ref
+              const hasMedia = Boolean(card.video?.asset?._ref || card.image?.asset?._ref)
 
               return (
                 <ResolvedLink
@@ -34,12 +34,11 @@ export default function HomeReleaseCardsBlock({block}: {block: HomeReleaseCardsB
                   className={`group flex h-full flex-col gap-5 transition-transform duration-300 hover:-translate-y-1.5 ${card.featured ? 'lg:-mt-8' : ''}`}
                 >
                   <div className={`relative aspect-[5/6] overflow-hidden rounded-[4px] text-biopack-text ${toneClasses[card.tone || 'leaf'] || toneClasses.leaf} ${card.featured ? 'lg:aspect-[3/5]' : ''}`}>
-                    {imageRef ? (
-                      <SanityImage
-                        id={imageRef}
+                    {hasMedia ? (
+                      <SanityMedia
+                        image={card.image}
+                        video={card.video}
                         alt={card.image?.alt || card.title || card.label || ''}
-                        crop={card.image?.crop}
-                        hotspot={card.image?.hotspot}
                         className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     ) : null}

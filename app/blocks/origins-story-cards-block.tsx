@@ -1,4 +1,4 @@
-import SanityImage from '@/app/components/SanityImage'
+import SanityMedia from '@/app/components/SanityMedia'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type OriginsStoryCardsBlockType = ExtractPageBuilderType<'originsStoryCardsBlock'>
@@ -30,7 +30,7 @@ export default function OriginsStoryCardsBlock({block}: {block: OriginsStoryCard
       {block.cards?.length ? (
         <div className="flex flex-col gap-[clamp(56px,9vh,100px)]">
           {block.cards.map((card, index) => {
-            const imageRef = card.image?.asset?._ref
+            const hasMedia = Boolean(card.video?.asset?._ref || card.image?.asset?._ref)
 
             return (
               <article
@@ -56,12 +56,11 @@ export default function OriginsStoryCardsBlock({block}: {block: OriginsStoryCard
                     card.reverse ? 'md:order-1' : '',
                   ].join(' ')}
                 >
-                  {imageRef ? (
-                    <SanityImage
-                      id={imageRef}
+                  {hasMedia ? (
+                    <SanityMedia
+                      image={card.image}
+                      video={card.video}
                       alt={card.image?.alt || card.heading || card.label || ''}
-                      crop={card.image?.crop}
-                      hotspot={card.image?.hotspot}
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   ) : (

@@ -1,4 +1,4 @@
-import SanityImage from '@/app/components/SanityImage'
+import SanityMedia from '@/app/components/SanityMedia'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type RoastingProcessCardsBlockType = ExtractPageBuilderType<'roastingProcessCardsBlock'>
@@ -35,7 +35,7 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
       <div className="flex flex-col gap-[clamp(48px,8vh,80px)]">
         {block.cards?.map((card, index) => {
-          const imageRef = card.image?.asset?._ref
+          const hasMedia = Boolean(card.video?.asset?._ref || card.image?.asset?._ref)
 
           return (
             <article
@@ -75,12 +75,11 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
                     : 'col-start-3 row-start-1 max-[900px]:col-span-full max-[900px]:row-start-2',
                 ].join(' ')}
               >
-                {imageRef ? (
-                  <SanityImage
-                    id={imageRef}
+                {hasMedia ? (
+                  <SanityMedia
+                    image={card.image}
+                    video={card.video}
                     alt={card.image?.alt || card.heading || card.label || ''}
-                    crop={card.image?.crop}
-                    hotspot={card.image?.hotspot}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 ) : (

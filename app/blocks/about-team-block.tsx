@@ -1,7 +1,8 @@
-import SanityImage from '@/app/components/SanityImage'
+import SanityMedia from '@/app/components/SanityMedia'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type AboutRoasteryTeamBlockType = ExtractPageBuilderType<'aboutRoasteryTeamBlock'>
+type AboutTeamVideo = Parameters<typeof SanityMedia>[0]['video']
 
 const toneClasses: Record<string, string> = {
   atmos: 'bg-[radial-gradient(circle_at_30%_20%,var(--biopack-sage-soft)_0%,transparent_50%),radial-gradient(circle_at_80%_70%,var(--biopack-wheat)_0%,transparent_60%),radial-gradient(circle_at_50%_50%,var(--biopack-forest)_0%,var(--biopack-forest-soft)_80%)]',
@@ -48,17 +49,17 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
 
       <div className="grid grid-cols-2 gap-6 min-[901px]:grid-cols-4">
         {block.members?.map((member, index) => {
-          const imageRef = member.image?.asset?._ref
+          const video = (member as {video?: AboutTeamVideo}).video
+          const hasMedia = Boolean(video?.asset?._ref || member.image?.asset?._ref)
 
           return (
             <article key={member._key ?? `${member.name}-${index}`} className="flex flex-col gap-4">
               <div className={['relative aspect-[4/5] w-full overflow-hidden rounded-[4px]', toneClasses[member.tone || 'leaf'] || toneClasses.leaf].join(' ')}>
-                {imageRef ? (
-                  <SanityImage
-                    id={imageRef}
+                {hasMedia ? (
+                  <SanityMedia
+                    image={member.image}
+                    video={video}
                     alt={member.image?.alt || member.name || member.label || ''}
-                    crop={member.image?.crop}
-                    hotspot={member.image?.hotspot}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 ) : (

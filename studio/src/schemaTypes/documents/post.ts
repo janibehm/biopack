@@ -1,6 +1,8 @@
 import {defineField, defineType} from 'sanity'
 import {DocumentTextIcon} from '@sanity/icons'
 
+import {defineVideoField} from '../lib/videoField'
+
 /**
  * Post schema for blog posts.
  * Learn more: https://www.sanity.io/docs/studio/schema-types
@@ -51,6 +53,10 @@ export const post = defineType({
           type: 'string',
         }),
       ],
+    }),
+    defineVideoField({
+      name: 'coverVideo',
+      title: 'Cover Video',
     }),
     defineField({
       name: 'date',

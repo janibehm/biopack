@@ -1,5 +1,7 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {defineVideoField} from '../lib/videoField'
+
 export const originsStoryCardsBlock = defineType({
   name: 'originsStoryCardsBlock',
   title: 'Origin Story Cards',
@@ -36,6 +38,7 @@ export const originsStoryCardsBlock = defineType({
                 }),
               ],
             }),
+            defineVideoField(),
             defineField({
               name: 'tone',
               title: 'Visual Tone',

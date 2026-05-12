@@ -1,7 +1,8 @@
-import SanityImage from '@/app/components/SanityImage'
+import SanityMedia from '@/app/components/SanityMedia'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type CoffeesCategoriesBlockType = ExtractPageBuilderType<'coffeesCategoriesBlock'>
+type IndustryVideo = Parameters<typeof SanityMedia>[0]['video']
 
 const toneClasses: Record<string, string> = {
   atmos: 'bg-[radial-gradient(circle_at_30%_20%,var(--biopack-sage-soft)_0%,transparent_50%),radial-gradient(circle_at_80%_70%,var(--biopack-wheat)_0%,transparent_60%),radial-gradient(circle_at_50%_50%,var(--biopack-forest)_0%,var(--biopack-forest-soft)_80%)]',
@@ -21,7 +22,8 @@ export default function CoffeesCategoriesBlock({block}: {block: CoffeesCategorie
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
       <div className="flex flex-col gap-[clamp(56px,9vh,100px)]">
         {block.industries?.map((industry, index) => {
-          const imageRef = industry.image?.asset?._ref
+          const video = (industry as {video?: IndustryVideo}).video
+          const hasMedia = Boolean(video?.asset?._ref || industry.image?.asset?._ref)
 
           return (
             <article
@@ -36,12 +38,11 @@ export default function CoffeesCategoriesBlock({block}: {block: CoffeesCategorie
                   industry.reverse ? 'min-[901px]:order-2' : '',
                 ].join(' ')}
               >
-                {imageRef ? (
-                  <SanityImage
-                    id={imageRef}
+                {hasMedia ? (
+                  <SanityMedia
+                    image={industry.image}
+                    video={video}
                     alt={industry.image?.alt || industry.heading || industry.label || ''}
-                    crop={industry.image?.crop}
-                    hotspot={industry.image?.hotspot}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 ) : (

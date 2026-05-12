@@ -1,6 +1,8 @@
 import {defineField, defineType} from 'sanity'
 import {StarIcon, ComposeSparklesIcon, ImageIcon, LinkIcon} from '@sanity/icons'
 
+import {defineVideoField} from '../lib/videoField'
+
 /**
  * Hero schema object for full-width hero sections.
  * Learn more: https://www.sanity.io/docs/studio/object-type
@@ -77,6 +79,7 @@ export const hero = defineType({
         }),
       ],
     }),
+    defineVideoField(),
   ],
   preview: {
     select: {

@@ -15,7 +15,7 @@ import * as demo from '@/sanity/lib/demo'
 import {SanityLive} from '@/sanity/lib/live'
 import {client} from '@/sanity/lib/client'
 import {settingsQuery} from '@/sanity/lib/queries'
-import {resolveOpenGraphImage} from '@/sanity/lib/utils'
+import {resolveOpenGraphImage, resolveOpenGraphVideo} from '@/sanity/lib/utils'
 import {handleError} from '@/app/client-utils'
 
 /**
@@ -30,6 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
     typeof description === 'string' ? description : toPlainText(description)
 
   const ogImage = resolveOpenGraphImage(settings?.ogImage)
+  const ogVideo = resolveOpenGraphVideo(settings?.ogVideo)
   let metadataBase: URL | undefined = undefined
   try {
     metadataBase = settings?.ogImage?.metadataBase
@@ -47,6 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: resolvedDescription,
     openGraph: {
       images: ogImage ? [ogImage] : [],
+      videos: ogVideo ? [ogVideo] : [],
     },
   }
 }

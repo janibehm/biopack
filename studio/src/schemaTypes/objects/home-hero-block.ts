@@ -1,5 +1,7 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {defineVideoField} from '../lib/videoField'
+
 export const homeHeroBlock = defineType({
   name: 'homeHeroBlock',
   title: 'Home Hero',
@@ -85,6 +87,7 @@ export const homeHeroBlock = defineType({
         }),
       ],
     }),
+    defineVideoField(),
     defineField({
       name: 'specs',
       title: 'Specs',

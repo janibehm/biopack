@@ -1,6 +1,8 @@
 import {defineField, defineType} from 'sanity'
 import {UserIcon} from '@sanity/icons'
 
+import {defineVideoField} from '../lib/videoField'
+
 /**
  * Person schema for authors and team members.
  * Learn more: https://www.sanity.io/docs/studio/schema-types
@@ -40,6 +42,10 @@ export const person = defineType({
           type: 'string',
         }),
       ],
+    }),
+    defineVideoField({
+      name: 'pictureVideo',
+      title: 'Picture Video',
     }),
     defineField({
       name: 'role',

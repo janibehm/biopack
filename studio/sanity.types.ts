@@ -27,7 +27,58 @@ export type ObjectImage = {
   media?: unknown; // Unable to locate the referenced type "media" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
+  video?: Video;
   alt?: string;
+  _type: "image";
+};
+
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+};
+
+export type Video = {
+  asset?: SanityFileAssetReference;
+  media?: unknown; // Unable to locate the referenced type "video.media" in schema
+  poster?: Poster;
+  autoplay?: boolean;
+  muted?: boolean;
+  loop?: boolean;
+  showControls?: boolean;
+  _type: "file";
+};
+
+export type Poster = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "poster.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
+export type VideoPoster = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "video.poster.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
+export type Poster1 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "poster.media1" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
+export type VideoPoster1 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "video.poster.media1" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
   _type: "image";
 };
 
@@ -36,7 +87,35 @@ export type IndustriesObjectImage = {
   media?: unknown; // Unable to locate the referenced type "object.image.media" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
+  video?: ImageVideo;
   alt?: string;
+  _type: "image";
+};
+
+export type ImageVideo = {
+  asset?: SanityFileAssetReference;
+  media?: unknown; // Unable to locate the referenced type "image.video.media" in schema
+  poster?: ImageVideoPoster;
+  autoplay?: boolean;
+  muted?: boolean;
+  loop?: boolean;
+  showControls?: boolean;
+  _type: "file";
+};
+
+export type ImageVideoPoster = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "image.video.poster.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
+export type Poster2 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "poster.media2" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
   _type: "image";
 };
 
@@ -49,6 +128,25 @@ export type CardsObjectImage = {
   _type: "image";
 };
 
+export type ObjectVideo = {
+  asset?: SanityFileAssetReference;
+  media?: unknown; // Unable to locate the referenced type "object.video.media" in schema
+  poster?: ObjectVideoPoster;
+  autoplay?: boolean;
+  muted?: boolean;
+  loop?: boolean;
+  showControls?: boolean;
+  _type: "file";
+};
+
+export type ObjectVideoPoster = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "object.video.poster.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
 export type Image1 = {
   asset?: SanityImageAssetReference;
   media?: unknown; // Unable to locate the referenced type "object.image.media1" in schema
@@ -58,12 +156,50 @@ export type Image1 = {
   _type: "image";
 };
 
+export type CardsObjectVideo = {
+  asset?: SanityFileAssetReference;
+  media?: unknown; // Unable to locate the referenced type "cards.object.video.media" in schema
+  poster?: CardsObjectVideoPoster;
+  autoplay?: boolean;
+  muted?: boolean;
+  loop?: boolean;
+  showControls?: boolean;
+  _type: "file";
+};
+
+export type CardsObjectVideoPoster = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "cards.object.video.poster.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
 export type ObjectImage1 = {
   asset?: SanityImageAssetReference;
   media?: unknown; // Unable to locate the referenced type "cards.object.image.media1" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   alt?: string;
+  _type: "image";
+};
+
+export type Video1 = {
+  asset?: SanityFileAssetReference;
+  media?: unknown; // Unable to locate the referenced type "object.video.media1" in schema
+  poster?: ObjectVideoPoster1;
+  autoplay?: boolean;
+  muted?: boolean;
+  loop?: boolean;
+  showControls?: boolean;
+  _type: "file";
+};
+
+export type ObjectVideoPoster1 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "object.video.poster.media1" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
   _type: "image";
 };
 
@@ -96,6 +232,7 @@ export type RoastingProcessCardsBlock = {
     label?: string;
     corner?: string;
     image?: ObjectImage1;
+    video?: Video1;
     tone?: "leaf" | "pulp" | "fiber" | "atmos";
     size?: "default" | "tall" | "wide";
     reverse?: boolean;
@@ -200,6 +337,7 @@ export type HomeReleaseCardsBlock = {
     description?: string;
     label?: string;
     image?: Image1;
+    video?: CardsObjectVideo;
     tone?: "leaf" | "pulp" | "fiber";
     featured?: boolean;
     link?: Link;
@@ -247,6 +385,7 @@ export type OriginsStoryCardsBlock = {
     label?: string;
     corner?: string;
     image?: CardsObjectImage;
+    video?: ObjectVideo;
     tone?: "leaf" | "pulp" | "fiber" | "atmos";
     reverse?: boolean;
     _key: string;
@@ -295,6 +434,16 @@ export type HomeHeroBlock = {
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
+  };
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    poster?: Poster2;
+    autoplay?: boolean;
+    muted?: boolean;
+    loop?: boolean;
+    showControls?: boolean;
+    _type: "file";
   };
   specs?: Array<{
     label?: string;
@@ -374,6 +523,16 @@ export type CallToAction = {
     alt?: string;
     _type: "image";
   };
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    poster?: VideoPoster1;
+    autoplay?: boolean;
+    muted?: boolean;
+    loop?: boolean;
+    showControls?: boolean;
+    _type: "file";
+  };
   theme?: "light" | "dark";
   contentAlignment?: "contentFirst" | "imageFirst";
 };
@@ -392,6 +551,16 @@ export type Hero = {
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
+  };
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    poster?: Poster1;
+    autoplay?: boolean;
+    muted?: boolean;
+    loop?: boolean;
+    showControls?: boolean;
+    _type: "file";
   };
 };
 
@@ -464,6 +633,18 @@ export type BlockContent = Array<
       alt?: string;
       caption?: string;
       _type: "image";
+      _key: string;
+    }
+  | {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      poster?: VideoPoster;
+      caption?: string;
+      autoplay?: boolean;
+      muted?: boolean;
+      loop?: boolean;
+      showControls?: boolean;
+      _type: "video";
       _key: string;
     }
 >;
@@ -644,6 +825,11 @@ export type Settings = {
     metadataBase?: string;
     _type: "image";
   };
+  ogVideo?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
 };
 
 export type SanityImageCrop = {
@@ -686,6 +872,22 @@ export type Post = {
     alt?: string;
     _type: "image";
   };
+  coverVideo?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    poster?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+    autoplay?: boolean;
+    muted?: boolean;
+    loop?: boolean;
+    showControls?: boolean;
+    _type: "file";
+  };
   date?: string;
   author?: PersonReference;
   body?: BlockContent;
@@ -706,6 +908,22 @@ export type Person = {
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
+  };
+  pictureVideo?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    poster?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+    autoplay?: boolean;
+    muted?: boolean;
+    loop?: boolean;
+    showControls?: boolean;
+    _type: "file";
   };
   role?: string;
   bio?: string;
@@ -1064,10 +1282,25 @@ export type Geopoint = {
 export type AllSanitySchemaTypes =
   | SanityImageAssetReference
   | ObjectImage
+  | SanityFileAssetReference
+  | Video
+  | Poster
+  | VideoPoster
+  | Poster1
+  | VideoPoster1
   | IndustriesObjectImage
+  | ImageVideo
+  | ImageVideoPoster
+  | Poster2
   | CardsObjectImage
+  | ObjectVideo
+  | ObjectVideoPoster
   | Image1
+  | CardsObjectVideo
+  | CardsObjectVideoPoster
   | ObjectImage1
+  | Video1
+  | ObjectVideoPoster1
   | HomeSubscriptionCtaBlock
   | RoastingSpecSheetsCtaBlock
   | RoastingProcessCardsBlock

@@ -1,5 +1,5 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
-import SanityImage from '@/app/components/SanityImage'
+import SanityMedia from '@/app/components/SanityMedia'
 import {ParallaxShift} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
@@ -29,7 +29,7 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
   const marqueeItems = block.marqueeItems?.length
     ? [...block.marqueeItems, ...block.marqueeItems]
     : []
-  const imageRef = block.image?.asset?._ref
+  const hasMedia = Boolean(block.video?.asset?._ref || block.image?.asset?._ref)
 
   return (
     <section className="relative flex w-full flex-col overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-16 pt-[112px] text-biopack-text">
@@ -84,12 +84,11 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
             <ParallaxShift amount={0.06}>
               <aside className="flex flex-col gap-5">
                 <div className="relative aspect-[4/5] w-full max-h-[540px] overflow-hidden rounded-[4px] border border-biopack-line bg-[radial-gradient(ellipse_at_60%_30%,var(--biopack-sage-soft)_0%,transparent_50%),linear-gradient(180deg,var(--biopack-sage)_0%,var(--biopack-forest)_100%)] text-biopack-text">
-                  {imageRef ? (
-                    <SanityImage
-                      id={imageRef}
+                  {hasMedia ? (
+                    <SanityMedia
+                      image={block.image}
+                      video={block.video}
                       alt={block.image?.alt || block.materialLabel || ''}
-                      crop={block.image?.crop}
-                      hotspot={block.image?.hotspot}
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   ) : null}

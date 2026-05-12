@@ -1,6 +1,8 @@
 import {defineField, defineType} from 'sanity'
 import {InlineIcon} from '@sanity/icons'
 
+import {defineVideoField} from '../lib/videoField'
+
 /**
  * Call to Action schema object.
  * Learn more: https://www.sanity.io/docs/studio/object-type
@@ -50,6 +52,7 @@ export const callToAction = defineType({
         }),
       ],
     }),
+    defineVideoField(),
     defineField({
       name: 'theme',
       title: 'Theme',
