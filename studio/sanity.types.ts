@@ -230,6 +230,7 @@ export type VideoPoster3 = {
 export type HomeSubscriptionCtaBlock = {
   _type: "homeSubscriptionCtaBlock";
   eyebrow?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   heading: string;
   emphasis?: string;
   statValue?: string;
@@ -259,6 +260,7 @@ export type HomeSubscriptionCtaBlock = {
 export type RoastingSpecSheetsCtaBlock = {
   _type: "roastingSpecSheetsCtaBlock";
   eyebrow?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   heading?: string;
   emphasis?: string;
   body?: string;
@@ -285,6 +287,7 @@ export type RoastingSpecSheetsCtaBlock = {
 
 export type RoastingProcessCardsBlock = {
   _type: "roastingProcessCardsBlock";
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   cards?: Array<{
     number?: string;
     heading?: string;
@@ -390,6 +393,7 @@ export type HomeProofStatsBlock = {
 export type HomeReleaseCardsBlock = {
   _type: "homeReleaseCardsBlock";
   eyebrow?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   heading: string;
   cards?: Array<{
     number?: string;
@@ -438,6 +442,7 @@ export type OriginsPriceTransparencyBlock = {
 
 export type OriginsStoryCardsBlock = {
   _type: "originsStoryCardsBlock";
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   cards?: Array<{
     number?: string;
     heading?: string;
@@ -516,6 +521,7 @@ export type HomeHeroBlock = {
 export type CoffeesWholesaleSampleCtaBlock = {
   _type: "coffeesWholesaleSampleCtaBlock";
   eyebrow?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   heading?: string;
   emphasis?: string;
   body?: string;
@@ -817,6 +823,7 @@ export type AboutRoasteryTeamBlock = {
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   members?: Array<{
     label?: string;
     name?: string;

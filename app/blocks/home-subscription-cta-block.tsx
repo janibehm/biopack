@@ -1,5 +1,6 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
 import SanityMedia from '@/app/components/SanityMedia'
+import {resolveMediaFilterClass} from '@/app/lib/mediaFilter'
 import {AnimatedCount} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
@@ -32,6 +33,7 @@ export default function HomeSubscriptionCtaBlock({block}: {block: HomeSubscripti
   const hasExplicitPlus = /\+$/.test(block.statValue || '')
   const statSuffix = !hasExplicitPlus && block.statLabel === 'brands' ? '+' : ''
   const hasMedia = Boolean(block.video?.asset?._ref || block.image?.asset?._ref)
+  const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
     <section className="relative w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)] text-biopack-text">
@@ -42,7 +44,7 @@ export default function HomeSubscriptionCtaBlock({block}: {block: HomeSubscripti
               image={block.image}
               video={block.video}
               alt={block.image?.alt || block.heading || ''}
-              className="absolute inset-0 h-full w-full object-cover"
+              className={['absolute inset-0 h-full w-full object-cover', mediaFilterClass].join(' ')}
             />
           </div>
         ) : null}

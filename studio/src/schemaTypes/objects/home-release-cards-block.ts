@@ -1,5 +1,6 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {defineMediaFilterField} from '../lib/mediaFilterField'
 import {defineVideoField} from '../lib/videoField'
 
 export const homeReleaseCardsBlock = defineType({
@@ -13,6 +14,7 @@ export const homeReleaseCardsBlock = defineType({
       type: 'string',
       initialValue: "This week's release",
     }),
+    defineMediaFilterField(),
     defineField({
       name: 'heading',
       title: 'Heading',

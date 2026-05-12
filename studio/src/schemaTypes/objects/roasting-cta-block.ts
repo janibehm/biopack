@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 
+import {defineMediaFilterField} from '../lib/mediaFilterField'
 import {defineVideoField} from '../lib/videoField'
 
 export const roastingSpecSheetsCtaBlock = defineType({
@@ -8,6 +9,7 @@ export const roastingSpecSheetsCtaBlock = defineType({
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: "This week's roasts"}),
+    defineMediaFilterField(),
     defineField({name: 'heading', title: 'Heading', type: 'text', rows: 3, initialValue: 'Now,\nbrew it.'}),
     defineField({name: 'emphasis', title: 'Emphasis Word', type: 'string', initialValue: 'brew it.' }),
     defineField({name: 'body', title: 'Body', type: 'text', rows: 3, initialValue: 'The curves, the cupping, the long mornings on the drum — it all ends in a bag. *Pick the one that sounds like your cup.*'}),

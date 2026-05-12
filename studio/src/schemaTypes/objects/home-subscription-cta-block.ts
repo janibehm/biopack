@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 
+import {defineMediaFilterField} from '../lib/mediaFilterField'
 import {defineVideoField} from '../lib/videoField'
 
 export const homeSubscriptionCtaBlock = defineType({
@@ -13,6 +14,7 @@ export const homeSubscriptionCtaBlock = defineType({
       type: 'string',
       initialValue: 'Subscribe',
     }),
+    defineMediaFilterField(),
     defineField({
       name: 'heading',
       title: 'Heading',

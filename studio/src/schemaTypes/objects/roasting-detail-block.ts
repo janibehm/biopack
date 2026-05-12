@@ -1,5 +1,6 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {defineMediaFilterField} from '../lib/mediaFilterField'
 import {defineVideoField} from '../lib/videoField'
 
 export const roastingProcessCardsBlock = defineType({
@@ -7,6 +8,7 @@ export const roastingProcessCardsBlock = defineType({
   title: 'Roasting Process Cards',
   type: 'object',
   fields: [
+    defineMediaFilterField(),
     defineField({
       name: 'cards',
       title: 'Detail Cards',
