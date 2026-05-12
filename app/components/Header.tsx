@@ -14,19 +14,35 @@ const navLinks = [
 ]
 
 export default function Header() {
+  const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const pathname = usePathname()
+  const [overDarkHero, setOverDarkHero] = useState(pathname === '/')
   const closeMobileMenu = () => setMobileOpen(false)
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 12)
+    const hero = pathname === '/' ? document.querySelector('[data-hero="dark"]') : null
+    const HEADER_OFFSET = 80
 
-    onScroll()
-    window.addEventListener('scroll', onScroll, {passive: true})
+    const update = () => {
+      setIsScrolled(window.scrollY > 12)
+      if (hero) {
+        const rect = hero.getBoundingClientRect()
+        setOverDarkHero(rect.bottom > HEADER_OFFSET)
+      } else {
+        setOverDarkHero(false)
+      }
+    }
 
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    update()
+    window.addEventListener('scroll', update, {passive: true})
+    window.addEventListener('resize', update, {passive: true})
+
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [pathname])
 
   const isActiveLink = (href: string) => {
     if (href === '/') return pathname === '/'
@@ -36,17 +52,39 @@ export default function Header() {
   return (
     <header
       className={[
-        'fixed inset-x-0 top-0 z-50 border-b px-[clamp(20px,4vw,64px)] py-4 backdrop-blur-[20px] transition-colors duration-300',
-        isScrolled
-          ? 'border-biopack-line bg-[color:color-mix(in_oklch,var(--biopack-bg)_88%,transparent)]'
-          : 'border-transparent bg-[color:color-mix(in_oklch,var(--biopack-bg)_80%,transparent)]',
+        'fixed inset-x-0 top-0 z-50 border-b px-[clamp(20px,4vw,64px)] py-4 transition-colors duration-300',
+        overDarkHero
+          ? 'border-[color:color-mix(in_oklch,#f4f0e8_18%,transparent)] bg-[color:color-mix(in_oklch,#0a120c_38%,transparent)] backdrop-blur-[28px] backdrop-saturate-[1.15]'
+          : isScrolled
+            ? 'border-biopack-line bg-[color:color-mix(in_oklch,var(--biopack-bg)_88%,transparent)] backdrop-blur-[20px]'
+            : 'border-transparent bg-[color:color-mix(in_oklch,var(--biopack-bg)_80%,transparent)] backdrop-blur-[20px]',
       ].join(' ')}
     >
       <div className="grid grid-cols-[auto_1fr_auto] items-center gap-6 max-[900px]:grid-cols-[1fr_auto]">
-        <Link href="/" onClick={closeMobileMenu} className="flex items-baseline gap-2 font-serif text-[24px] tracking-[-0.015em] text-biopack-text-strong">
-          <span className="mt-[1px] inline-block h-3 w-3 rounded-full bg-biopack-forest" aria-hidden="true" />
+        <Link
+          href="/"
+          onClick={closeMobileMenu}
+          className={[
+            'flex items-baseline gap-2 font-serif text-[24px] tracking-[-0.015em] transition-colors duration-300',
+            overDarkHero ? 'text-[#fdf9ed]' : 'text-biopack-text-strong',
+          ].join(' ')}
+        >
+          <span
+            className={[
+              'mt-[1px] inline-block h-3 w-3 rounded-full transition-colors duration-300',
+              overDarkHero ? 'bg-[#d9bc8e]' : 'bg-biopack-forest',
+            ].join(' ')}
+            aria-hidden="true"
+          />
           <span>Meridian</span>
-          <span className="hidden whitespace-nowrap rounded-full border border-biopack-line px-2 py-1 font-mono text-[12px] uppercase tracking-[0.12em] text-biopack-text-muted min-[1100px]:inline-flex">
+          <span
+            className={[
+              'hidden whitespace-nowrap rounded-full border px-2 py-1 font-mono text-[12px] uppercase tracking-[0.12em] transition-colors duration-300 min-[1100px]:inline-flex',
+              overDarkHero
+                ? 'border-[color:color-mix(in_oklch,#f4f0e8_40%,transparent)] text-[#d4cdb9]'
+                : 'border-biopack-line text-biopack-text-muted',
+            ].join(' ')}
+          >
             M-001 / 26
           </span>
         </Link>
@@ -63,17 +101,22 @@ export default function Header() {
                     onClick={closeMobileMenu}
                     aria-current={isActive ? 'page' : undefined}
                     className={[
-                      'group relative block py-1 text-[12px] tracking-[0.02em] transition-colors',
-                      isActive
-                        ? 'text-biopack-text-strong'
-                        : 'text-biopack-text-body hover:text-biopack-text-strong',
+                      'group relative block py-1 text-[12px] tracking-[0.02em] transition-colors duration-300',
+                      overDarkHero
+                        ? isActive
+                          ? 'text-[#fdf9ed]'
+                          : 'text-[#d4cdb9] hover:text-[#fdf9ed]'
+                        : isActive
+                          ? 'text-biopack-text-strong'
+                          : 'text-biopack-text-body hover:text-biopack-text-strong',
                     ].join(' ')}
                   >
                     {link.label}
                     <span
                       aria-hidden="true"
                       className={[
-                        'absolute inset-x-0 bottom-0 h-px origin-left bg-biopack-text-strong transition-transform duration-300',
+                        'absolute inset-x-0 bottom-0 h-px origin-left transition-all duration-300',
+                        overDarkHero ? 'bg-[#fdf9ed]' : 'bg-biopack-text-strong',
                         isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
                       ].join(' ')}
                     />
@@ -88,7 +131,12 @@ export default function Header() {
           <Link
             href="/contact"
             onClick={closeMobileMenu}
-            className="inline-flex items-center gap-2 rounded-full bg-biopack-forest px-5 py-3 text-[12px] tracking-[0.01em] text-biopack-bg transition-transform duration-200 hover:-translate-y-px hover:bg-biopack-forest-soft max-[900px]:hidden"
+            className={[
+              'inline-flex items-center gap-2 rounded-full px-5 py-3 text-[12px] tracking-[0.01em] transition-all duration-300 hover:-translate-y-px max-[900px]:hidden',
+              overDarkHero
+                ? 'bg-[#f4f0e8] text-[#15281f] hover:bg-[#fdf9ed]'
+                : 'bg-biopack-forest text-biopack-bg hover:bg-biopack-forest-soft',
+            ].join(' ')}
           >
             <span>Order beans</span>
             <span aria-hidden="true">↗</span>
@@ -96,7 +144,12 @@ export default function Header() {
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-biopack-line text-biopack-text-strong min-[901px]:hidden"
+            className={[
+              'inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-300 min-[901px]:hidden',
+              overDarkHero
+                ? 'border-[color:color-mix(in_oklch,#f4f0e8_45%,transparent)] text-[#fdf9ed]'
+                : 'border-biopack-line text-biopack-text-strong',
+            ].join(' ')}
             onClick={() => setMobileOpen((open) => !open)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
