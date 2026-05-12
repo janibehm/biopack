@@ -119,6 +119,14 @@ export type Poster2 = {
   _type: "image";
 };
 
+export type VideoPoster2 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "video.poster.media2" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
 export type CardsObjectImage = {
   asset?: SanityImageAssetReference;
   media?: unknown; // Unable to locate the referenced type "cards.object.image.media" in schema
@@ -203,17 +211,17 @@ export type ObjectVideoPoster1 = {
   _type: "image";
 };
 
-export type VideoPoster2 = {
+export type Poster3 = {
   asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "video.poster.media2" in schema
+  media?: unknown; // Unable to locate the referenced type "poster.media3" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   _type: "image";
 };
 
-export type Poster3 = {
+export type VideoPoster3 = {
   asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "poster.media3" in schema
+  media?: unknown; // Unable to locate the referenced type "video.poster.media3" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   _type: "image";
@@ -239,7 +247,7 @@ export type HomeSubscriptionCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: Poster3;
+    poster?: VideoPoster3;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -266,7 +274,7 @@ export type RoastingSpecSheetsCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: VideoPoster2;
+    poster?: Poster3;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -490,7 +498,7 @@ export type HomeHeroBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: Poster2;
+    poster?: VideoPoster2;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -512,6 +520,24 @@ export type CoffeesWholesaleSampleCtaBlock = {
   emphasis?: string;
   body?: string;
   button?: Button;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    poster?: Poster2;
+    autoplay?: boolean;
+    muted?: boolean;
+    loop?: boolean;
+    showControls?: boolean;
+    _type: "file";
+  };
 };
 
 export type CoffeesBeanCatalogueBlock = {
@@ -1344,6 +1370,7 @@ export type AllSanitySchemaTypes =
   | ImageVideo
   | ImageVideoPoster
   | Poster2
+  | VideoPoster2
   | CardsObjectImage
   | ObjectVideo
   | ObjectVideoPoster
@@ -1353,8 +1380,8 @@ export type AllSanitySchemaTypes =
   | ObjectImage1
   | Video1
   | ObjectVideoPoster1
-  | VideoPoster2
   | Poster3
+  | VideoPoster3
   | HomeSubscriptionCtaBlock
   | RoastingSpecSheetsCtaBlock
   | RoastingProcessCardsBlock
@@ -1686,6 +1713,24 @@ export type GetPageQueryResult = {
             openInNewTab?: boolean;
           } | null;
         } | null;
+        image?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+        };
+        video?: {
+          asset?: SanityFileAssetReference;
+          media?: unknown;
+          poster?: Poster2;
+          autoplay?: boolean;
+          muted?: boolean;
+          loop?: boolean;
+          showControls?: boolean;
+          _type: "file";
+        };
       }
     | {
         _key: string;
@@ -1825,7 +1870,7 @@ export type GetPageQueryResult = {
         video?: {
           asset?: SanityFileAssetReference;
           media?: unknown;
-          poster?: Poster2;
+          poster?: VideoPoster2;
           autoplay?: boolean;
           muted?: boolean;
           loop?: boolean;
@@ -1915,7 +1960,7 @@ export type GetPageQueryResult = {
         video?: {
           asset?: SanityFileAssetReference;
           media?: unknown;
-          poster?: Poster3;
+          poster?: VideoPoster3;
           autoplay?: boolean;
           muted?: boolean;
           loop?: boolean;
@@ -2120,7 +2165,7 @@ export type GetPageQueryResult = {
         video?: {
           asset?: SanityFileAssetReference;
           media?: unknown;
-          poster?: VideoPoster2;
+          poster?: Poster3;
           autoplay?: boolean;
           muted?: boolean;
           loop?: boolean;

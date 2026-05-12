@@ -40,32 +40,34 @@ export default function RoastingSpecSheetsCtaBlock({block}: {block: RoastingSpec
           />
         </div>
       ) : null}
-      <div className="relative z-10 max-w-[20ch]">
-        {block.eyebrow ? (
-          <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
-        ) : null}
+      <div className="relative z-10 w-1/2 max-[900px]:w-full">
+        <div className="text-center">
+          {block.eyebrow ? (
+            <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
+          ) : null}
 
-        <h2 className="mb-12 font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
-          {(block.heading || '').split('\n').map((line, index) => (
-            <span key={`${line}-${index}`} className="block">
-              {renderHighlightedLine(line, block.emphasis)}
-            </span>
-          ))}
-        </h2>
+          <h2 className="mb-12 font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
+            {(block.heading || '').split('\n').map((line, index) => (
+              <span key={`${line}-${index}`} className="block">
+                {renderHighlightedLine(line, block.emphasis)}
+              </span>
+            ))}
+          </h2>
 
-        {block.body ? (
-          <p className="mb-12 max-w-[42ch] text-base leading-[1.65] text-biopack-text-body">{block.body}</p>
-        ) : null}
+          {block.body ? (
+            <p className="mx-auto mb-12 max-w-[42ch] text-base leading-[1.65] text-biopack-text-body">{block.body}</p>
+          ) : null}
 
-        {block.button?.buttonText ? (
-          <ResolvedLink
-            link={block.button.link}
-            className="inline-flex items-center justify-center gap-3 rounded-full bg-biopack-text px-7 py-5 text-base text-biopack-bg transition hover:bg-biopack-forest"
-          >
-            <span>{block.button.buttonText}</span>
-            <span aria-hidden="true">↗</span>
-          </ResolvedLink>
-        ) : null}
+          {block.button?.buttonText ? (
+            <ResolvedLink
+              link={block.button.link}
+              className="inline-flex items-center justify-center gap-3 rounded-full bg-biopack-text px-7 py-5 text-base text-biopack-bg transition hover:bg-biopack-forest"
+            >
+              <span>{block.button.buttonText}</span>
+              <span aria-hidden="true">↗</span>
+            </ResolvedLink>
+          ) : null}
+        </div>
       </div>
     </section>
   )

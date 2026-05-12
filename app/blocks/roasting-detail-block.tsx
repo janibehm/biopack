@@ -11,9 +11,9 @@ const toneClasses: Record<string, string> = {
 }
 
 const sizeClasses: Record<string, string> = {
-  default: 'aspect-[4/5] max-h-[480px]',
-  tall: 'aspect-[3/5] max-h-[680px] max-[900px]:aspect-[4/5] max-[900px]:max-h-[480px]',
-  wide: 'aspect-[6/5] max-h-[420px] max-[900px]:aspect-[4/5] max-[900px]:max-h-[480px]',
+  default: 'aspect-[4/5] max-h-[480px] max-[900px]:max-h-[440px]',
+  tall: 'aspect-[4/5] max-h-[580px] max-[900px]:max-h-[440px]',
+  wide: 'aspect-[5/4] max-h-[440px] max-[900px]:aspect-[4/5] max-[900px]:max-h-[440px]',
 }
 
 function renderMarkedText(text: string) {
