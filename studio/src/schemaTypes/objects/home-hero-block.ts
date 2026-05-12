@@ -54,7 +54,7 @@ export const homeHeroBlock = defineType({
       title: 'Secondary Button',
       type: 'button',
       initialValue: {
-        buttonText: 'Read the tasting notes',
+        buttonText: 'Read how we roast',
       },
     }),
     defineField({
