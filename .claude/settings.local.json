@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ' *)",
+      "PowerShell(Get-ChildItem videos -File | ForEach-Object { $shell = New-Object -ComObject Shell.Application; $folder = $shell.Namespace\\($_.DirectoryName\\); $item = $folder.ParseName\\($_.Name\\); [PSCustomObject]@{ Name = $_.Name; SizeMB = [math]::Round\\($_.Length / 1MB, 2\\); Dimensions = $folder.GetDetailsOf\\($item, 31\\); Duration = $folder.GetDetailsOf\\($item, 27\\) } } | Format-Table -AutoSize)"
+    ]
+  }
+}

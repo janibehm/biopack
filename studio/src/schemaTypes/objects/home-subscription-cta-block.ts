@@ -1,5 +1,7 @@
 import {defineField, defineType} from 'sanity'
 
+import {defineVideoField} from '../lib/videoField'
+
 export const homeSubscriptionCtaBlock = defineType({
   name: 'homeSubscriptionCtaBlock',
   title: 'Subscription CTA',
@@ -53,6 +55,25 @@ export const homeSubscriptionCtaBlock = defineType({
         buttonText: 'Start a subscription',
       },
     }),
+    defineField({
+      name: 'image',
+      title: 'Panel Image',
+      type: 'image',
+      options: {
+        hotspot: true,
+        aiAssist: {
+          imageDescriptionField: 'alt',
+        },
+      },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+        }),
+      ],
+    }),
+    defineVideoField(),
   ],
   preview: {
     select: {

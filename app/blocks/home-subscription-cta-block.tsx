@@ -1,4 +1,5 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
+import SanityMedia from '@/app/components/SanityMedia'
 import {AnimatedCount} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
@@ -30,10 +31,21 @@ export default function HomeSubscriptionCtaBlock({block}: {block: HomeSubscripti
   const bodyWithoutLeadIn = bodyText.replace(/^Join the\s+/i, '')
   const hasExplicitPlus = /\+$/.test(block.statValue || '')
   const statSuffix = !hasExplicitPlus && block.statLabel === 'brands' ? '+' : ''
+  const hasMedia = Boolean(block.video?.asset?._ref || block.image?.asset?._ref)
 
   return (
     <section className="relative w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)] text-biopack-text">
         <div className="absolute inset-y-[-10%] left-1/2 right-[-10%] z-0 opacity-45 bg-[radial-gradient(ellipse_at_60%_30%,var(--biopack-sage-soft)_0%,transparent_50%),linear-gradient(180deg,var(--biopack-sage)_0%,var(--biopack-forest)_100%)]" />
+        {hasMedia ? (
+          <div className="absolute inset-y-[-10%] left-1/2 right-[-10%] z-0 overflow-hidden">
+            <SanityMedia
+              image={block.image}
+              video={block.video}
+              alt={block.image?.alt || block.heading || ''}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        ) : null}
         <div className="relative z-10 max-w-[20ch]">
           {block.eyebrow ? (
             <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>

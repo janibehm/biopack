@@ -31,9 +31,9 @@ export default function HomeReleaseCardsBlock({block}: {block: HomeReleaseCardsB
                 <ResolvedLink
                   key={card._key ?? `${card.title}-${index}`}
                   link={card.link}
-                  className={`group flex h-full flex-col gap-5 transition-transform duration-300 hover:-translate-y-1.5 ${card.featured ? 'lg:-mt-8' : ''}`}
+                  className="group flex h-full flex-col gap-5 transition-transform duration-300 hover:-translate-y-1.5"
                 >
-                  <div className={`relative aspect-[5/6] overflow-hidden rounded-[4px] text-biopack-text ${toneClasses[card.tone || 'leaf'] || toneClasses.leaf} ${card.featured ? 'lg:aspect-[3/5]' : ''}`}>
+                  <div className={`relative aspect-[5/6] overflow-hidden rounded-[4px] text-biopack-text ${toneClasses[card.tone || 'leaf'] || toneClasses.leaf} ${card.featured ? 'lg:aspect-[4/5]' : ''}`}>
                     {hasMedia ? (
                       <SanityMedia
                         image={card.image}
