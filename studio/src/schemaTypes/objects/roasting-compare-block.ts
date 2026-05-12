@@ -5,15 +5,15 @@ export const roastingComparisonToolBlock = defineType({
   title: 'Roast Comparison Tool',
   type: 'object',
   fields: [
-    defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Interactive / Material Comparison'}),
+    defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Interactive · Roast Comparison'}),
     defineField({
       name: 'heading',
       title: 'Heading',
       type: 'text',
       rows: 3,
-      initialValue: 'PHA bio-polymer\nvs. petroleum plastic.',
+      initialValue: 'Specialty micro-lot\nvs. supermarket blend.',
     }),
-    defineField({name: 'footerRight', title: 'Footer Right Label', type: 'string', initialValue: 'BioPack / spec sheet on request'}),
+    defineField({name: 'footerRight', title: 'Footer Right Label', type: 'string', initialValue: 'Meridian · cupping notes on request'}),
     defineField({
       name: 'bioMaterials',
       title: 'Bio Materials',
@@ -39,10 +39,10 @@ export const roastingComparisonToolBlock = defineType({
         }),
       ],
       initialValue: [
-        {name: 'PHA-04', sub: 'Sugarcane bagasse', feedstock: 'Sugarcane bagasse', tensile: 42, tensileMax: 50, thermal: 110, thermalMax: 200, barrier: 92, biocontent: 100, co2: -1.4, eol: '180 days', eolLabel: 'Industrial compost / 90% mineralized'},
-        {name: 'Cellulose Film NCC-02', sub: 'Wood pulp + nano-cellulose', feedstock: 'FSC-certified wood pulp', tensile: 38, tensileMax: 50, thermal: 120, thermalMax: 200, barrier: 96, biocontent: 100, co2: -0.8, eol: '90 days', eolLabel: 'Home compost / TUV certified'},
-        {name: 'Molded Pulp CM-21', sub: 'Recycled fiber composite', feedstock: 'Post-consumer fiber', tensile: 28, tensileMax: 50, thermal: 140, thermalMax: 200, barrier: 70, biocontent: 100, co2: -2.1, eol: '60 days', eolLabel: 'Curbside compost / backyard ok'},
-        {name: 'Bio-Foam SF-09', sub: 'Seaweed-derived', feedstock: 'Algae & corn starch', tensile: 22, tensileMax: 50, thermal: 95, thermalMax: 200, barrier: 64, biocontent: 100, co2: -1.8, eol: '120 days', eolLabel: 'Industrial compost / zero microplastic'},
+        {name: 'Lot R-041', sub: 'Bright washed · filter', feedstock: 'Raised-bed sundry · 14 d', tensile: 88, tensileMax: 100, thermal: 22, thermalMax: 25, barrier: 92, biocontent: 100, co2: 8.9, eol: '88.5 SCA', eolLabel: 'Bergamot · jasmine · white peach'},
+        {name: 'Lot R-042', sub: 'Anaerobic micro-lot', feedstock: '96 h sealed ferment', tensile: 89, tensileMax: 100, thermal: 24, thermalMax: 25, barrier: 96, biocontent: 100, co2: 12.4, eol: '89.5 SCA', eolLabel: 'Lychee · rose · white grape'},
+        {name: 'Lot R-043', sub: 'Classic washed', feedstock: 'Pulped <2 h · 72 h ferment', tensile: 87, tensileMax: 100, thermal: 21, thermalMax: 25, barrier: 90, biocontent: 100, co2: 7.1, eol: '87.0 SCA', eolLabel: 'Blackcurrant · tomato leaf · brown sugar'},
+        {name: 'Lot R-044', sub: 'Honey-process', feedstock: '18 h mucilage · shade-dried', tensile: 86, tensileMax: 100, thermal: 19, thermalMax: 25, barrier: 84, biocontent: 100, co2: 5.4, eol: '86.0 SCA', eolLabel: 'Brown butter · milk chocolate · fig'},
       ],
     }),
     defineField({
@@ -70,10 +70,10 @@ export const roastingComparisonToolBlock = defineType({
         }),
       ],
       initialValue: [
-        {name: 'LDPE', sub: 'Low-density polyethylene', feedstock: 'Crude oil / natural gas', tensile: 30, tensileMax: 50, thermal: 95, thermalMax: 200, barrier: 88, biocontent: 0, co2: 2.1, eol: '500+ years', eolLabel: 'Landfill / microplastic shedding'},
-        {name: 'PP', sub: 'Polypropylene', feedstock: 'Crude oil', tensile: 35, tensileMax: 50, thermal: 130, thermalMax: 200, barrier: 90, biocontent: 0, co2: 1.9, eol: '450+ years', eolLabel: 'Recyclable / 9% global rate'},
-        {name: 'PET', sub: 'Polyethylene terephthalate', feedstock: 'Crude oil', tensile: 55, tensileMax: 60, thermal: 160, thermalMax: 200, barrier: 95, biocontent: 0, co2: 2.5, eol: '450+ years', eolLabel: 'Recyclable / 30% rate; quality drops'},
-        {name: 'EPS (Styrofoam)', sub: 'Expanded polystyrene', feedstock: 'Crude oil', tensile: 8, tensileMax: 50, thermal: 80, thermalMax: 200, barrier: 50, biocontent: 0, co2: 3.4, eol: '500+ years', eolLabel: 'Landfill / banned in 12+ countries'},
+        {name: 'Supermarket house', sub: 'Pre-ground · stale', feedstock: 'Source: undisclosed', tensile: 58, tensileMax: 100, thermal: 8, thermalMax: 25, barrier: 30, biocontent: 0, co2: 1.85, eol: '< 75 SCA', eolLabel: 'Generic roast · 6+ months on shelf'},
+        {name: 'High-street chain', sub: 'Espresso blend', feedstock: 'Multi-source commercial', tensile: 64, tensileMax: 100, thermal: 12, thermalMax: 25, barrier: 50, biocontent: 0, co2: 2.4, eol: '78 SCA', eolLabel: 'Dark roast · masks the beans'},
+        {name: 'Capsule coffee', sub: 'Aluminium pod', feedstock: 'Multi-source commercial', tensile: 70, tensileMax: 100, thermal: 14, thermalMax: 25, barrier: 60, biocontent: 0, co2: 3.1, eol: '80 SCA', eolLabel: 'Convenient · 1.5 g aluminium / cup'},
+        {name: 'C-market commodity', sub: 'Global arabica index', feedstock: 'Anonymous · futures-traded', tensile: 50, tensileMax: 100, thermal: 6, thermalMax: 25, barrier: 20, biocontent: 0, co2: 1.85, eol: '< 80 SCA', eolLabel: 'Producers paid below cost of production'},
       ],
     }),
   ],

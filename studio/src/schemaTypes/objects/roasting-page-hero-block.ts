@@ -6,23 +6,23 @@ export const roastingHeroBlock = defineType({
   type: 'object',
   fields: [
     defineField({name: 'eyebrowLeft', title: 'Left Eyebrow', type: 'string', initialValue: '03 / Roasting'}),
-    defineField({name: 'eyebrowRight', title: 'Right Eyebrow', type: 'string', initialValue: 'Material Science / The Breakdown'}),
+    defineField({name: 'eyebrowRight', title: 'Right Eyebrow', type: 'string', initialValue: 'Curve · Develop · Cup'}),
     defineField({
       name: 'heading',
       title: 'Heading',
       type: 'text',
       rows: 3,
       validation: (Rule) => Rule.required(),
-      initialValue: 'The science of\nsustainability.',
+      initialValue: 'The craft of\ndevelopment.',
     }),
-    defineField({name: 'emphasis', title: 'Emphasis Word', type: 'string', initialValue: 'sustainability.'}),
+    defineField({name: 'emphasis', title: 'Emphasis Word', type: 'string', initialValue: 'development.'}),
     defineField({
       name: 'subheading',
       title: 'Subheading',
       type: 'text',
       rows: 4,
       initialValue:
-        'We specialize in the synthesis of advanced biopolymers - primarily Polyhydroxyalkanoates (PHA) and tailored Fiber-Matrix Composites - engineered to meet or exceed the performance specifications of conventional plastics.',
+        "We roast on a 25 kg Loring drum, profile every batch on Cropster, and cup the result against the previous nine before it ships. *Light enough to keep the cup's character* — developed enough to brew without grimacing.",
     }),
   ],
   preview: {
