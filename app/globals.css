@@ -95,7 +95,7 @@
   }
 
   .animate-carousel {
-    animation: carouselScroll 25s linear infinite;
+    animation: carouselScroll 52s linear infinite;
   }
 
   @media (prefers-reduced-motion: no-preference) {
