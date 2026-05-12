@@ -559,6 +559,7 @@ export type CoffeesBeanCatalogueBlock = {
 
 export type CoffeesCategoriesBlock = {
   _type: "coffeesCategoriesBlock";
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   industries?: Array<{
     number?: string;
     heading?: string;

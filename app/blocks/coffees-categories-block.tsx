@@ -17,7 +17,17 @@ const sizeClasses: Record<string, string> = {
   wide: 'aspect-[6/5] max-h-[460px] max-[900px]:aspect-[4/5] max-[900px]:max-h-[520px]',
 }
 
+const mediaFilterClasses: Record<string, string> = {
+  none: '',
+  soft: 'brightness-[0.96] saturate-[0.88] contrast-[0.96]',
+  warm: 'sepia-[0.16] saturate-[1.05] contrast-[0.98] brightness-[0.98]',
+  rich: 'saturate-[1.12] contrast-[1.08] brightness-[0.82]',
+  mono: 'grayscale-[1] contrast-[1.02] brightness-[0.96]',
+}
+
 export default function CoffeesCategoriesBlock({block}: {block: CoffeesCategoriesBlockType}) {
+  const mediaFilterClass = mediaFilterClasses[block.mediaFilter || 'none'] || mediaFilterClasses.none
+
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
       <div className="flex flex-col gap-[clamp(56px,9vh,100px)]">
@@ -43,7 +53,7 @@ export default function CoffeesCategoriesBlock({block}: {block: CoffeesCategorie
                     image={industry.image}
                     video={video}
                     alt={industry.image?.alt || industry.heading || industry.label || ''}
-                    className="absolute inset-0 h-full w-full object-cover"
+                    className={['absolute inset-0 h-full w-full object-cover', mediaFilterClass].join(' ')}
                   />
                 ) : (
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.06)_0_1px,transparent_1px),radial-gradient(circle_at_70%_80%,rgba(0,0,0,0.04)_0_1px,transparent_1px),radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03)_0_1px,transparent_1px)] bg-[length:4px_4px,6px_6px,3px_3px]" />
