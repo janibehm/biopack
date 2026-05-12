@@ -33,7 +33,7 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
   return (
     <section
       data-hero="dark"
-      className="relative flex min-h-[clamp(640px,92vh,940px)] w-full flex-col overflow-hidden bg-[#0a120c] pt-[112px] text-[#f4f0e8]"
+      className="relative flex h-screen w-full flex-col overflow-hidden bg-[#0a120c] pt-[112px] text-[#f4f0e8]"
     >
       {hasMedia ? (
         <SanityMedia
@@ -53,19 +53,8 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_22%,rgba(8,16,10,0.5)_100%)]"
       />
 
-      <div className="relative z-10 flex flex-1 flex-col px-[clamp(20px,4vw,64px)]">
-        <div
-          className="animate-home-enter flex flex-col gap-3 border-b border-[color:color-mix(in_oklch,#f4f0e8_28%,transparent)] pb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#d4cdb9] sm:flex-row sm:items-center sm:justify-between"
-          style={{animationDelay: '60ms'}}
-        >
-          <span className="inline-flex items-center gap-2">
-            <span aria-hidden className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#d9bc8e]" />
-            {block.eyebrowLeft}
-          </span>
-          <span>{block.eyebrowRight}</span>
-        </div>
-
-        <div className="flex flex-1 items-center justify-center py-12">
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col px-[clamp(20px,4vw,64px)]">
+        <div className="flex min-h-0 flex-1 items-center justify-center py-8">
           <div className="animate-home-enter flex w-full max-w-[1100px] flex-col items-center text-center" style={{animationDelay: '180ms'}}>
             {block.materialLabel ? (
               <span className="mb-8 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#d9d2bf]">
@@ -128,7 +117,7 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
 
       {marqueeItems.length ? (
         <div
-          className="animate-home-enter relative z-10 overflow-hidden border-y border-[color:color-mix(in_oklch,#f4f0e8_22%,transparent)] bg-[color:color-mix(in_oklch,#0a120c_72%,transparent)] py-5 backdrop-blur-sm"
+          className="animate-home-enter relative z-10 flex-shrink-0 overflow-hidden border-y border-[color:color-mix(in_oklch,#f4f0e8_22%,transparent)] bg-[color:color-mix(in_oklch,#0a120c_72%,transparent)] py-5 backdrop-blur-sm"
           style={{animationDelay: '420ms'}}
         >
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-[linear-gradient(90deg,rgba(8,16,10,0.85),transparent)]" />
