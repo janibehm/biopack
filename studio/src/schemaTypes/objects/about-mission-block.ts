@@ -5,10 +5,10 @@ export const aboutMissionStatementBlock = defineType({
   title: 'Mission Statement',
   type: 'object',
   fields: [
-    defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Mission'}),
-    defineField({name: 'heading', title: 'Heading', type: 'text', rows: 4, validation: (Rule) => Rule.required(), initialValue: 'To render petroleum-based\nsingle-use packaging\nobsolete by 2040.'}),
-    defineField({name: 'emphasis', title: 'Emphasis Word', type: 'string', initialValue: 'obsolete by 2040.'}),
-    defineField({name: 'body', title: 'Body', type: 'text', rows: 5, initialValue: 'We believe that the convenience of modern life should not be a debt charged to the next generation. We combine rigorous scientific inquiry with a commitment to *radical transparency* in the supply chain - and we do not ship anything we would not compost in our own backyard.'}),
+    defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Why we do it'}),
+    defineField({name: 'heading', title: 'Heading', type: 'text', rows: 4, validation: (Rule) => Rule.required(), initialValue: 'A fair-priced,\ntraceable, brilliant cup\non every bench.'}),
+    defineField({name: 'emphasis', title: 'Emphasis Word', type: 'string', initialValue: 'on every bench.'}),
+    defineField({name: 'body', title: 'Body', type: 'text', rows: 5, initialValue: 'We believe a great cup of coffee starts with a fair price at the wet mill and ends with a recipe you can actually follow at home. *Rigorous green selection, radical transparency on price, and a roast that respects what the cherry already did* — nothing on the menu goes out without earning its place at our own kitchen table.'}),
   ],
   preview: {
     select: {title: 'heading', subtitle: 'eyebrow'},

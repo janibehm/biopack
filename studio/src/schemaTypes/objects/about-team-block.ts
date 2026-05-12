@@ -7,9 +7,9 @@ export const aboutRoasteryTeamBlock = defineType({
   title: 'Roastery Team',
   type: 'object',
   fields: [
-    defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Leadership'}),
-    defineField({name: 'heading', title: 'Heading', type: 'text', rows: 3, initialValue: 'Scientists, designers,\nactivists.'}),
-    defineField({name: 'emphasis', title: 'Emphasis Word', type: 'string', initialValue: 'activists.'}),
+    defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'The roastery'}),
+    defineField({name: 'heading', title: 'Heading', type: 'text', rows: 3, initialValue: 'The bench,\nthe drum, the bowls.'}),
+    defineField({name: 'emphasis', title: 'Emphasis Word', type: 'string', initialValue: 'the bowls.'}),
     defineField({
       name: 'members',
       title: 'Members',
@@ -46,10 +46,10 @@ export const aboutRoasteryTeamBlock = defineType({
         }),
       ],
       initialValue: [
-        {label: 'Portrait', name: 'Dr. Aino Virtanen', role: 'Chief Scientist / PHA synthesis', tone: 'leaf'},
-        {label: 'Portrait', name: 'Mateo Ferreira', role: 'Co-founder / Oceanographer', tone: 'pulp'},
-        {label: 'Portrait', name: 'Kenji Hara', role: 'Head of Manufacturing / Singapore', tone: 'fiber'},
-        {label: 'Portrait', name: 'Lena Korhonen', role: 'Director of Policy & Advocacy', tone: 'atmos'},
+        {label: 'The greens', name: 'The greens', role: 'Cherries picked, washed, sundried, rested before they ever land in a drum.', tone: 'leaf'},
+        {label: 'The drum', name: 'The drum', role: '25 kg Loring · every batch profiled, every curve archived for next harvest.', tone: 'pulp'},
+        {label: 'The bench', name: 'The cupping bar', role: 'Five bowls, blind, every roast. The cup decides what ships.', tone: 'fiber'},
+        {label: 'The bag', name: 'The bag', role: 'Rested seven days, sealed with a recipe card, dated on the seam.', tone: 'atmos'},
       ],
     }),
   ],
