@@ -211,6 +211,14 @@ export type VideoPoster2 = {
   _type: "image";
 };
 
+export type Poster3 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "poster.media3" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
 export type HomeSubscriptionCtaBlock = {
   _type: "homeSubscriptionCtaBlock";
   eyebrow?: string;
@@ -231,7 +239,7 @@ export type HomeSubscriptionCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: VideoPoster2;
+    poster?: Poster3;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -247,6 +255,24 @@ export type RoastingSpecSheetsCtaBlock = {
   emphasis?: string;
   body?: string;
   button?: Button;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    poster?: VideoPoster2;
+    autoplay?: boolean;
+    muted?: boolean;
+    loop?: boolean;
+    showControls?: boolean;
+    _type: "file";
+  };
 };
 
 export type RoastingProcessCardsBlock = {
@@ -1328,6 +1354,7 @@ export type AllSanitySchemaTypes =
   | Video1
   | ObjectVideoPoster1
   | VideoPoster2
+  | Poster3
   | HomeSubscriptionCtaBlock
   | RoastingSpecSheetsCtaBlock
   | RoastingProcessCardsBlock
@@ -1888,7 +1915,7 @@ export type GetPageQueryResult = {
         video?: {
           asset?: SanityFileAssetReference;
           media?: unknown;
-          poster?: VideoPoster2;
+          poster?: Poster3;
           autoplay?: boolean;
           muted?: boolean;
           loop?: boolean;
@@ -2082,6 +2109,24 @@ export type GetPageQueryResult = {
             openInNewTab?: boolean;
           } | null;
         } | null;
+        image?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+        };
+        video?: {
+          asset?: SanityFileAssetReference;
+          media?: unknown;
+          poster?: VideoPoster2;
+          autoplay?: boolean;
+          muted?: boolean;
+          loop?: boolean;
+          showControls?: boolean;
+          _type: "file";
+        };
       }
   > | null;
 } | null;

@@ -1,4 +1,5 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
+import SanityMedia from '@/app/components/SanityMedia'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type RoastingSpecSheetsCtaBlockType = ExtractPageBuilderType<'roastingSpecSheetsCtaBlock'>
@@ -24,9 +25,21 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
 }
 
 export default function RoastingSpecSheetsCtaBlock({block}: {block: RoastingSpecSheetsCtaBlockType}) {
+  const hasMedia = Boolean(block.video?.asset?._ref || block.image?.asset?._ref)
+
   return (
-    <section className="relative w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)] text-biopack-text">
+    <section className="relative w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,10vh,120px)] text-biopack-text">
       <div className="absolute inset-y-[-10%] left-1/2 right-[-10%] z-0 opacity-45 bg-[repeating-linear-gradient(72deg,color-mix(in_oklch,var(--biopack-wheat)_70%,transparent)_0_1px,transparent_1px_4px),repeating-linear-gradient(108deg,color-mix(in_oklch,var(--biopack-wheat)_60%,transparent)_0_1px,transparent_1px_8px),linear-gradient(160deg,var(--biopack-wheat-soft),var(--biopack-wheat))]" />
+      {hasMedia ? (
+        <div className="absolute inset-y-[-10%] left-1/2 right-[-10%] z-0 overflow-hidden">
+          <SanityMedia
+            image={block.image}
+            video={block.video}
+            alt={block.image?.alt || block.heading || ''}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+      ) : null}
       <div className="relative z-10 max-w-[20ch]">
         {block.eyebrow ? (
           <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>

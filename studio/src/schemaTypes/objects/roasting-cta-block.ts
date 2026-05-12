@@ -1,5 +1,7 @@
 import {defineField, defineType} from 'sanity'
 
+import {defineVideoField} from '../lib/videoField'
+
 export const roastingSpecSheetsCtaBlock = defineType({
   name: 'roastingSpecSheetsCtaBlock',
   title: 'Spec Sheets CTA',
@@ -10,6 +12,25 @@ export const roastingSpecSheetsCtaBlock = defineType({
     defineField({name: 'emphasis', title: 'Emphasis Word', type: 'string', initialValue: 'brew it.' }),
     defineField({name: 'body', title: 'Body', type: 'text', rows: 3, initialValue: 'The curves, the cupping, the long mornings on the drum — it all ends in a bag. *Pick the one that sounds like your cup.*'}),
     defineField({name: 'button', title: 'Button', type: 'button', initialValue: {buttonText: 'Browse the roasts'}}),
+    defineField({
+      name: 'image',
+      title: 'Panel Image',
+      type: 'image',
+      options: {
+        hotspot: true,
+        aiAssist: {
+          imageDescriptionField: 'alt',
+        },
+      },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+        }),
+      ],
+    }),
+    defineVideoField(),
   ],
   preview: {
     select: {title: 'heading', subtitle: 'eyebrow'},
