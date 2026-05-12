@@ -4,28 +4,28 @@ const footerSections = [
   {
     title: 'Shop',
     links: [
-      {label: 'Single origin', href: '/coffees'},
+      {label: 'All coffees', href: '/coffees'},
       {label: 'Espresso', href: '/coffees'},
       {label: 'Filter', href: '/coffees'},
-      {label: 'Subscriptions', href: '/contact'},
+      {label: 'Subscriptions', href: '/coffees'},
     ],
   },
   {
-    title: 'Visit',
+    title: 'Read',
     links: [
-      {label: 'Cafe — Punavuori', href: '/about'},
-      {label: 'Roastery — Sornainen', href: '/about'},
-      {label: 'Wholesale', href: '/contact'},
-      {label: 'Press', href: '/contact'},
+      {label: 'Origins', href: '/origins'},
+      {label: 'Roasting', href: '/roasting'},
+      {label: 'About', href: '/about'},
+      {label: 'Cupping bar', href: '/about'},
     ],
   },
 ]
 
 const reachItems = [
-  {label: 'hello@meridiancoffee.fi', href: 'mailto:hello@meridiancoffee.fi'},
-  {label: 'roast@meridiancoffee.fi', href: 'mailto:roast@meridiancoffee.fi'},
-  {label: 'Punavuorenkatu 12'},
-  {label: 'Helsinki, Finland'},
+  {label: 'Wholesale enquiries', href: '/contact'},
+  {label: 'Press & partnerships', href: '/contact'},
+  {label: 'Subscriptions support', href: '/contact'},
+  {label: 'Say hello', href: '/contact'},
 ]
 
 export default function Footer() {
@@ -67,13 +67,9 @@ export default function Footer() {
           <ul className="flex flex-col gap-3 text-base">
             {reachItems.map((item) => (
               <li key={item.label}>
-                {item.href ? (
-                  <a href={item.href} className="opacity-85 transition-opacity hover:opacity-100">
-                    {item.label}
-                  </a>
-                ) : (
-                  <span className="opacity-85">{item.label}</span>
-                )}
+                <Link href={item.href} className="opacity-85 transition-opacity hover:opacity-100">
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
