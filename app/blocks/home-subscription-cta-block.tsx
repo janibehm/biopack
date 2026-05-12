@@ -1,4 +1,5 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
+import {AnimatedCount} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type HomeSubscriptionCtaBlockType = ExtractPageBuilderType<'homeSubscriptionCtaBlock'>
@@ -27,6 +28,8 @@ export default function HomeSubscriptionCtaBlock({block}: {block: HomeSubscripti
   const bodyText = block.body ?? ''
   const hasStat = Boolean(block.statValue)
   const bodyWithoutLeadIn = bodyText.replace(/^Join the\s+/i, '')
+  const hasExplicitPlus = /\+$/.test(block.statValue || '')
+  const statSuffix = !hasExplicitPlus && block.statLabel === 'brands' ? '+' : ''
 
   return (
     <section className="relative w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)] text-biopack-text">
@@ -49,8 +52,7 @@ export default function HomeSubscriptionCtaBlock({block}: {block: HomeSubscripti
               {hasStat && bodyText.match(/^Join the\s+/i) ? 'Join the ' : null}
               {hasStat ? (
                 <strong className="mr-1 font-mono text-[22px] font-normal not-italic text-biopack-text">
-                  <span>{block.statValue}</span>
-                  <span>{block.statLabel ? `${block.statLabel === 'brands' ? '+' : ''}` : ''}</span>
+                  <AnimatedCount value={block.statValue || ''} suffix={statSuffix} />
                 </strong>
               ) : null}
               {hasStat && bodyText.match(/^Join the\s+/i) ? bodyWithoutLeadIn : bodyText}

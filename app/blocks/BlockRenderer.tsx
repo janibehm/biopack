@@ -30,6 +30,7 @@ import RoastingMaillardWindowBlock from '@/app/blocks/roasting-formula-block'
 import RoastingHeroBlock from '@/app/blocks/roasting-page-hero-block'
 import RoastingMetricsStripBlock from '@/app/blocks/roasting-spec-strip-block'
 import HomeSubscriptionCtaBlock from '@/app/blocks/home-subscription-cta-block'
+import {RevealOnScroll} from '@/app/components/ViewportMotion'
 import {dataAttr} from '@/sanity/lib/utils'
 import {PageBuilderSection} from '@/sanity/lib/types'
 
@@ -84,12 +85,27 @@ const Blocks = {
   homeSubscriptionCtaBlock: HomeSubscriptionCtaBlock,
 } as BlocksType
 
+const revealedHomeBlocks = new Set([
+  'homeValueLoopBlock',
+  'homeReleaseCardsBlock',
+  'homeProofStatsBlock',
+  'homeSubscriptionCtaBlock',
+])
+
 /**
  * Used by the <PageBuilder>, this component renders a the component that matches the block type.
  */
 export default function BlockRenderer({block, index, pageId, pageType}: BlockProps) {
   // Block does exist
   if (typeof Blocks[block._type] !== 'undefined') {
+    const renderedBlock = React.createElement(Blocks[block._type], {
+      key: block._key,
+      block: block,
+      index: index,
+      pageId: pageId,
+      pageType: pageType,
+    })
+
     return (
       <div
         key={block._key}
@@ -99,13 +115,13 @@ export default function BlockRenderer({block, index, pageId, pageType}: BlockPro
           path: `pageBuilder[_key=="${block._key}"]`,
         }).toString()}
       >
-        {React.createElement(Blocks[block._type], {
-          key: block._key,
-          block: block,
-          index: index,
-          pageId: pageId,
-          pageType: pageType,
-        })}
+        {revealedHomeBlocks.has(block._type) ? (
+          <RevealOnScroll delayMs={Math.min(index * 70, 210)}>
+            {renderedBlock}
+          </RevealOnScroll>
+        ) : (
+          renderedBlock
+        )}
       </div>
     )
   }

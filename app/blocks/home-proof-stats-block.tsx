@@ -1,3 +1,4 @@
+import {AnimatedCount} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type HomeProofStatsBlockType = ExtractPageBuilderType<'homeProofStatsBlock'>
@@ -58,8 +59,7 @@ export default function HomeProofStatsBlock({block}: {block: HomeProofStatsBlock
                 className="flex flex-col gap-2 border-t border-biopack-line pt-[18px]"
               >
                 <div className="font-serif text-[clamp(36px,4.4vw,60px)] leading-none tracking-[-0.018em] text-biopack-text">
-                  {stat.value}
-                  <span className="text-inherit">{stat.suffix}</span>
+                  <AnimatedCount value={stat.value || ''} suffix={stat.suffix || ''} />
                 </div>
                 <p className="max-w-[24ch] font-mono text-[11px] uppercase tracking-[0.15em] text-biopack-text-muted">{stat.label}</p>
               </div>
