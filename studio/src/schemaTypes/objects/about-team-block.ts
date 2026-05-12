@@ -19,9 +19,27 @@ export const aboutRoasteryTeamBlock = defineType({
             defineField({name: 'label', title: 'Visual Label', type: 'string'}),
             defineField({name: 'name', title: 'Name', type: 'string'}),
             defineField({name: 'role', title: 'Role', type: 'string'}),
+            defineField({
+              name: 'image',
+              title: 'Portrait Image',
+              type: 'image',
+              options: {
+                hotspot: true,
+                aiAssist: {
+                  imageDescriptionField: 'alt',
+                },
+              },
+              fields: [
+                defineField({
+                  name: 'alt',
+                  title: 'Alternative text',
+                  type: 'string',
+                }),
+              ],
+            }),
             defineField({name: 'tone', title: 'Tone', type: 'string', options: {list: [{title: 'Leaf', value: 'leaf'}, {title: 'Pulp', value: 'pulp'}, {title: 'Fiber', value: 'fiber'}, {title: 'Atmos', value: 'atmos'}]}}),
           ],
-          preview: {select: {title: 'name', subtitle: 'role'}},
+          preview: {select: {title: 'name', subtitle: 'role', media: 'image'}},
         }),
       ],
       initialValue: [

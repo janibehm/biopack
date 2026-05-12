@@ -1,3 +1,4 @@
+import SanityImage from '@/app/components/SanityImage'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type OriginsStoryCardsBlockType = ExtractPageBuilderType<'originsStoryCardsBlock'>
@@ -28,40 +29,54 @@ export default function OriginsStoryCardsBlock({block}: {block: OriginsStoryCard
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-0 pt-[clamp(64px,9vh,110px)] text-biopack-text">
       {block.cards?.length ? (
         <div className="flex flex-col gap-[clamp(56px,9vh,100px)]">
-          {block.cards.map((card, index) => (
-            <article
-              key={card._key ?? `${card.number}-${index}`}
-              className="grid gap-[clamp(40px,6vw,100px)] md:grid-cols-2 md:items-center"
-            >
-              <div className={card.reverse ? 'md:order-2' : ''}>
-                <span className="mb-3 block border-b border-biopack-line pb-3 font-mono text-xs uppercase tracking-[0.18em] text-biopack-text-muted">
-                  {card.number}
-                </span>
-                <h2 className="mb-5 whitespace-pre-line font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
-                  {card.heading}
-                </h2>
-                <p className="max-w-[52ch] text-base leading-[1.6] text-biopack-text-body">
-                  {renderMarkedText(card.body || '')}
-                </p>
-              </div>
+          {block.cards.map((card, index) => {
+            const imageRef = card.image?.asset?._ref
 
-              <div
-                className={[
-                  'relative aspect-[4/5] w-full max-h-[520px] overflow-hidden rounded-[4px]',
-                  toneClasses[card.tone || 'leaf'] || toneClasses.leaf,
-                  card.reverse ? 'md:order-1' : '',
-                ].join(' ')}
+            return (
+              <article
+                key={card._key ?? `${card.number}-${index}`}
+                className="grid gap-[clamp(40px,6vw,100px)] md:grid-cols-2 md:items-center"
               >
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.06)_0_1px,transparent_1px),radial-gradient(circle_at_70%_80%,rgba(0,0,0,0.04)_0_1px,transparent_1px),radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03)_0_1px,transparent_1px)] bg-[length:4px_4px,6px_6px,3px_3px]" />
-                <span className="absolute left-[14px] top-[14px] rounded-[2px] bg-[color:color-mix(in_oklch,var(--biopack-bg)_90%,transparent)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-biopack-text-muted">
-                  {card.label}
-                </span>
-                <span className="absolute bottom-[14px] right-[14px] font-mono text-[10px] uppercase tracking-[0.1em] text-biopack-text-muted">
-                  {card.corner}
-                </span>
-              </div>
-            </article>
-          ))}
+                <div className={card.reverse ? 'md:order-2' : ''}>
+                  <span className="mb-3 block border-b border-biopack-line pb-3 font-mono text-xs uppercase tracking-[0.18em] text-biopack-text-muted">
+                    {card.number}
+                  </span>
+                  <h2 className="mb-5 whitespace-pre-line font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
+                    {card.heading}
+                  </h2>
+                  <p className="max-w-[52ch] text-base leading-[1.6] text-biopack-text-body">
+                    {renderMarkedText(card.body || '')}
+                  </p>
+                </div>
+
+                <div
+                  className={[
+                    'relative aspect-[4/5] w-full max-h-[520px] overflow-hidden rounded-[4px]',
+                    toneClasses[card.tone || 'leaf'] || toneClasses.leaf,
+                    card.reverse ? 'md:order-1' : '',
+                  ].join(' ')}
+                >
+                  {imageRef ? (
+                    <SanityImage
+                      id={imageRef}
+                      alt={card.image?.alt || card.heading || card.label || ''}
+                      crop={card.image?.crop}
+                      hotspot={card.image?.hotspot}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.06)_0_1px,transparent_1px),radial-gradient(circle_at_70%_80%,rgba(0,0,0,0.04)_0_1px,transparent_1px),radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03)_0_1px,transparent_1px)] bg-[length:4px_4px,6px_6px,3px_3px]" />
+                  )}
+                  <span className="absolute left-[14px] top-[14px] rounded-[2px] bg-[color:color-mix(in_oklch,var(--biopack-bg)_90%,transparent)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-biopack-text-muted">
+                    {card.label}
+                  </span>
+                  <span className="absolute bottom-[14px] right-[14px] font-mono text-[10px] uppercase tracking-[0.1em] text-biopack-text-muted">
+                    {card.corner}
+                  </span>
+                </div>
+              </article>
+            )
+          })}
         </div>
       ) : null}
     </section>

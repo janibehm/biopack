@@ -1,3 +1,4 @@
+import SanityImage from '@/app/components/SanityImage'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type CoffeesCategoriesBlockType = ExtractPageBuilderType<'coffeesCategoriesBlock'>
@@ -19,57 +20,71 @@ export default function CoffeesCategoriesBlock({block}: {block: CoffeesCategorie
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
       <div className="flex flex-col gap-[clamp(56px,9vh,100px)]">
-        {block.industries?.map((industry, index) => (
-          <article
-            key={industry._key ?? `${industry.number}-${index}`}
-            className="grid gap-[clamp(40px,6vw,100px)] min-[901px]:grid-cols-2 min-[901px]:items-center"
-          >
-            <div
-              className={[
-                'relative w-full overflow-hidden rounded-[4px]',
-                toneClasses[industry.tone || 'leaf'] || toneClasses.leaf,
-                sizeClasses[industry.size || 'default'] || sizeClasses.default,
-                industry.reverse ? 'min-[901px]:order-2' : '',
-              ].join(' ')}
+        {block.industries?.map((industry, index) => {
+          const imageRef = industry.image?.asset?._ref
+
+          return (
+            <article
+              key={industry._key ?? `${industry.number}-${index}`}
+              className="grid gap-[clamp(40px,6vw,100px)] min-[901px]:grid-cols-2 min-[901px]:items-center"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.06)_0_1px,transparent_1px),radial-gradient(circle_at_70%_80%,rgba(0,0,0,0.04)_0_1px,transparent_1px),radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03)_0_1px,transparent_1px)] bg-[length:4px_4px,6px_6px,3px_3px]" />
-              <span className="absolute left-4 top-4 rounded-[2px] bg-[color:color-mix(in_oklch,var(--biopack-bg)_90%,transparent)] px-2 py-1 font-mono text-xs uppercase tracking-[0.15em] text-biopack-text-muted">
-                {industry.label}
-              </span>
-              <span className="absolute bottom-4 right-4 font-mono text-xs uppercase tracking-[0.1em] text-biopack-text-muted">
-                {industry.corner}
-              </span>
-            </div>
+              <div
+                className={[
+                  'relative w-full overflow-hidden rounded-[4px]',
+                  toneClasses[industry.tone || 'leaf'] || toneClasses.leaf,
+                  sizeClasses[industry.size || 'default'] || sizeClasses.default,
+                  industry.reverse ? 'min-[901px]:order-2' : '',
+                ].join(' ')}
+              >
+                {imageRef ? (
+                  <SanityImage
+                    id={imageRef}
+                    alt={industry.image?.alt || industry.heading || industry.label || ''}
+                    crop={industry.image?.crop}
+                    hotspot={industry.image?.hotspot}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.06)_0_1px,transparent_1px),radial-gradient(circle_at_70%_80%,rgba(0,0,0,0.04)_0_1px,transparent_1px),radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03)_0_1px,transparent_1px)] bg-[length:4px_4px,6px_6px,3px_3px]" />
+                )}
+                <span className="absolute left-4 top-4 rounded-[2px] bg-[color:color-mix(in_oklch,var(--biopack-bg)_90%,transparent)] px-2 py-1 font-mono text-xs uppercase tracking-[0.15em] text-biopack-text-muted">
+                  {industry.label}
+                </span>
+                <span className="absolute bottom-4 right-4 font-mono text-xs uppercase tracking-[0.1em] text-biopack-text-muted">
+                  {industry.corner}
+                </span>
+              </div>
 
-            <div className={industry.reverse ? 'min-[901px]:order-1' : ''}>
-              <span className="mb-3 block border-b border-biopack-line pb-3 font-mono text-xs uppercase tracking-[0.18em] text-biopack-text-muted">
-                {industry.number}
-              </span>
-              <h2 className="mb-5 whitespace-pre-line font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
-                {industry.heading}
-              </h2>
-              <p className="mb-6 max-w-[50ch] text-base leading-[1.6] text-biopack-text-body">
-                {industry.body}
-              </p>
+              <div className={industry.reverse ? 'min-[901px]:order-1' : ''}>
+                <span className="mb-3 block border-b border-biopack-line pb-3 font-mono text-xs uppercase tracking-[0.18em] text-biopack-text-muted">
+                  {industry.number}
+                </span>
+                <h2 className="mb-5 whitespace-pre-line font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
+                  {industry.heading}
+                </h2>
+                <p className="mb-6 max-w-[50ch] text-base leading-[1.6] text-biopack-text-body">
+                  {industry.body}
+                </p>
 
-              <ul className="flex flex-col border-t border-biopack-line">
-                {industry.specs?.map((spec, specIndex) => (
-                  <li
-                    key={spec._key ?? `${spec.label}-${specIndex}`}
-                    className="flex items-center justify-between gap-4 border-b border-biopack-line py-3 text-xs"
-                  >
-                    <span className="font-mono text-xs uppercase tracking-[0.15em] text-biopack-text-muted">
-                      {spec.label}
-                    </span>
-                    <span className="font-mono text-xs tracking-[0.05em] text-biopack-text">
-                      {spec.value}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))}
+                <ul className="flex flex-col border-t border-biopack-line">
+                  {industry.specs?.map((spec, specIndex) => (
+                    <li
+                      key={spec._key ?? `${spec.label}-${specIndex}`}
+                      className="flex items-center justify-between gap-4 border-b border-biopack-line py-3 text-xs"
+                    >
+                      <span className="font-mono text-xs uppercase tracking-[0.15em] text-biopack-text-muted">
+                        {spec.label}
+                      </span>
+                      <span className="font-mono text-xs tracking-[0.05em] text-biopack-text">
+                        {spec.value}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          )
+        })}
       </div>
     </section>
   )

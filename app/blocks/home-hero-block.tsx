@@ -1,4 +1,5 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
+import SanityImage from '@/app/components/SanityImage'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type HomeHeroBlockType = ExtractPageBuilderType<'homeHeroBlock'>
@@ -27,6 +28,7 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
   const marqueeItems = block.marqueeItems?.length
     ? [...block.marqueeItems, ...block.marqueeItems]
     : []
+  const imageRef = block.image?.asset?._ref
 
   return (
     <section className="relative flex w-full flex-col overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-16 pt-[112px] text-biopack-text">
@@ -76,6 +78,15 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
 
           <aside className="flex flex-col gap-5">
             <div className="relative aspect-[4/5] w-full max-h-[540px] overflow-hidden rounded-[4px] border border-biopack-line bg-[radial-gradient(ellipse_at_60%_30%,var(--biopack-sage-soft)_0%,transparent_50%),linear-gradient(180deg,var(--biopack-sage)_0%,var(--biopack-forest)_100%)] text-biopack-text">
+              {imageRef ? (
+                <SanityImage
+                  id={imageRef}
+                  alt={block.image?.alt || block.materialLabel || ''}
+                  crop={block.image?.crop}
+                  hotspot={block.image?.hotspot}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              ) : null}
               <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.18),transparent_48%,rgba(20,40,24,0.16))]" />
               <div className="relative h-full">
                 <span className="absolute left-4 top-4 rounded-[2px] border border-biopack-line bg-[color:color-mix(in_oklch,var(--biopack-bg)_90%,transparent)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-biopack-text-muted">

@@ -18,6 +18,24 @@ export const coffeesCategoriesBlock = defineType({
             defineField({name: 'body', title: 'Body', type: 'text', rows: 5}),
             defineField({name: 'label', title: 'Visual Label', type: 'string'}),
             defineField({name: 'corner', title: 'Corner Code', type: 'string'}),
+            defineField({
+              name: 'image',
+              title: 'Category Image',
+              type: 'image',
+              options: {
+                hotspot: true,
+                aiAssist: {
+                  imageDescriptionField: 'alt',
+                },
+              },
+              fields: [
+                defineField({
+                  name: 'alt',
+                  title: 'Alternative text',
+                  type: 'string',
+                }),
+              ],
+            }),
             defineField({name: 'tone', title: 'Tone', type: 'string', options: {list: [{title: 'Leaf', value: 'leaf'}, {title: 'Pulp', value: 'pulp'}, {title: 'Fiber', value: 'fiber'}, {title: 'Atmos', value: 'atmos'}]}}),
             defineField({name: 'size', title: 'Visual Size', type: 'string', options: {list: [{title: 'Default', value: 'default'}, {title: 'Tall', value: 'tall'}, {title: 'Wide', value: 'wide'}]}}),
             defineField({name: 'reverse', title: 'Reverse Layout', type: 'boolean'}),
@@ -37,7 +55,7 @@ export const coffeesCategoriesBlock = defineType({
               ],
             }),
           ],
-          preview: {select: {title: 'heading', subtitle: 'number'}},
+          preview: {select: {title: 'heading', subtitle: 'number', media: 'image'}},
         }),
       ],
       initialValue: [

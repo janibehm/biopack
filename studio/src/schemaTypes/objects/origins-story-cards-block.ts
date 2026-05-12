@@ -19,6 +19,24 @@ export const originsStoryCardsBlock = defineType({
             defineField({name: 'label', title: 'Material Label', type: 'string'}),
             defineField({name: 'corner', title: 'Corner Code', type: 'string'}),
             defineField({
+              name: 'image',
+              title: 'Card Image',
+              type: 'image',
+              options: {
+                hotspot: true,
+                aiAssist: {
+                  imageDescriptionField: 'alt',
+                },
+              },
+              fields: [
+                defineField({
+                  name: 'alt',
+                  title: 'Alternative text',
+                  type: 'string',
+                }),
+              ],
+            }),
+            defineField({
               name: 'tone',
               title: 'Visual Tone',
               type: 'string',
@@ -37,6 +55,7 @@ export const originsStoryCardsBlock = defineType({
             select: {
               title: 'heading',
               subtitle: 'number',
+              media: 'image',
             },
           },
         }),

@@ -32,6 +32,24 @@ export const homeReleaseCardsBlock = defineType({
             defineField({name: 'description', title: 'Description', type: 'text', rows: 3}),
             defineField({name: 'label', title: 'Visual Label', type: 'string'}),
             defineField({
+              name: 'image',
+              title: 'Card Image',
+              type: 'image',
+              options: {
+                hotspot: true,
+                aiAssist: {
+                  imageDescriptionField: 'alt',
+                },
+              },
+              fields: [
+                defineField({
+                  name: 'alt',
+                  title: 'Alternative text',
+                  type: 'string',
+                }),
+              ],
+            }),
+            defineField({
               name: 'tone',
               title: 'Tone',
               type: 'string',
@@ -52,6 +70,7 @@ export const homeReleaseCardsBlock = defineType({
             select: {
               title: 'title',
               subtitle: 'label',
+              media: 'image',
             },
           },
         }),

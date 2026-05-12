@@ -68,6 +68,24 @@ export const homeHeroBlock = defineType({
       initialValue: 'N004',
     }),
     defineField({
+      name: 'image',
+      title: 'Card Image',
+      type: 'image',
+      options: {
+        hotspot: true,
+        aiAssist: {
+          imageDescriptionField: 'alt',
+        },
+      },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+        }),
+      ],
+    }),
+    defineField({
       name: 'specs',
       title: 'Specs',
       type: 'array',
@@ -114,11 +132,13 @@ export const homeHeroBlock = defineType({
     select: {
       title: 'heading',
       subtitle: 'subheading',
+      media: 'image',
     },
-    prepare({title, subtitle}) {
+    prepare({title, subtitle, media}) {
       return {
         title: title || 'Home Hero Block',
         subtitle,
+        media,
       }
     },
   },

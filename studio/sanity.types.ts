@@ -15,6 +15,58 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: ../sanity.schema.json
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type ObjectImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
+export type IndustriesObjectImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "object.image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
+export type CardsObjectImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "cards.object.image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
+export type Image1 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "object.image.media1" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
+export type ObjectImage1 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "cards.object.image.media1" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
 export type HomeSubscriptionCtaBlock = {
   _type: "homeSubscriptionCtaBlock";
   eyebrow?: string;
@@ -43,6 +95,7 @@ export type RoastingProcessCardsBlock = {
     body?: string;
     label?: string;
     corner?: string;
+    image?: ObjectImage1;
     tone?: "leaf" | "pulp" | "fiber" | "atmos";
     size?: "default" | "tall" | "wide";
     reverse?: boolean;
@@ -146,6 +199,7 @@ export type HomeReleaseCardsBlock = {
     title?: string;
     description?: string;
     label?: string;
+    image?: Image1;
     tone?: "leaf" | "pulp" | "fiber";
     featured?: boolean;
     link?: Link;
@@ -192,6 +246,7 @@ export type OriginsStoryCardsBlock = {
     body?: string;
     label?: string;
     corner?: string;
+    image?: CardsObjectImage;
     tone?: "leaf" | "pulp" | "fiber" | "atmos";
     reverse?: boolean;
     _key: string;
@@ -233,6 +288,14 @@ export type HomeHeroBlock = {
   secondaryButton?: Button;
   materialLabel?: string;
   materialCode?: string;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
   specs?: Array<{
     label?: string;
     value?: string;
@@ -275,6 +338,7 @@ export type CoffeesCategoriesBlock = {
     body?: string;
     label?: string;
     corner?: string;
+    image?: IndustriesObjectImage;
     tone?: "leaf" | "pulp" | "fiber" | "atmos";
     size?: "default" | "tall" | "wide";
     reverse?: boolean;
@@ -294,13 +358,6 @@ export type CoffeesHeroBlock = {
   heading: string;
   emphasis?: string;
   subheading?: string;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
 export type CallToAction = {
@@ -504,6 +561,7 @@ export type AboutRoasteryTeamBlock = {
     label?: string;
     name?: string;
     role?: string;
+    image?: ObjectImage;
     tone?: "leaf" | "pulp" | "fiber" | "atmos";
     _key: string;
   }>;
@@ -1004,6 +1062,12 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | SanityImageAssetReference
+  | ObjectImage
+  | IndustriesObjectImage
+  | CardsObjectImage
+  | Image1
+  | ObjectImage1
   | HomeSubscriptionCtaBlock
   | RoastingSpecSheetsCtaBlock
   | RoastingProcessCardsBlock
@@ -1023,7 +1087,6 @@ export type AllSanitySchemaTypes =
   | CoffeesBeanCatalogueBlock
   | CoffeesCategoriesBlock
   | CoffeesHeroBlock
-  | SanityImageAssetReference
   | CallToAction
   | Hero
   | PageReference
