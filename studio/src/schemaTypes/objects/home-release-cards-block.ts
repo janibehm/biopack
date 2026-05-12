@@ -9,7 +9,7 @@ export const homeReleaseCardsBlock = defineType({
       name: 'eyebrow',
       title: 'Eyebrow',
       type: 'string',
-      initialValue: '03 / Applications',
+      initialValue: "This week's release",
     }),
     defineField({
       name: 'heading',
@@ -17,7 +17,7 @@ export const homeReleaseCardsBlock = defineType({
       type: 'text',
       rows: 3,
       validation: (Rule) => Rule.required(),
-      initialValue: 'Versatility\nwithout compromise.',
+      initialValue: 'Three new roasts,\none obvious favourite.',
     }),
     defineField({
       name: 'cards',
@@ -77,25 +77,28 @@ export const homeReleaseCardsBlock = defineType({
       ],
       initialValue: [
         {
-          number: '01',
-          title: 'Food and Beverage',
-          description: 'Breathable, ASTM-certified films. Heat-sealable, anti-fog, freezer-stable.',
-          label: 'FB-12 / breathable film',
+          number: 'Roast N° 041',
+          title: 'Bright & floral · light roast.',
+          description:
+            'Jasmine, white peach, bergamot. The kind of cup that makes you put your phone down and pay attention.',
+          label: 'Roast N° 041 · filter',
           tone: 'leaf',
         },
         {
-          number: '02',
-          title: 'E-commerce',
-          description: 'Carbon-neutral mailers. Tear-resistant, water-repellent, drop-tested.',
-          label: 'EC-08 / molded mailer',
+          number: 'Roast N° 042 · pick of the week',
+          title: 'Honey-sweet & layered · anaerobic.',
+          description:
+            "Lychee, rose, ripe strawberry. The roast we couldn't stop tasting on the cupping table, so we made it the pick of the week.",
+          label: 'Roast N° 042 · pick of the week',
           tone: 'pulp',
           featured: true,
         },
         {
-          number: '03',
-          title: 'Custom Molded',
-          description: 'Precision-engineered protective pulp. G-force rated. Bio-foam composites.',
-          label: 'CM-21 / protective pulp',
+          number: 'Roast N° 043',
+          title: 'Bold & juicy · espresso-ready.',
+          description:
+            'Blackcurrant, tomato leaf, brown sugar. Built for a slow morning, an aeropress, and a bit of patience.',
+          label: 'Roast N° 043 · espresso',
           tone: 'fiber',
         },
       ],

@@ -9,19 +9,19 @@ export const homeValueLoopBlock = defineType({
       name: 'sectionLabel',
       title: 'Primary Section Label',
       type: 'string',
-      initialValue: '02 / Premise',
+      initialValue: '02 / Craft',
     }),
     defineField({
       name: 'sectionLabelSecondary',
       title: 'Secondary Section Label',
       type: 'string',
-      initialValue: 'The Loop',
+      initialValue: 'The Roast',
     }),
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',
       type: 'string',
-      initialValue: 'A simple question',
+      initialValue: 'How we roast',
     }),
     defineField({
       name: 'heading',
@@ -29,13 +29,13 @@ export const homeValueLoopBlock = defineType({
       type: 'text',
       rows: 4,
       validation: (Rule) => Rule.required(),
-      initialValue: 'Nature does not\nhave a waste\nproblem. Why\nshould your brand?',
+      initialValue: 'From green bean\nto the cup\nin your hand.',
     }),
     defineField({
       name: 'emphasis',
       title: 'Emphasis Phrase',
       type: 'string',
-      initialValue: 'Why\nshould your brand?',
+      initialValue: 'cup\nin your hand.',
     }),
     defineField({
       name: 'lede',
@@ -43,7 +43,7 @@ export const homeValueLoopBlock = defineType({
       type: 'text',
       rows: 3,
       initialValue:
-        "Traditional plastics take 500 years to break down; your customers' patience takes about five seconds.",
+        "We pick the greens we believe in, build a profile for each one, taste every roast, and send it on while it's still talking back.",
     }),
     defineField({
       name: 'body',
@@ -51,7 +51,7 @@ export const homeValueLoopBlock = defineType({
       type: 'text',
       rows: 4,
       initialValue:
-        'We close the loop by replacing petroleum-based polymers with renewable, home-compostable alternatives that maintain the structural integrity your supply chain demands.',
+        "It sounds straightforward, and it should be — but most coffee skips at least half of those steps. We don't, because the difference between a fine cup and one you remember lives in exactly that work. We'd rather charge for the craft than fake it.",
     }),
     defineField({
       name: 'steps',
@@ -73,10 +73,10 @@ export const homeValueLoopBlock = defineType({
         }),
       ],
       initialValue: [
-        {number: '01', label: 'Biomass feedstock'},
-        {number: '02', label: 'Bio-polymer synthesis'},
-        {number: '03', label: 'Functional packaging'},
-        {number: '04', label: 'Aerobic composting'},
+        {number: '01', label: 'Greens we trust'},
+        {number: '02', label: 'Profile, dialled in'},
+        {number: '03', label: 'Tasted, every batch'},
+        {number: '04', label: 'Shipped while fresh'},
       ],
     }),
   ],

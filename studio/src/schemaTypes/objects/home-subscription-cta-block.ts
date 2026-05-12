@@ -9,7 +9,7 @@ export const homeSubscriptionCtaBlock = defineType({
       name: 'eyebrow',
       title: 'Eyebrow',
       type: 'string',
-      initialValue: '05 / Transition',
+      initialValue: 'Subscribe',
     }),
     defineField({
       name: 'heading',
@@ -17,25 +17,25 @@ export const homeSubscriptionCtaBlock = defineType({
       type: 'text',
       rows: 3,
       validation: (Rule) => Rule.required(),
-      initialValue: 'Ready to transition\nto a circular\neconomy?',
+      initialValue: 'Fresh roasts,\non your\nschedule.',
     }),
     defineField({
       name: 'emphasis',
       title: 'Emphasis Word',
       type: 'string',
-      initialValue: 'circular',
+      initialValue: 'schedule.',
     }),
     defineField({
       name: 'statValue',
       title: 'Stat Value',
       type: 'string',
-      initialValue: '500+',
+      initialValue: '7 d',
     }),
     defineField({
       name: 'statLabel',
       title: 'Stat Label',
       type: 'string',
-      initialValue: 'brands',
+      initialValue: 'roast to door',
     }),
     defineField({
       name: 'body',
@@ -43,14 +43,14 @@ export const homeSubscriptionCtaBlock = defineType({
       type: 'text',
       rows: 3,
       initialValue:
-        'Join the brands that have eliminated single-use plastic from their logistics.',
+        "Tell us how you brew and how often you drink. We'll send a roast dialled in for your method — weekly, fortnightly, or monthly — straight from the cupping table to your kitchen. Pause anytime.",
     }),
     defineField({
       name: 'button',
       title: 'Button',
       type: 'button',
       initialValue: {
-        buttonText: 'Talk to a material expert',
+        buttonText: 'Start a subscription',
       },
     }),
   ],
