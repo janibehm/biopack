@@ -77,16 +77,6 @@ export default function Header() {
             aria-hidden="true"
           />
           <span>Meridian</span>
-          <span
-            className={[
-              'hidden whitespace-nowrap rounded-full border px-2 py-1 font-mono text-[12px] uppercase tracking-[0.12em] transition-colors duration-300 min-[1100px]:inline-flex',
-              overDarkHero
-                ? 'border-[color:color-mix(in_oklch,#f4f0e8_40%,transparent)] text-[#d4cdb9]'
-                : 'border-biopack-line text-biopack-text-muted',
-            ].join(' ')}
-          >
-            M-001 / 26
-          </span>
         </Link>
 
         <nav className="flex justify-center max-[900px]:hidden">
