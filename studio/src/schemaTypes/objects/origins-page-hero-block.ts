@@ -9,13 +9,13 @@ export const originsHeroBlock = defineType({
       name: 'eyebrowLeft',
       title: 'Left Eyebrow',
       type: 'string',
-      initialValue: '02 / Innovation',
+      initialValue: '02 / Origins',
     }),
     defineField({
       name: 'eyebrowRight',
       title: 'Right Eyebrow',
       type: 'string',
-      initialValue: 'R&D / Bio-Lab',
+      initialValue: 'How the cup begins',
     }),
     defineField({
       name: 'heading',
@@ -23,13 +23,13 @@ export const originsHeroBlock = defineType({
       type: 'text',
       rows: 3,
       validation: (Rule) => Rule.required(),
-      initialValue: 'Combatting\nclimate\nchange.',
+      initialValue: 'Where the\ncup actually\nbegins.',
     }),
     defineField({
       name: 'emphasis',
       title: 'Emphasis Word',
       type: 'string',
-      initialValue: 'climate',
+      initialValue: 'actually',
     }),
     defineField({
       name: 'subheading',
@@ -37,7 +37,7 @@ export const originsHeroBlock = defineType({
       type: 'text',
       rows: 5,
       initialValue:
-        'Innovation is not a department; it is our DNA. Our Bio-Lab is currently focused on the next generation of barrier coatings - moving beyond simple substitution and toward *active packaging* that can extend shelf-life through natural antimicrobial properties.',
+        "Long before the roaster, there's the choosing. We taste, weigh, and walk away from far more coffee than we keep — so the lot that lands in the drum is one we already trust. *No anonymous beans, no shortcuts, no fillers.*",
     }),
   ],
   preview: {

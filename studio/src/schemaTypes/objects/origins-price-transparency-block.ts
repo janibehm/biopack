@@ -9,14 +9,14 @@ export const originsPriceTransparencyBlock = defineType({
       name: 'eyebrow',
       title: 'Eyebrow',
       type: 'string',
-      initialValue: 'Carbon negative / 2030 target',
+      initialValue: 'Lot pricing · 2026',
     }),
     defineField({
       name: 'heading',
       title: 'Heading',
       type: 'string',
       validation: (Rule) => Rule.required(),
-      initialValue: 'From neutral, to negative.',
+      initialValue: 'What we paid, what they kept.',
     }),
     defineField({
       name: 'subheading',
@@ -24,7 +24,7 @@ export const originsPriceTransparencyBlock = defineType({
       type: 'text',
       rows: 4,
       initialValue:
-        'We are optimizing our supply chain to move from carbon-neutral to carbon-negative. By utilizing agricultural waste streams as our primary feedstock, we turn trash into high-value technical materials.',
+        'The C-market sets the global price for arabica. We pay multiples above it, on every lot, every harvest. The bars below show what each release earned in USD per pound of green — paid directly, in advance, before a single bean hit the roaster.',
     }),
     defineField({
       name: 'rows',
@@ -59,11 +59,11 @@ export const originsPriceTransparencyBlock = defineType({
         }),
       ],
       initialValue: [
-        {year: '2022', width: '62%', value: '+1.84 kgCO2e/kg', tone: 'positive'},
-        {year: '2024', width: '24%', value: '+0.71 kgCO2e/kg', tone: 'positive'},
-        {year: '2026', width: '1%', value: '+/-0.00 kgCO2e/kg / neutral', tone: 'zero'},
-        {year: '2028', width: '30%', value: '-0.92 kgCO2e/kg / target', tone: 'negative'},
-        {year: '2030', width: '60%', value: '-1.80 kgCO2e/kg / negative', tone: 'negative'},
+        {year: 'C-market', width: '14%', value: '$1.85 / lb · global commodity', tone: 'positive'},
+        {year: 'Lot R-041', width: '62%', value: '$8.90 / lb · 4.8× C-market', tone: 'negative'},
+        {year: 'Lot R-042', width: '84%', value: '$12.40 / lb · 6.7× C-market', tone: 'negative'},
+        {year: 'Lot R-043', width: '48%', value: '$7.10 / lb · 3.8× C-market', tone: 'negative'},
+        {year: 'Lot R-044', width: '36%', value: '$5.40 / lb · 2.9× C-market', tone: 'negative'},
       ],
     }),
     defineField({
@@ -71,7 +71,7 @@ export const originsPriceTransparencyBlock = defineType({
       title: 'Button',
       type: 'button',
       initialValue: {
-        buttonText: 'Download 2026 Climate Impact Report',
+        buttonText: 'Download the 2026 pricing report',
       },
     }),
   ],
