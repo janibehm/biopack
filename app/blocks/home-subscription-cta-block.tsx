@@ -36,7 +36,7 @@ export default function HomeSubscriptionCtaBlock({block}: {block: HomeSubscripti
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
-    <section className="relative w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)] text-biopack-text">
+    <section className="relative w-full overflow-hidden bg-biopack-bg py-[clamp(80px,12vh,140px)] text-biopack-text">
         <div className="absolute inset-y-[-10%] left-1/2 right-[-10%] z-0 opacity-45 bg-[radial-gradient(ellipse_at_60%_30%,var(--biopack-sage-soft)_0%,transparent_50%),linear-gradient(180deg,var(--biopack-sage)_0%,var(--biopack-forest)_100%)]" />
         {hasMedia ? (
           <div className="absolute inset-y-[-10%] left-1/2 right-[-10%] z-0 overflow-hidden">
@@ -48,7 +48,7 @@ export default function HomeSubscriptionCtaBlock({block}: {block: HomeSubscripti
             />
           </div>
         ) : null}
-        <div className="relative z-10 w-1/2 max-[900px]:w-full">
+        <div className="relative z-10 w-1/2 px-[clamp(20px,4vw,64px)] max-[900px]:w-full">
           <div className="text-center">
             {block.eyebrow ? (
               <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
