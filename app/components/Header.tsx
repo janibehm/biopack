@@ -64,13 +64,13 @@ export default function Header() {
           href="/"
           onClick={closeMobileMenu}
           className={[
-            'flex items-baseline gap-2 font-serif text-[24px] tracking-[-0.015em] transition-colors duration-300',
+            'flex items-center gap-2 font-serif text-[24px] leading-none tracking-[-0.015em] transition-colors duration-300',
             overDarkHero ? 'text-[#fdf9ed]' : 'text-biopack-text-strong',
           ].join(' ')}
         >
           <span
             className={[
-              'mt-[1px] inline-block h-3 w-3 rounded-full transition-colors duration-300',
+              'inline-block h-3 w-3 rounded-full transition-colors duration-300',
               overDarkHero ? 'bg-[#d9bc8e]' : 'bg-biopack-forest',
             ].join(' ')}
             aria-hidden="true"

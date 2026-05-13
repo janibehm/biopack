@@ -12,26 +12,12 @@ export const homeProofStatsBlock = defineType({
       initialValue: 'By the numbers',
     }),
     defineField({
-      name: 'heading',
-      title: 'Heading',
-      type: 'text',
-      rows: 3,
-      validation: (Rule) => Rule.required(),
-      initialValue: 'A small roastery,\nrun with rigour.',
-    }),
-    defineField({
-      name: 'emphasis',
-      title: 'Emphasis Word',
-      type: 'string',
-      initialValue: 'with rigour.',
-    }),
-    defineField({
       name: 'lede',
       title: 'Lead Text',
       type: 'text',
       rows: 4,
       initialValue:
-        "We've spent years refining how we roast and testing every batch on the cupping table — so the guesswork around balance, depth, and consistency is on us, not on you.",
+        'A small roastery, run with the rigour of a much bigger one — and the patience of a much smaller one.',
     }),
     defineField({
       name: 'stats',
@@ -107,12 +93,12 @@ export const homeProofStatsBlock = defineType({
   ],
   preview: {
     select: {
-      title: 'heading',
+      title: 'lede',
       subtitle: 'eyebrow',
     },
     prepare({title, subtitle}) {
       return {
-        title: title || 'Science Stats Block',
+        title: title || 'Proof Stats Block',
         subtitle,
       }
     },

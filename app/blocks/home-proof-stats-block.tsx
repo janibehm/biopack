@@ -3,52 +3,20 @@ import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type HomeProofStatsBlockType = ExtractPageBuilderType<'homeProofStatsBlock'>
 
-function renderHighlightedLine(text: string, emphasis?: string | null) {
-  if (!emphasis) {
-    return text
-  }
-
-  const index = text.toLowerCase().indexOf(emphasis.toLowerCase())
-
-  if (index === -1) {
-    return text
-  }
-
-  return (
-    <>
-      {text.slice(0, index)}
-      <span className="font-serif italic">{text.slice(index, index + emphasis.length)}</span>
-      {text.slice(index + emphasis.length)}
-    </>
-  )
-}
-
 export default function HomeProofStatsBlock({block}: {block: HomeProofStatsBlockType}) {
-  const hasHeading = Boolean(block.heading?.trim()) && block.heading?.trim() !== block.eyebrow?.trim()
-
   return (
     <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
-        {hasHeading ? (
-          <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr]">
+        {block.eyebrow || block.lede ? (
+          <div className="mb-16 grid items-start gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr]">
             {block.eyebrow ? (
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
+            ) : <span aria-hidden="true" />}
+            {block.lede ? (
+              <p className="max-w-[36ch] font-serif text-[clamp(28px,3vw,48px)] font-normal leading-[1.12] tracking-[-0.018em] text-biopack-text">
+                {block.lede}
+              </p>
             ) : null}
-            <h2 className="max-w-[10ch] font-serif text-4xl font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text sm:text-5xl lg:text-6xl">
-              {(block.heading || '').split('\n').map((line, index) => (
-                <span key={`${line}-${index}`} className="block">
-                  {renderHighlightedLine(line, block.emphasis)}
-                </span>
-              ))}
-            </h2>
           </div>
-        ) : block.eyebrow ? (
-          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
-        ) : null}
-
-        {block.lede ? (
-          <p className="mb-16 max-w-[30ch] font-serif text-[clamp(24px,2.6vw,40px)] leading-[1.18] tracking-[-0.012em] text-biopack-text">
-            {block.lede}
-          </p>
         ) : null}
 
         {block.stats?.length ? (
