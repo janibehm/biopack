@@ -12,9 +12,9 @@ const toneClasses: Record<string, string> = {
 }
 
 const sizeClasses: Record<string, string> = {
-  default: 'aspect-[4/5] max-h-[480px] max-[900px]:max-h-[440px]',
-  tall: 'aspect-[4/5] max-h-[580px] max-[900px]:max-h-[440px]',
-  wide: 'aspect-[5/4] max-h-[440px] max-[900px]:aspect-[4/5] max-[900px]:max-h-[440px]',
+  default: 'aspect-[6/5]',
+  tall: 'aspect-[6/5]',
+  wide: 'aspect-[6/5]',
 }
 
 function renderMarkedText(text: string) {
@@ -44,38 +44,48 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
             <article
               key={card._key ?? `${card.number}-${index}`}
               className={[
-                'grid items-start gap-[clamp(32px,4vw,64px)] max-[900px]:grid-cols-[60px_1fr] max-[900px]:gap-6',
+                'grid items-start gap-[clamp(32px,4vw,64px)] max-[900px]:grid-cols-1 max-[900px]:gap-6',
                 card.reverse
-                  ? 'grid-cols-[1.1fr_1fr_60px]'
-                  : 'grid-cols-[60px_1fr_1.1fr]',
+                  ? 'grid-cols-[1.1fr_1fr]'
+                  : 'grid-cols-[1fr_1.1fr]',
               ].join(' ')}
             >
               <span
                 className={[
-                  'pt-3 font-mono text-xs uppercase tracking-[0.2em] text-biopack-text-muted',
-                  card.reverse ? 'col-start-3 row-start-1 max-[900px]:col-start-1' : 'col-start-1 row-start-1',
+                  'hidden pt-3 font-mono text-xs uppercase tracking-[0.2em] text-biopack-text-muted',
+                  card.reverse ? 'col-start-2 row-start-1 max-[900px]:col-start-1' : 'col-start-1 row-start-1',
                 ].join(' ')}
               >
                 {card.number}
               </span>
 
-              <div className={card.reverse ? 'col-start-2 row-start-1 max-[900px]:col-start-2' : 'col-start-2 row-start-1 max-[900px]:col-start-2'}>
-                <h2 className="mb-5 whitespace-pre-line font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
-                  {card.heading}
-                </h2>
-                <p className="max-w-[52ch] text-base leading-[1.6] text-biopack-text-body">
-                  {renderMarkedText(card.body || '')}
-                </p>
+              <div
+                className={
+                  card.reverse
+                    ? 'col-start-2 row-start-1 self-center max-[900px]:col-start-1'
+                    : 'col-start-1 row-start-1 self-center max-[900px]:col-start-1'
+                }
+              >
+                <div className="mx-auto w-full max-w-[52ch]">
+                  <h2 className="mb-5 whitespace-pre-line font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
+                    {card.heading}
+                  </h2>
+                  <p className="text-base leading-[1.6] text-biopack-text-body">
+                    {renderMarkedText(card.body || '')}
+                  </p>
+                </div>
               </div>
 
               <div
                 className={[
                   'relative w-full overflow-hidden rounded-[4px]',
                   toneClasses[card.tone || 'leaf'] || toneClasses.leaf,
-                  sizeClasses[card.size || 'default'] || sizeClasses.default,
+                  index === 0
+                    ? 'aspect-square'
+                    : sizeClasses[card.size || 'default'] || sizeClasses.default,
                   card.reverse
-                    ? 'col-start-1 row-start-1 max-[900px]:col-span-full max-[900px]:row-start-2'
-                    : 'col-start-3 row-start-1 max-[900px]:col-span-full max-[900px]:row-start-2',
+                    ? 'col-start-1 row-start-1 max-[900px]:col-start-1 max-[900px]:row-start-2'
+                    : 'col-start-2 row-start-1 max-[900px]:col-start-1 max-[900px]:row-start-2',
                 ].join(' ')}
               >
                 {hasMedia ? (
