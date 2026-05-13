@@ -1857,6 +1857,35 @@
                   },
                   "optional": true
                 },
+                "aspectRatio": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "union",
+                    "of": [
+                      {
+                        "type": "string",
+                        "value": "1/1"
+                      },
+                      {
+                        "type": "string",
+                        "value": "6/5"
+                      },
+                      {
+                        "type": "string",
+                        "value": "5/6"
+                      },
+                      {
+                        "type": "string",
+                        "value": "4/5"
+                      },
+                      {
+                        "type": "string",
+                        "value": "16/10"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
                 "size": {
                   "type": "objectAttribute",
                   "value": {

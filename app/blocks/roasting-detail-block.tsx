@@ -17,6 +17,14 @@ const sizeClasses: Record<string, string> = {
   wide: 'aspect-[6/5]',
 }
 
+const aspectRatioClasses: Record<string, string> = {
+  '1/1': 'aspect-square',
+  '6/5': 'aspect-[6/5]',
+  '5/6': 'aspect-[5/6]',
+  '4/5': 'aspect-[4/5]',
+  '16/10': 'aspect-[16/10]',
+}
+
 function renderMarkedText(text: string) {
   return text.split(/(\*[^*]+\*)/g).map((part, index) => {
     if (part.startsWith('*') && part.endsWith('*')) {
@@ -44,7 +52,7 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
             <article
               key={card._key ?? `${card.number}-${index}`}
               className={[
-                'grid items-start gap-[clamp(32px,4vw,64px)] max-[900px]:grid-cols-1 max-[900px]:gap-6',
+                'grid items-start max-[900px]:grid-cols-1 max-[900px]:gap-6',
                 card.reverse
                   ? 'grid-cols-[1.1fr_1fr]'
                   : 'grid-cols-[1fr_1.1fr]',
@@ -62,8 +70,8 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
               <div
                 className={
                   card.reverse
-                    ? 'col-start-2 row-start-1 self-center max-[900px]:col-start-1'
-                    : 'col-start-1 row-start-1 self-center max-[900px]:col-start-1'
+                    ? 'col-start-2 row-start-1 self-center pl-[clamp(32px,4vw,64px)] max-[900px]:col-start-1 max-[900px]:pl-0'
+                    : 'col-start-1 row-start-1 self-center pr-[clamp(32px,4vw,64px)] max-[900px]:col-start-1 max-[900px]:pr-0'
                 }
               >
                 <div className="mx-auto w-full max-w-[52ch]">
@@ -80,9 +88,7 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
                 className={[
                   'relative w-full overflow-hidden rounded-[4px]',
                   toneClasses[card.tone || 'leaf'] || toneClasses.leaf,
-                  index === 0
-                    ? 'aspect-square'
-                    : sizeClasses[card.size || 'default'] || sizeClasses.default,
+                  aspectRatioClasses[card.aspectRatio || (index === 0 ? '1/1' : '')] || sizeClasses[card.size || 'default'] || sizeClasses.default,
                   card.reverse
                     ? 'col-start-1 row-start-1 max-[900px]:col-start-1 max-[900px]:row-start-2'
                     : 'col-start-2 row-start-1 max-[900px]:col-start-1 max-[900px]:row-start-2',

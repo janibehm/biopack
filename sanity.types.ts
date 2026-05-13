@@ -305,6 +305,7 @@ export type RoastingProcessCardsBlock = {
     image?: ObjectImage1;
     video?: Video1;
     tone?: "leaf" | "pulp" | "fiber" | "atmos";
+    aspectRatio?: "1/1" | "6/5" | "5/6" | "4/5" | "16/10";
     size?: "default" | "tall" | "wide";
     reverse?: boolean;
     _key: string;
@@ -2188,6 +2189,7 @@ export type GetPageQueryResult = {
           image?: ObjectImage1;
           video?: Video1;
           tone?: "atmos" | "fiber" | "leaf" | "pulp";
+          aspectRatio?: "1/1" | "16/10" | "4/5" | "5/6" | "6/5";
           size?: "default" | "tall" | "wide";
           reverse?: boolean;
           _key: string;
