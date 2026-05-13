@@ -2,7 +2,7 @@ import {defineField, defineType} from 'sanity'
 
 export const roastingMaillardWindowBlock = defineType({
   name: 'roastingMaillardWindowBlock',
-  title: 'Maillard Window',
+  title: 'Roasting Maillard Window Block',
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'The Maillard window'}),
@@ -16,7 +16,7 @@ export const roastingMaillardWindowBlock = defineType({
   preview: {
     select: {title: 'eyebrow', subtitle: 'highlight'},
     prepare({title, subtitle}) {
-      return {title: title || 'Technology Formula Block', subtitle}
+      return {title: 'Roasting Maillard Window Block', subtitle: [title, subtitle].filter(Boolean).join(' · ')}
     },
   },
 })

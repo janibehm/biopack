@@ -5,7 +5,7 @@ import {defineVideoField} from '../lib/videoField'
 
 export const aboutRoasteryTeamBlock = defineType({
   name: 'aboutRoasteryTeamBlock',
-  title: 'Roastery Team',
+  title: 'About Roastery Team Block',
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'The roastery'}),
@@ -58,7 +58,7 @@ export const aboutRoasteryTeamBlock = defineType({
   preview: {
     select: {title: 'heading', subtitle: 'eyebrow'},
     prepare({title, subtitle}) {
-      return {title: title || 'About Team Block', subtitle}
+      return {title: 'About Roastery Team Block', subtitle: title || subtitle}
     },
   },
 })

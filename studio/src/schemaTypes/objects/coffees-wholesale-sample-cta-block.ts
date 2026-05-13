@@ -5,7 +5,7 @@ import {defineVideoField} from '../lib/videoField'
 
 export const coffeesWholesaleSampleCtaBlock = defineType({
   name: 'coffeesWholesaleSampleCtaBlock',
-  title: 'Wholesale Sample CTA',
+  title: 'Coffees Wholesale Sample CTA Block',
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Custom blend'}),
@@ -37,7 +37,7 @@ export const coffeesWholesaleSampleCtaBlock = defineType({
   preview: {
     select: {title: 'heading', subtitle: 'eyebrow'},
     prepare({title, subtitle}) {
-      return {title: title || 'Applications CTA Block', subtitle}
+      return {title: 'Coffees Wholesale Sample CTA Block', subtitle: title || subtitle}
     },
   },
 })

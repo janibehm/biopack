@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const homeProofStatsBlock = defineType({
   name: 'homeProofStatsBlock',
-  title: 'Proof Stats',
+  title: 'Home Proof Stats Block',
   type: 'object',
   fields: [
     defineField({
@@ -112,8 +112,8 @@ export const homeProofStatsBlock = defineType({
     },
     prepare({title, subtitle}) {
       return {
-        title: title || 'Science Stats Block',
-        subtitle,
+        title: 'Home Proof Stats Block',
+        subtitle: title || subtitle,
       }
     },
   },

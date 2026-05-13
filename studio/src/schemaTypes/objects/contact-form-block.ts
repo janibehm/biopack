@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const contactInquiryFormBlock = defineType({
   name: 'contactInquiryFormBlock',
-  title: 'Inquiry Form',
+  title: 'Contact Inquiry Form Block',
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Drop us a message'}),
@@ -44,7 +44,7 @@ export const contactInquiryFormBlock = defineType({
   preview: {
     select: {title: 'heading', subtitle: 'eyebrow'},
     prepare({title, subtitle}) {
-      return {title: title || 'Contact Form Block', subtitle}
+      return {title: 'Contact Inquiry Form Block', subtitle: title || subtitle}
     },
   },
 })

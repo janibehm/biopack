@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const originsPriceTransparencyBlock = defineType({
   name: 'originsPriceTransparencyBlock',
-  title: 'Price Transparency Graph',
+  title: 'Origins Price Transparency Block',
   type: 'object',
   fields: [
     defineField({
@@ -82,8 +82,8 @@ export const originsPriceTransparencyBlock = defineType({
     },
     prepare({title, subtitle}) {
       return {
-        title: title || 'Innovation Goals Block',
-        subtitle,
+        title: 'Origins Price Transparency Block',
+        subtitle: title || subtitle,
       }
     },
   },

@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const originsHarvestTrackerBlock = defineType({
   name: 'originsHarvestTrackerBlock',
-  title: 'Harvest Tracker',
+  title: 'Origins Harvest Tracker Block',
   type: 'object',
   fields: [
     defineField({
@@ -116,8 +116,8 @@ export const originsHarvestTrackerBlock = defineType({
     },
     prepare({title, subtitle}) {
       return {
-        title: title || 'Innovation Pipeline Block',
-        subtitle,
+        title: 'Origins Harvest Tracker Block',
+        subtitle: [title, subtitle].filter(Boolean).join(' · '),
       }
     },
   },

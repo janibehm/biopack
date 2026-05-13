@@ -4,7 +4,7 @@ import {defineVideoField} from '../lib/videoField'
 
 export const homeHeroBlock = defineType({
   name: 'homeHeroBlock',
-  title: 'Home Hero',
+  title: 'Home Hero Block',
   type: 'object',
   fields: [
     defineField({
@@ -134,8 +134,8 @@ export const homeHeroBlock = defineType({
     },
     prepare({title, subtitle, media}) {
       return {
-        title: title || 'Home Hero Block',
-        subtitle,
+        title: 'Home Hero Block',
+        subtitle: title || subtitle,
         media,
       }
     },

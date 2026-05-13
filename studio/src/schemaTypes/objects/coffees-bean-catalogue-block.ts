@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const coffeesBeanCatalogueBlock = defineType({
   name: 'coffeesBeanCatalogueBlock',
-  title: 'Bean Catalogue',
+  title: 'Coffees Bean Catalogue Block',
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Bean catalogue'}),
@@ -48,7 +48,7 @@ export const coffeesBeanCatalogueBlock = defineType({
   preview: {
     select: {title: 'heading', subtitle: 'eyebrow'},
     prepare({title, subtitle}) {
-      return {title: title || 'Applications Catalogue Block', subtitle}
+      return {title: 'Coffees Bean Catalogue Block', subtitle: title || subtitle}
     },
   },
 })

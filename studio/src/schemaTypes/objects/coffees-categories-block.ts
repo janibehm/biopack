@@ -5,7 +5,7 @@ import {defineVideoField} from '../lib/videoField'
 
 export const coffeesCategoriesBlock = defineType({
   name: 'coffeesCategoriesBlock',
-  title: 'Coffee Categories',
+  title: 'Coffees Categories Block',
   type: 'object',
   fields: [
     defineMediaFilterField(),
@@ -134,7 +134,7 @@ export const coffeesCategoriesBlock = defineType({
   preview: {
     select: {title: 'industries.0.heading', subtitle: 'industries.0.number'},
     prepare({title, subtitle}) {
-      return {title: title || 'Applications Industry Block', subtitle}
+      return {title: 'Coffees Categories Block', subtitle: [subtitle, title].filter(Boolean).join(' · ')}
     },
   },
 })

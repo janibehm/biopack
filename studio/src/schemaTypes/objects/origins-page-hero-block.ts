@@ -2,7 +2,7 @@ import {defineField, defineType} from 'sanity'
 
 export const originsHeroBlock = defineType({
   name: 'originsHeroBlock',
-  title: 'Origins Hero',
+  title: 'Origins Hero Block',
   type: 'object',
   fields: [
     defineField({
@@ -47,8 +47,8 @@ export const originsHeroBlock = defineType({
     },
     prepare({title, subtitle}) {
       return {
-        title: title || 'Innovation Page Hero Block',
-        subtitle,
+        title: 'Origins Hero Block',
+        subtitle: title || subtitle,
       }
     },
   },
