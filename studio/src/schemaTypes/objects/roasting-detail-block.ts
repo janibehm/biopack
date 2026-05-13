@@ -1,12 +1,14 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {defineMediaFilterField} from '../lib/mediaFilterField'
 import {defineVideoField} from '../lib/videoField'
 
 export const roastingProcessCardsBlock = defineType({
   name: 'roastingProcessCardsBlock',
-  title: 'Roasting Process Cards',
+  title: 'Roasting Process Cards Block',
   type: 'object',
   fields: [
+    defineMediaFilterField(),
     defineField({
       name: 'cards',
       title: 'Detail Cards',
@@ -57,7 +59,7 @@ export const roastingProcessCardsBlock = defineType({
   preview: {
     select: {title: 'cards.0.heading', subtitle: 'cards.0.number'},
     prepare({title, subtitle}) {
-      return {title: title || 'Technology Detail Block', subtitle}
+      return {title: 'Roasting Process Cards Block', subtitle: [subtitle, title].filter(Boolean).join(' · ')}
     },
   },
 })

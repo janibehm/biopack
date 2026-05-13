@@ -1286,6 +1286,35 @@
           },
           "optional": true
         },
+        "mediaFilter": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "soft"
+              },
+              {
+                "type": "string",
+                "value": "warm"
+              },
+              {
+                "type": "string",
+                "value": "rich"
+              },
+              {
+                "type": "string",
+                "value": "mono"
+              }
+            ]
+          },
+          "optional": true
+        },
         "heading": {
           "type": "objectAttribute",
           "value": {
@@ -1473,6 +1502,35 @@
           },
           "optional": true
         },
+        "mediaFilter": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "soft"
+              },
+              {
+                "type": "string",
+                "value": "warm"
+              },
+              {
+                "type": "string",
+                "value": "rich"
+              },
+              {
+                "type": "string",
+                "value": "mono"
+              }
+            ]
+          },
+          "optional": true
+        },
         "heading": {
           "type": "objectAttribute",
           "value": {
@@ -1638,6 +1696,35 @@
             "type": "string",
             "value": "roastingProcessCardsBlock"
           }
+        },
+        "mediaFilter": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "soft"
+              },
+              {
+                "type": "string",
+                "value": "warm"
+              },
+              {
+                "type": "string",
+                "value": "rich"
+              },
+              {
+                "type": "string",
+                "value": "mono"
+              }
+            ]
+          },
+          "optional": true
         },
         "cards": {
           "type": "objectAttribute",
@@ -2348,6 +2435,35 @@
           },
           "optional": true
         },
+        "mediaFilter": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "soft"
+              },
+              {
+                "type": "string",
+                "value": "warm"
+              },
+              {
+                "type": "string",
+                "value": "rich"
+              },
+              {
+                "type": "string",
+                "value": "mono"
+              }
+            ]
+          },
+          "optional": true
+        },
         "heading": {
           "type": "objectAttribute",
           "value": {
@@ -2685,6 +2801,35 @@
             "type": "string",
             "value": "originsStoryCardsBlock"
           }
+        },
+        "mediaFilter": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "soft"
+              },
+              {
+                "type": "string",
+                "value": "warm"
+              },
+              {
+                "type": "string",
+                "value": "rich"
+              },
+              {
+                "type": "string",
+                "value": "mono"
+              }
+            ]
+          },
+          "optional": true
         },
         "cards": {
           "type": "objectAttribute",
@@ -3224,6 +3369,35 @@
           },
           "optional": true
         },
+        "mediaFilter": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "soft"
+              },
+              {
+                "type": "string",
+                "value": "warm"
+              },
+              {
+                "type": "string",
+                "value": "rich"
+              },
+              {
+                "type": "string",
+                "value": "mono"
+              }
+            ]
+          },
+          "optional": true
+        },
         "heading": {
           "type": "objectAttribute",
           "value": {
@@ -3501,6 +3675,35 @@
             "type": "string",
             "value": "coffeesCategoriesBlock"
           }
+        },
+        "mediaFilter": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "soft"
+              },
+              {
+                "type": "string",
+                "value": "warm"
+              },
+              {
+                "type": "string",
+                "value": "rich"
+              },
+              {
+                "type": "string",
+                "value": "mono"
+              }
+            ]
+          },
+          "optional": true
         },
         "industries": {
           "type": "objectAttribute",
@@ -5300,6 +5503,35 @@
           "type": "objectAttribute",
           "value": {
             "type": "string"
+          },
+          "optional": true
+        },
+        "mediaFilter": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "soft"
+              },
+              {
+                "type": "string",
+                "value": "warm"
+              },
+              {
+                "type": "string",
+                "value": "rich"
+              },
+              {
+                "type": "string",
+                "value": "mono"
+              }
+            ]
           },
           "optional": true
         },

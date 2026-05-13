@@ -1,4 +1,5 @@
 import SanityMedia from '@/app/components/SanityMedia'
+import {resolveMediaFilterClass} from '@/app/lib/mediaFilter'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type CoffeesCategoriesBlockType = ExtractPageBuilderType<'coffeesCategoriesBlock'>
@@ -17,16 +18,8 @@ const sizeClasses: Record<string, string> = {
   wide: 'aspect-[6/5] max-h-[460px] max-[900px]:aspect-[4/5] max-[900px]:max-h-[520px]',
 }
 
-const mediaFilterClasses: Record<string, string> = {
-  none: '',
-  soft: 'brightness-[0.96] saturate-[0.88] contrast-[0.96]',
-  warm: 'sepia-[0.16] saturate-[1.05] contrast-[0.98] brightness-[0.98]',
-  rich: 'saturate-[1.12] contrast-[1.08] brightness-[0.82]',
-  mono: 'grayscale-[1] contrast-[1.02] brightness-[0.96]',
-}
-
 export default function CoffeesCategoriesBlock({block}: {block: CoffeesCategoriesBlockType}) {
-  const mediaFilterClass = mediaFilterClasses[block.mediaFilter || 'none'] || mediaFilterClasses.none
+  const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">

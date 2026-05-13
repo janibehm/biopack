@@ -1,15 +1,17 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {defineMediaFilterField} from '../lib/mediaFilterField'
 import {defineVideoField} from '../lib/videoField'
 
 export const aboutRoasteryTeamBlock = defineType({
   name: 'aboutRoasteryTeamBlock',
-  title: 'Roastery Team',
+  title: 'About Roastery Team Block',
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'The roastery'}),
     defineField({name: 'heading', title: 'Heading', type: 'text', rows: 3, initialValue: 'The bench,\nthe drum, the bowls.'}),
     defineField({name: 'emphasis', title: 'Emphasis Word', type: 'string', initialValue: 'the bowls.'}),
+    defineMediaFilterField(),
     defineField({
       name: 'members',
       title: 'Members',
@@ -56,7 +58,7 @@ export const aboutRoasteryTeamBlock = defineType({
   preview: {
     select: {title: 'heading', subtitle: 'eyebrow'},
     prepare({title, subtitle}) {
-      return {title: title || 'About Team Block', subtitle}
+      return {title: 'About Roastery Team Block', subtitle: title || subtitle}
     },
   },
 })

@@ -1,5 +1,6 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
 import SanityMedia from '@/app/components/SanityMedia'
+import {resolveMediaFilterClass} from '@/app/lib/mediaFilter'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type HomeReleaseCardsBlockType = ExtractPageBuilderType<'homeReleaseCardsBlock'>
@@ -11,6 +12,8 @@ const toneClasses: Record<string, string> = {
 }
 
 export default function HomeReleaseCardsBlock({block}: {block: HomeReleaseCardsBlockType}) {
+  const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
+
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
         <div className="mb-[clamp(48px,7vh,96px)] grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr]">
@@ -39,7 +42,7 @@ export default function HomeReleaseCardsBlock({block}: {block: HomeReleaseCardsB
                         image={card.image}
                         video={card.video}
                         alt={card.image?.alt || card.title || card.label || ''}
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                        className={['absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]', mediaFilterClass].join(' ')}
                       />
                     ) : null}
                     <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgba(0,0,0,0.15))] opacity-0 transition group-hover:opacity-100" />

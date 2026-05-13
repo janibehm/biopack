@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const aboutPrinciplesGridBlock = defineType({
   name: 'aboutPrinciplesGridBlock',
-  title: 'Principles Grid',
+  title: 'About Principles Grid Block',
   type: 'object',
   fields: [
     defineField({
@@ -31,7 +31,7 @@ export const aboutPrinciplesGridBlock = defineType({
   preview: {
     select: {title: 'pillars.0.heading', subtitle: 'pillars.0.number'},
     prepare({title, subtitle}) {
-      return {title: title || 'About Pillars Block', subtitle}
+      return {title: 'About Principles Grid Block', subtitle: [subtitle, title].filter(Boolean).join(' · ')}
     },
   },
 })

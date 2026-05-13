@@ -230,6 +230,7 @@ export type VideoPoster3 = {
 export type HomeSubscriptionCtaBlock = {
   _type: "homeSubscriptionCtaBlock";
   eyebrow?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   heading: string;
   emphasis?: string;
   statValue?: string;
@@ -259,6 +260,7 @@ export type HomeSubscriptionCtaBlock = {
 export type RoastingSpecSheetsCtaBlock = {
   _type: "roastingSpecSheetsCtaBlock";
   eyebrow?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   heading?: string;
   emphasis?: string;
   body?: string;
@@ -285,6 +287,7 @@ export type RoastingSpecSheetsCtaBlock = {
 
 export type RoastingProcessCardsBlock = {
   _type: "roastingProcessCardsBlock";
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   cards?: Array<{
     number?: string;
     heading?: string;
@@ -390,6 +393,7 @@ export type HomeProofStatsBlock = {
 export type HomeReleaseCardsBlock = {
   _type: "homeReleaseCardsBlock";
   eyebrow?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   heading: string;
   cards?: Array<{
     number?: string;
@@ -438,6 +442,7 @@ export type OriginsPriceTransparencyBlock = {
 
 export type OriginsStoryCardsBlock = {
   _type: "originsStoryCardsBlock";
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   cards?: Array<{
     number?: string;
     heading?: string;
@@ -516,6 +521,7 @@ export type HomeHeroBlock = {
 export type CoffeesWholesaleSampleCtaBlock = {
   _type: "coffeesWholesaleSampleCtaBlock";
   eyebrow?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   heading?: string;
   emphasis?: string;
   body?: string;
@@ -817,6 +823,7 @@ export type AboutRoasteryTeamBlock = {
   eyebrow?: string;
   heading?: string;
   emphasis?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   members?: Array<{
     label?: string;
     name?: string;
@@ -1590,6 +1597,7 @@ export type GetPageQueryResult = {
         eyebrow?: string;
         heading?: string;
         emphasis?: string;
+        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
         members?: Array<{
           label?: string;
           name?: string;
@@ -1668,6 +1676,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "coffeesCategoriesBlock";
+        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
         industries?: Array<{
           number?: string;
           heading?: string;
@@ -1699,6 +1708,7 @@ export type GetPageQueryResult = {
         _key: string;
         _type: "coffeesWholesaleSampleCtaBlock";
         eyebrow?: string;
+        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
         heading?: string;
         emphasis?: string;
         body?: string;
@@ -1908,6 +1918,7 @@ export type GetPageQueryResult = {
         _key: string;
         _type: "homeReleaseCardsBlock";
         eyebrow?: string;
+        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
         heading: string;
         cards: Array<{
           number?: string;
@@ -1933,6 +1944,7 @@ export type GetPageQueryResult = {
         _key: string;
         _type: "homeSubscriptionCtaBlock";
         eyebrow?: string;
+        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
         heading: string;
         emphasis?: string;
         statValue?: string;
@@ -2038,6 +2050,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "originsStoryCardsBlock";
+        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
         cards?: Array<{
           number?: string;
           heading?: string;
@@ -2122,6 +2135,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "roastingProcessCardsBlock";
+        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
         cards?: Array<{
           number?: string;
           heading?: string;
@@ -2140,6 +2154,7 @@ export type GetPageQueryResult = {
         _key: string;
         _type: "roastingSpecSheetsCtaBlock";
         eyebrow?: string;
+        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
         heading?: string;
         emphasis?: string;
         body?: string;

@@ -1,5 +1,6 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
 import SanityMedia from '@/app/components/SanityMedia'
+import {resolveMediaFilterClass} from '@/app/lib/mediaFilter'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type CoffeesWholesaleSampleCtaBlockType = ExtractPageBuilderType<'coffeesWholesaleSampleCtaBlock'>
@@ -26,6 +27,7 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
 
 export default function CoffeesWholesaleSampleCtaBlock({block}: {block: CoffeesWholesaleSampleCtaBlockType}) {
   const hasMedia = Boolean(block.video?.asset?._ref || block.image?.asset?._ref)
+  const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
     <section className="relative w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)] text-biopack-text">
@@ -36,7 +38,7 @@ export default function CoffeesWholesaleSampleCtaBlock({block}: {block: CoffeesW
             image={block.image}
             video={block.video}
             alt={block.image?.alt || block.heading || ''}
-            className="absolute inset-0 h-full w-full object-cover"
+            className={['absolute inset-0 h-full w-full object-cover', mediaFilterClass].join(' ')}
           />
         </div>
       ) : null}

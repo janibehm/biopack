@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const roastingComparisonToolBlock = defineType({
   name: 'roastingComparisonToolBlock',
-  title: 'Roast Comparison Tool',
+  title: 'Roasting Comparison Tool Block',
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Interactive · Roast Comparison'}),
@@ -80,7 +80,7 @@ export const roastingComparisonToolBlock = defineType({
   preview: {
     select: {title: 'heading', subtitle: 'eyebrow'},
     prepare({title, subtitle}) {
-      return {title: title || 'Technology Compare Block', subtitle}
+      return {title: 'Roasting Comparison Tool Block', subtitle: title || subtitle}
     },
   },
 })

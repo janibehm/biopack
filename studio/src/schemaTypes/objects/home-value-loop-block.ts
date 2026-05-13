@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const homeValueLoopBlock = defineType({
   name: 'homeValueLoopBlock',
-  title: 'Value Loop',
+  title: 'Home Value Loop Block',
   type: 'object',
   fields: [
     defineField({
@@ -87,8 +87,8 @@ export const homeValueLoopBlock = defineType({
     },
     prepare({title, subtitle}) {
       return {
-        title: title || 'Problem Loop Block',
-        subtitle,
+        title: 'Home Value Loop Block',
+        subtitle: title || subtitle,
       }
     },
   },

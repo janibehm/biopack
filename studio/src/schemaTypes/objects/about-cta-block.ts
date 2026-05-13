@@ -2,7 +2,7 @@ import {defineField, defineType} from 'sanity'
 
 export const aboutCuppingCtaBlock = defineType({
   name: 'aboutCuppingCtaBlock',
-  title: 'Cupping CTA',
+  title: 'About Cupping CTA Block',
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Visit the cupping bar'}),
@@ -14,7 +14,7 @@ export const aboutCuppingCtaBlock = defineType({
   preview: {
     select: {title: 'heading', subtitle: 'eyebrow'},
     prepare({title, subtitle}) {
-      return {title: title || 'About CTA Block', subtitle}
+      return {title: 'About Cupping CTA Block', subtitle: title || subtitle}
     },
   },
 })

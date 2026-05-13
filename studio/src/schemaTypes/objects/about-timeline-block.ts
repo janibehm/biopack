@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const aboutGrowthTimelineBlock = defineType({
   name: 'aboutGrowthTimelineBlock',
-  title: 'Growth Timeline',
+  title: 'About Growth Timeline Block',
   type: 'object',
   fields: [
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Trajectory'}),
@@ -37,7 +37,7 @@ export const aboutGrowthTimelineBlock = defineType({
   preview: {
     select: {title: 'heading', subtitle: 'eyebrow'},
     prepare({title, subtitle}) {
-      return {title: title || 'About Timeline Block', subtitle}
+      return {title: 'About Growth Timeline Block', subtitle: title || subtitle}
     },
   },
 })
