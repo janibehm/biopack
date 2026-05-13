@@ -66,7 +66,7 @@ export default function SanityMedia({
       <video
         aria-label={alt || undefined}
         autoPlay={video.autoplay ?? true}
-        className={className}
+        className={['block align-bottom', className].join(' ')}
         controls={video.showControls ?? false}
         loop={video.loop ?? true}
         muted={video.muted ?? true}
