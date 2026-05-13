@@ -98,13 +98,8 @@ export const homeProofStatsBlock = defineType({
     },
     prepare({title, subtitle}) {
       return {
-<<<<<<< HEAD
         title: title || 'Proof Stats Block',
         subtitle,
-=======
-        title: 'Home Proof Stats Block',
-        subtitle: title || subtitle,
->>>>>>> 3915dd2fe952021ff24a565c00c0098d4386295c
       }
     },
   },
