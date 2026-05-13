@@ -36,7 +36,7 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-[clamp(64px,9vh,110px)] pt-[clamp(112px,14vh,160px)] text-biopack-text">
       <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] min-[801px]:grid-cols-[1fr_2fr]">
         {block.eyebrow ? (
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>

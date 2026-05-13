@@ -11,12 +11,6 @@ const toneClasses: Record<string, string> = {
   pulp: 'bg-[radial-gradient(ellipse_at_30%_40%,color-mix(in_oklch,var(--biopack-bg)_50%,transparent)_0_20%,transparent_60%),radial-gradient(ellipse_at_70%_60%,color-mix(in_oklch,var(--biopack-wheat-soft)_60%,transparent)_0_25%,transparent_70%),linear-gradient(140deg,var(--biopack-bg-muted),var(--biopack-wheat))]',
 }
 
-const sizeClasses: Record<string, string> = {
-  default: 'aspect-[4/5] max-h-[480px] max-[900px]:max-h-[440px]',
-  tall: 'aspect-[4/5] max-h-[580px] max-[900px]:max-h-[440px]',
-  wide: 'aspect-[5/4] max-h-[440px] max-[900px]:aspect-[4/5] max-[900px]:max-h-[440px]',
-}
-
 function renderMarkedText(text: string) {
   return text.split(/(\*[^*]+\*)/g).map((part, index) => {
     if (part.startsWith('*') && part.endsWith('*')) {
@@ -36,28 +30,22 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
 
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
-      <div className="flex flex-col gap-[clamp(48px,8vh,80px)]">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-[clamp(48px,8vh,80px)]">
         {block.cards?.map((card, index) => {
           const hasMedia = Boolean(card.video?.asset?._ref || card.image?.asset?._ref)
 
           return (
             <article
               key={card._key ?? `${card.number}-${index}`}
-              className={[
-                'grid items-start gap-[clamp(32px,4vw,64px)] max-[900px]:grid-cols-1 max-[900px]:gap-6',
-                card.reverse
-                  ? 'grid-cols-[1.1fr_1fr]'
-                  : 'grid-cols-[1fr_1.1fr]',
-              ].join(' ')}
+              className="grid grid-cols-2 items-center gap-[clamp(32px,4vw,64px)] max-[900px]:grid-cols-1 max-[900px]:gap-6"
             >
               <div
-                className={
-                  card.reverse
-                    ? 'col-start-2 row-start-1 flex self-stretch items-center justify-center max-[900px]:col-start-1'
-                    : 'col-start-1 row-start-1 flex self-stretch items-center justify-center max-[900px]:col-start-1'
-                }
+                className={[
+                  'flex justify-center max-[900px]:order-1',
+                  card.reverse ? 'order-2' : 'order-1',
+                ].join(' ')}
               >
-                <div className="w-full max-w-[52ch]">
+                <div className="w-full max-w-[52ch] text-center">
                   <h2 className="mb-5 whitespace-pre-line font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
                     {card.heading}
                   </h2>
@@ -69,12 +57,9 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
 
               <div
                 className={[
-                  'relative w-full overflow-hidden rounded-[4px]',
+                  'relative aspect-[5/4] w-full overflow-hidden rounded-[4px] max-[900px]:order-2',
                   toneClasses[card.tone || 'leaf'] || toneClasses.leaf,
-                  sizeClasses[card.size || 'default'] || sizeClasses.default,
-                  card.reverse
-                    ? 'col-start-1 row-start-1 max-[900px]:col-start-1 max-[900px]:row-start-2'
-                    : 'col-start-2 row-start-1 max-[900px]:col-start-1 max-[900px]:row-start-2',
+                  card.reverse ? 'order-1' : 'order-2',
                 ].join(' ')}
               >
                 {hasMedia ? (
