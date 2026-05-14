@@ -1,3 +1,4 @@
+import {AnimatedCount} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type AboutStatsBlockType = ExtractPageBuilderType<'aboutStatsBlock'>
@@ -9,8 +10,7 @@ export default function AboutStatsBlock({block}: {block: AboutStatsBlockType}) {
         {block.stats?.map((stat, index) => (
           <div key={stat._key ?? `${stat.value}-${index}`} className="flex flex-col gap-2 border-t border-biopack-line pt-5">
             <span className="font-serif text-[clamp(36px,4.4vw,60px)] leading-none tracking-[-0.018em] text-biopack-text">
-              {stat.value}
-              <span>{stat.suffix}</span>
+              <AnimatedCount value={stat.value || ''} suffix={stat.suffix || ''} />
             </span>
             <span className="max-w-[24ch] font-mono text-xs uppercase tracking-[0.15em] text-biopack-text-muted">
               {stat.label}
