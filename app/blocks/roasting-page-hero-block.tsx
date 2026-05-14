@@ -53,7 +53,7 @@ export default function RoastingHeroBlock({block}: {block: RoastingHeroBlockType
             <span key={`${line}-${index}`} className="block overflow-hidden">
               <span
                 className="animate-roasting-written-line relative inline-block whitespace-nowrap pr-[0.08em]"
-                style={{'--roasting-line-delay': `${index * 1200}ms`} as CSSProperties}
+                style={{'--roasting-line-delay': `${index * 820}ms`} as CSSProperties}
               >
                 {renderHighlightedLine(line, block.emphasis)}
               </span>
