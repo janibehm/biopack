@@ -88,7 +88,6 @@ const Blocks = {
 const revealedHomeBlocks = new Set([
   'homeValueLoopBlock',
   'homeReleaseCardsBlock',
-  'homeProofStatsBlock',
   'homeSubscriptionCtaBlock',
 ])
 

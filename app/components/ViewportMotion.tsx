@@ -96,6 +96,85 @@ export function RevealOnScroll({children, className = '', delayMs = 0}: RevealOn
   )
 }
 
+type HighlightOnScrollProps = PropsWithChildren<{
+  as?: 'div' | 'span' | 'p'
+  className?: string
+  delayMs?: number
+  fromClassName?: string
+  toClassName?: string
+}>
+
+export function HighlightOnScroll({
+  children,
+  as = 'div',
+  className = '',
+  delayMs = 0,
+  fromClassName = 'opacity-35 text-biopack-text-muted',
+  toClassName = 'opacity-100 text-biopack-text',
+}: HighlightOnScrollProps) {
+  const containerRef = useRef<HTMLElement | null>(null)
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const [revealed, setRevealed] = useState(false)
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setRevealed(true)
+      return
+    }
+
+    const element = containerRef.current
+
+    if (!element) {
+      return
+    }
+
+    let frameId = 0
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            frameId = window.requestAnimationFrame(() => {
+              setRevealed(true)
+            })
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      {
+        threshold: 0.01,
+        rootMargin: '0px 0px -8% 0px',
+      },
+    )
+
+    observer.observe(element)
+
+    return () => {
+      if (frameId) {
+        window.cancelAnimationFrame(frameId)
+      }
+
+      observer.disconnect()
+    }
+  }, [prefersReducedMotion])
+
+  const Tag = as
+
+  return (
+    <Tag
+      ref={containerRef as never}
+      className={[
+        className,
+        'transition-[opacity,color,filter] duration-[2100ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,color]',
+        revealed ? toClassName : fromClassName,
+      ].join(' ')}
+      style={delayMs ? {transitionDelay: `${delayMs}ms`} : undefined}
+    >
+      {children}
+    </Tag>
+  )
+}
+
 type ParallaxShiftProps = PropsWithChildren<{
   className?: string
   amount?: number
