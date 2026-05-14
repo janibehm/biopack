@@ -66,7 +66,7 @@ export default function Header() {
           href="/"
           onClick={closeMobileMenu}
           className={[
-            'flex items-center gap-2 font-serif text-[24px] leading-none tracking-[-0.015em] transition-colors duration-300',
+            'flex items-center gap-2 text-[20px] leading-none transition-colors duration-300',
             overDarkHero ? 'text-[#fdf9ed]' : 'text-biopack-text-strong',
           ].join(' ')}
         >
@@ -76,7 +76,12 @@ export default function Header() {
               overDarkHero ? 'text-[#d9bc8e]' : 'text-biopack-forest',
             ].join(' ')}
           />
-          <span>Meridian</span>
+          <span
+            className="font-medium uppercase tracking-[0.05em]"
+            style={{fontFamily: 'var(--font-playfair-display), Georgia, serif'}}
+          >
+            Meridian
+          </span>
         </Link>
 
         <nav className="flex justify-center max-[900px]:hidden">
