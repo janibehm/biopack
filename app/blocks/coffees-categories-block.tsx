@@ -12,12 +12,6 @@ const toneClasses: Record<string, string> = {
   pulp: 'bg-[radial-gradient(ellipse_at_30%_40%,color-mix(in_oklch,var(--biopack-bg)_50%,transparent)_0_20%,transparent_60%),radial-gradient(ellipse_at_70%_60%,color-mix(in_oklch,var(--biopack-wheat-soft)_60%,transparent)_0_25%,transparent_70%),linear-gradient(140deg,var(--biopack-bg-muted),var(--biopack-wheat))]',
 }
 
-const sizeClasses: Record<string, string> = {
-  default: 'aspect-[4/5] max-h-[560px]',
-  tall: 'aspect-[3/5] max-h-[720px] max-[900px]:aspect-[4/5] max-[900px]:max-h-[520px]',
-  wide: 'aspect-[6/5] max-h-[460px] max-[900px]:aspect-[4/5] max-[900px]:max-h-[520px]',
-}
-
 export default function CoffeesCategoriesBlock({block}: {block: CoffeesCategoriesBlockType}) {
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
@@ -35,9 +29,8 @@ export default function CoffeesCategoriesBlock({block}: {block: CoffeesCategorie
             >
               <div
                 className={[
-                  'relative w-full overflow-hidden rounded-[4px]',
+                  'relative aspect-video w-full overflow-hidden rounded-[4px]',
                   toneClasses[industry.tone || 'leaf'] || toneClasses.leaf,
-                  sizeClasses[industry.size || 'default'] || sizeClasses.default,
                   industry.reverse ? 'min-[901px]:order-2' : '',
                 ].join(' ')}
               >

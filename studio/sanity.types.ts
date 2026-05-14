@@ -599,6 +599,18 @@ export type CoffeesHeroBlock = {
   heading: string;
   emphasis?: string;
   subheading?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  plateLabel?: string;
+  captionLeft?: string;
+  captionRight?: string;
 };
 
 export type CallToAction = {

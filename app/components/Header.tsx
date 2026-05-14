@@ -16,11 +16,11 @@ export default function Header() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const [overDarkHero, setOverDarkHero] = useState(pathname === '/')
+  const [overDarkHero, setOverDarkHero] = useState(false)
   const closeMobileMenu = () => setMobileOpen(false)
 
   useEffect(() => {
-    const hero = pathname === '/' ? document.querySelector('[data-hero="dark"]') : null
+    const hero = document.querySelector('[data-hero="dark"]')
     const HEADER_OFFSET = 80
 
     const update = () => {
