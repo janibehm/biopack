@@ -388,6 +388,7 @@ export type RoastingHeroBlock = {
   heading: string;
   emphasis?: string;
   subheading?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   image?: {
     asset?: SanityImageAssetReference;
     media?: unknown;

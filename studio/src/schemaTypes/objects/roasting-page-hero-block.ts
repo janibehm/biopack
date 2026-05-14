@@ -1,5 +1,7 @@
 import {defineField, defineType} from 'sanity'
 
+import {defineMediaFilterField} from '../lib/mediaFilterField'
+
 export const roastingHeroBlock = defineType({
   name: 'roastingHeroBlock',
   title: 'Roasting Hero Block',
@@ -24,6 +26,7 @@ export const roastingHeroBlock = defineType({
       initialValue:
         "We roast on a 25 kg Loring drum, profile every batch on Cropster, and cup the result against the previous nine before it ships. *Light enough to keep the cup's character* — developed enough to brew without grimacing.",
     }),
+    defineMediaFilterField(),
     defineField({
       name: 'image',
       title: 'Background Asset',

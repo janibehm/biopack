@@ -2417,6 +2417,35 @@
           },
           "optional": true
         },
+        "mediaFilter": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "soft"
+              },
+              {
+                "type": "string",
+                "value": "warm"
+              },
+              {
+                "type": "string",
+                "value": "rich"
+              },
+              {
+                "type": "string",
+                "value": "mono"
+              }
+            ]
+          },
+          "optional": true
+        },
         "image": {
           "type": "objectAttribute",
           "value": {

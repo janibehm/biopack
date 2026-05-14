@@ -388,6 +388,7 @@ export type RoastingHeroBlock = {
   heading: string;
   emphasis?: string;
   subheading?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
   image?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -2128,6 +2129,7 @@ export type GetPageQueryResult = {
         heading: string;
         emphasis?: string;
         subheading?: string;
+        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
         image?: {
           asset?: SanityImageAssetReference;
           media?: unknown;

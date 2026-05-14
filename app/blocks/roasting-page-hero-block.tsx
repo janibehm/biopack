@@ -1,4 +1,5 @@
 import SanityMedia from '@/app/components/SanityMedia'
+import {resolveMediaFilterClass} from '@/app/lib/mediaFilter'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 import type {CSSProperties} from 'react'
 
@@ -41,6 +42,7 @@ function renderMarkedText(text: string) {
 export default function RoastingHeroBlock({block}: {block: RoastingHeroBlockType}) {
   const headingLines = (block.heading || '').split('\n')
   const hasImage = Boolean(block.image?.asset?._ref)
+  const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
     <section
@@ -51,16 +53,20 @@ export default function RoastingHeroBlock({block}: {block: RoastingHeroBlockType
         <SanityMedia
           image={block.image}
           alt={block.image?.alt || block.heading || ''}
-          className="absolute inset-0 h-full w-full object-cover"
+          className={['absolute inset-0 h-full w-full object-cover', mediaFilterClass].join(' ')}
         />
       ) : null}
 
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col px-[clamp(20px,4vw,64px)]">
-        <div className="mb-[clamp(36px,5vh,60px)] flex flex-col gap-3 border-b border-[color:color-mix(in_oklch,#f4f0e8_22%,transparent)] pb-[20px] font-mono text-[11px] uppercase tracking-[0.18em] text-[#d4cdb9] sm:flex-row sm:items-center sm:justify-between">
-          <span>{block.eyebrowLeft}</span>
-          <span>{block.eyebrowRight}</span>
-        </div>
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,6,4,0.65)_0%,rgba(8,6,4,0.25)_30%,rgba(8,6,4,0.35)_65%,rgba(8,6,4,0.82)_100%)]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(8,6,4,0.55)_100%)]"
+      />
 
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col px-[clamp(20px,4vw,64px)]">
         <div className="flex min-h-0 flex-1 items-center py-8">
           <div className="grid w-full justify-items-center gap-8 text-center">
             <h1 className="font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-[#fdf9ed] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
