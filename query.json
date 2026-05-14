@@ -1,0 +1,3 @@
+{
+  "query": "*[_type == "page"]{ "slug": slug.current, "relevantBlocks": pageBuilder[_type in ["aboutCuppingCtaBlock", "coffeesWholesaleSampleCtaBlock", "roastingSpecSheetsCtaBlock", "homeSubscriptionCtaBlock"]]._type }[count(relevantBlocks) > 0]"
+}

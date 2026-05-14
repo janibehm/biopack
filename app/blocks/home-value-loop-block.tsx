@@ -1,5 +1,6 @@
 import {Fragment} from 'react'
 
+import {HighlightOnScroll} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type HomeValueLoopBlockType = ExtractPageBuilderType<'homeValueLoopBlock'>
@@ -44,9 +45,16 @@ export default function HomeValueLoopBlock({block}: {block: HomeValueLoopBlockTy
           ) : null}
           <h2 className="mt-3 font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text">
             {(block.heading || '').split('\n').map((line, index) => (
-              <span key={`${line}-${index}`} className="block">
+              <HighlightOnScroll
+                key={`${line}-${index}`}
+                as="span"
+                className="block"
+                fromClassName="opacity-30 text-biopack-text-muted"
+                toClassName="opacity-100 text-biopack-text"
+                delayMs={index * 180}
+              >
                 {renderHighlightedLine(line, block.emphasis)}
-              </span>
+              </HighlightOnScroll>
             ))}
           </h2>
         </div>

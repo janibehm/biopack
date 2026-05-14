@@ -37,6 +37,7 @@ import {roastingMaillardWindowBlock} from './objects/roasting-formula-block'
 import {roastingHeroBlock} from './objects/roasting-page-hero-block'
 import {roastingMetricsStripBlock} from './objects/roasting-spec-strip-block'
 import {homeSubscriptionCtaBlock} from './objects/home-subscription-cta-block'
+import {pageBottomCtaBlock} from './objects/page-bottom-cta-block'
 import {callToAction} from './objects/callToAction'
 
 // Export an array of all the schema types
@@ -79,6 +80,7 @@ export const schemaTypes = [
   homeValueLoopBlock,
   homeReleaseCardsBlock,
   homeProofStatsBlock,
+  pageBottomCtaBlock,
   roastingHeroBlock,
   roastingMetricsStripBlock,
   roastingComparisonToolBlock,

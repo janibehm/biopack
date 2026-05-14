@@ -96,6 +96,145 @@ export function RevealOnScroll({children, className = '', delayMs = 0}: RevealOn
   )
 }
 
+type HighlightOnScrollProps = PropsWithChildren<{
+  as?: 'div' | 'span' | 'p'
+  className?: string
+  delayMs?: number
+  fromClassName?: string
+  toClassName?: string
+}>
+
+export function HighlightOnScroll({
+  children,
+  as = 'div',
+  className = '',
+  delayMs = 0,
+  fromClassName = 'opacity-35 text-biopack-text-muted',
+  toClassName = 'opacity-100 text-biopack-text',
+}: HighlightOnScrollProps) {
+  const containerRef = useRef<HTMLElement | null>(null)
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const [revealed, setRevealed] = useState(false)
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setRevealed(true)
+      return
+    }
+
+    const element = containerRef.current
+
+    if (!element) {
+      return
+    }
+
+    let frameId = 0
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            frameId = window.requestAnimationFrame(() => {
+              setRevealed(true)
+            })
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      {
+        threshold: 0.01,
+        rootMargin: '0px 0px -8% 0px',
+      },
+    )
+
+    observer.observe(element)
+
+    return () => {
+      if (frameId) {
+        window.cancelAnimationFrame(frameId)
+      }
+
+      observer.disconnect()
+    }
+  }, [prefersReducedMotion])
+
+  const Tag = as
+
+  return (
+    <Tag
+      ref={containerRef as never}
+      className={[
+        className,
+        'transition-[opacity,color,filter] duration-[2100ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,color]',
+        revealed ? toClassName : fromClassName,
+      ].join(' ')}
+      style={delayMs ? {transitionDelay: `${delayMs}ms`} : undefined}
+    >
+      {children}
+    </Tag>
+  )
+}
+
+type LazyRenderOnScrollProps = PropsWithChildren<{
+  className?: string
+  placeholderClassName?: string
+  rootMargin?: string
+}>
+
+export function LazyRenderOnScroll({
+  children,
+  className = '',
+  placeholderClassName = 'min-h-[720px]',
+  rootMargin = '240px 0px',
+}: LazyRenderOnScrollProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [rendered, setRendered] = useState(false)
+
+  useEffect(() => {
+    const element = containerRef.current
+
+    if (!element || rendered) {
+      return
+    }
+
+    const rect = element.getBoundingClientRect()
+    const viewportHeight = window.innerHeight
+    const isAlreadyNearViewport = rect.top < viewportHeight + 240
+
+    if (isAlreadyNearViewport) {
+      setRendered(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setRendered(true)
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      {
+        threshold: 0.01,
+        rootMargin,
+      },
+    )
+
+    observer.observe(element)
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [rendered, rootMargin])
+
+  return (
+    <div ref={containerRef} className={rendered ? className : placeholderClassName}>
+      {rendered ? children : null}
+    </div>
+  )
+}
+
 type ParallaxShiftProps = PropsWithChildren<{
   className?: string
   amount?: number
