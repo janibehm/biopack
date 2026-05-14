@@ -4,6 +4,8 @@ import {useEffect, useState} from 'react'
 import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 
+import CompassLogo from '@/app/components/CompassLogo'
+
 const navLinks = [
   {label: 'Home', href: '/'},
   {label: 'Roasting', href: '/roasting'},
@@ -68,12 +70,11 @@ export default function Header() {
             overDarkHero ? 'text-[#fdf9ed]' : 'text-biopack-text-strong',
           ].join(' ')}
         >
-          <span
+          <CompassLogo
             className={[
-              'inline-block h-3 w-3 rounded-full transition-colors duration-300',
-              overDarkHero ? 'bg-[#d9bc8e]' : 'bg-biopack-forest',
+              'h-[26px] w-[26px] transition-colors duration-300',
+              overDarkHero ? 'text-[#d9bc8e]' : 'text-biopack-forest',
             ].join(' ')}
-            aria-hidden="true"
           />
           <span>Meridian</span>
         </Link>
