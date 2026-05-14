@@ -24,11 +24,23 @@ export const roastingHeroBlock = defineType({
       initialValue:
         "We roast on a 25 kg Loring drum, profile every batch on Cropster, and cup the result against the previous nine before it ships. *Light enough to keep the cup's character* — developed enough to brew without grimacing.",
     }),
+    defineField({
+      name: 'image',
+      title: 'Background Asset',
+      type: 'image',
+      options: {
+        hotspot: true,
+        aiAssist: {
+          imageDescriptionField: 'alt',
+        },
+      },
+      fields: [defineField({name: 'alt', title: 'Alternative text', type: 'string'})],
+    }),
   ],
   preview: {
-    select: {title: 'heading', subtitle: 'eyebrowLeft'},
-    prepare({title, subtitle}) {
-      return {title: 'Roasting Hero Block', subtitle: title || subtitle}
+    select: {title: 'heading', subtitle: 'eyebrowLeft', media: 'image'},
+    prepare({title, subtitle, media}) {
+      return {title: 'Roasting Hero Block', subtitle: title || subtitle, media}
     },
   },
 })

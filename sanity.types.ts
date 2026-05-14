@@ -388,6 +388,14 @@ export type RoastingHeroBlock = {
   heading: string;
   emphasis?: string;
   subheading?: string;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
 };
 
 export type PageBottomCtaBlock = {
@@ -2120,6 +2128,14 @@ export type GetPageQueryResult = {
         heading: string;
         emphasis?: string;
         subheading?: string;
+        image?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+        };
       }
     | {
         _key: string;
