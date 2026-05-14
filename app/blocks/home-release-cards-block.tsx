@@ -1,5 +1,6 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
 import SanityMedia from '@/app/components/SanityMedia'
+import {HighlightOnScroll} from '@/app/components/ViewportMotion'
 import {resolveMediaFilterClass} from '@/app/lib/mediaFilter'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
@@ -21,7 +22,18 @@ export default function HomeReleaseCardsBlock({block}: {block: HomeReleaseCardsB
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
           ) : null}
           <h2 className="max-w-[26ch] whitespace-pre-line font-serif text-4xl font-normal leading-[1.04] tracking-[-0.018em] text-biopack-text sm:text-5xl lg:text-6xl">
-            {block.heading}
+            {(block.heading || '').split('\n').map((line, index) => (
+              <HighlightOnScroll
+                key={`${line}-${index}`}
+                as="span"
+                className="block"
+                fromClassName="opacity-30 text-biopack-text-muted"
+                toClassName="opacity-100 text-biopack-text"
+                delayMs={index * 180}
+              >
+                {line}
+              </HighlightOnScroll>
+            ))}
           </h2>
         </div>
 
@@ -36,7 +48,7 @@ export default function HomeReleaseCardsBlock({block}: {block: HomeReleaseCardsB
                   link={card.link}
                   className="group flex h-full flex-col gap-5 transition-transform duration-300 hover:-translate-y-1.5"
                 >
-                  <div className={`relative aspect-[5/6] overflow-hidden rounded-[4px] text-biopack-text ${toneClasses[card.tone || 'leaf'] || toneClasses.leaf} ${card.featured ? 'lg:aspect-[4/5]' : ''}`}>
+                  <div className={`relative aspect-[5/6] overflow-hidden rounded-[4px] text-biopack-text ${toneClasses[card.tone || 'leaf'] || toneClasses.leaf}`}>
                     {hasMedia ? (
                       <SanityMedia
                         image={card.image}
