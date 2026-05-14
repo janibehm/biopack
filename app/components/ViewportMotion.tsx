@@ -175,6 +175,66 @@ export function HighlightOnScroll({
   )
 }
 
+type LazyRenderOnScrollProps = PropsWithChildren<{
+  className?: string
+  placeholderClassName?: string
+  rootMargin?: string
+}>
+
+export function LazyRenderOnScroll({
+  children,
+  className = '',
+  placeholderClassName = 'min-h-[720px]',
+  rootMargin = '240px 0px',
+}: LazyRenderOnScrollProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [rendered, setRendered] = useState(false)
+
+  useEffect(() => {
+    const element = containerRef.current
+
+    if (!element || rendered) {
+      return
+    }
+
+    const rect = element.getBoundingClientRect()
+    const viewportHeight = window.innerHeight
+    const isAlreadyNearViewport = rect.top < viewportHeight + 240
+
+    if (isAlreadyNearViewport) {
+      setRendered(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setRendered(true)
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      {
+        threshold: 0.01,
+        rootMargin,
+      },
+    )
+
+    observer.observe(element)
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [rendered, rootMargin])
+
+  return (
+    <div ref={containerRef} className={rendered ? className : placeholderClassName}>
+      {rendered ? children : null}
+    </div>
+  )
+}
+
 type ParallaxShiftProps = PropsWithChildren<{
   className?: string
   amount?: number

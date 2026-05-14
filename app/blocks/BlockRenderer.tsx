@@ -30,7 +30,7 @@ import RoastingMaillardWindowBlock from '@/app/blocks/roasting-formula-block'
 import RoastingHeroBlock from '@/app/blocks/roasting-page-hero-block'
 import RoastingMetricsStripBlock from '@/app/blocks/roasting-spec-strip-block'
 import HomeSubscriptionCtaBlock from '@/app/blocks/home-subscription-cta-block'
-import {RevealOnScroll} from '@/app/components/ViewportMotion'
+import {LazyRenderOnScroll, RevealOnScroll} from '@/app/components/ViewportMotion'
 import {dataAttr} from '@/sanity/lib/utils'
 import {PageBuilderSection} from '@/sanity/lib/types'
 
@@ -86,8 +86,11 @@ const Blocks = {
 } as BlocksType
 
 const revealedHomeBlocks = new Set([
-  'homeReleaseCardsBlock',
   'homeSubscriptionCtaBlock',
+])
+
+const lazyHomeBlocks = new Map<string, string>([
+  ['homeReleaseCardsBlock', 'min-h-[1120px] lg:min-h-[820px]'],
 ])
 
 /**
@@ -113,7 +116,11 @@ export default function BlockRenderer({block, index, pageId, pageType}: BlockPro
           path: `pageBuilder[_key=="${block._key}"]`,
         }).toString()}
       >
-        {revealedHomeBlocks.has(block._type) ? (
+        {lazyHomeBlocks.has(block._type) ? (
+          <LazyRenderOnScroll placeholderClassName={lazyHomeBlocks.get(block._type)}>
+            {renderedBlock}
+          </LazyRenderOnScroll>
+        ) : revealedHomeBlocks.has(block._type) ? (
           <RevealOnScroll delayMs={Math.min(index * 70, 210)}>
             {renderedBlock}
           </RevealOnScroll>
