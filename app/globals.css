@@ -94,6 +94,36 @@
     }
   }
 
+  @keyframes roastingLineWrite {
+    from {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0.35;
+    }
+
+    to {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes roastingCaretFade {
+    0% {
+      opacity: 0;
+    }
+
+    8% {
+      opacity: 1;
+    }
+
+    82% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
   .animate-carousel {
     animation: carouselScroll 52s linear infinite;
   }
@@ -102,6 +132,26 @@
     .animate-home-enter {
       animation: homeFadeUp 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
       will-change: transform, opacity;
+    }
+
+    .animate-roasting-written-line {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0;
+      animation: roastingLineWrite 1180ms steps(28, end) forwards;
+      animation-delay: var(--roasting-line-delay, 0ms);
+      will-change: clip-path, opacity;
+    }
+
+    .animate-roasting-written-line::after {
+      content: '';
+      position: absolute;
+      top: 0.1em;
+      right: 0;
+      width: 1px;
+      height: calc(100% - 0.18em);
+      background: color-mix(in oklch, var(--biopack-text) 82%, transparent);
+      animation: roastingCaretFade 1180ms linear forwards;
+      animation-delay: var(--roasting-line-delay, 0ms);
     }
   }
 }
