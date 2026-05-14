@@ -62,6 +62,12 @@ const toneClasses: Record<'leaf' | 'pulp' | 'fiber', string> = {
   fiber: 'bg-[repeating-linear-gradient(72deg,color-mix(in_oklch,var(--biopack-wheat)_70%,transparent)_0_1px,transparent_1px_4px),repeating-linear-gradient(108deg,color-mix(in_oklch,var(--biopack-wheat)_60%,transparent)_0_1px,transparent_1px_8px),linear-gradient(160deg,var(--biopack-wheat-soft),var(--biopack-wheat))]',
 }
 
+const toneBaseBg: Record<'leaf' | 'pulp' | 'fiber', string> = {
+  leaf: 'bg-biopack-forest',
+  pulp: 'bg-biopack-wheat',
+  fiber: 'bg-biopack-wheat',
+}
+
 function renderHighlightedLine(text: string, emphasis?: string | null) {
   if (!emphasis) {
     return text
@@ -106,8 +112,8 @@ function resolveHeadingClass(hasStat: boolean) {
 
 function resolveContentPaddingClass(tone: 'leaf' | 'pulp' | 'fiber') {
   return tone === 'fiber'
-    ? 'px-[clamp(20px,4vw,64px)] py-[clamp(64px,10vh,120px)]'
-    : 'px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)]'
+    ? 'px-[clamp(20px,4vw,64px)] py-[clamp(64px,8vw,120px)]'
+    : 'px-[clamp(20px,4vw,64px)] py-[clamp(80px,9vw,140px)]'
 }
 
 export default function PageBottomCtaBlock({block}: {block: PageBottomCtaBlockType}) {
@@ -164,14 +170,14 @@ export default function PageBottomCtaBlock({block}: {block: PageBottomCtaBlockTy
           </div>
         </div>
 
-        <div className="relative min-h-[60vh] overflow-hidden min-[901px]:min-h-0">
+        <div className={`relative min-h-[60vh] overflow-hidden ${toneBaseBg[tone]} min-[901px]:min-h-0`}>
           <div className={`absolute inset-0 opacity-45 ${toneClasses[tone]}`} />
           {hasMedia ? (
             <SanityMedia
               image={image}
               video={video}
               alt={image?.alt || block.heading || ''}
-              className={['absolute inset-0 h-full w-full object-cover', mediaFilterClass].join(' ')}
+              className={['absolute inset-0 h-full w-full scale-[1.01] object-cover will-change-transform', mediaFilterClass].join(' ')}
             />
           ) : null}
         </div>
