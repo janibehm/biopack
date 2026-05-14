@@ -1,3 +1,4 @@
+import {HighlightOnScroll} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type RoastingMaillardWindowBlockType = ExtractPageBuilderType<'roastingMaillardWindowBlock'>
@@ -9,13 +10,16 @@ export default function RoastingMaillardWindowBlock({block}: {block: RoastingMai
         {block.eyebrow ? (
           <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
         ) : null}
-        <h2 className="mb-9 font-serif text-[clamp(24px,2.6vw,36px)] leading-[1.25] tracking-[-0.01em] text-biopack-text">
+        <HighlightOnScroll
+          as="h2"
+          className="mb-9 font-serif text-[clamp(24px,2.6vw,36px)] leading-[1.25] tracking-[-0.01em]"
+          fromClassName="opacity-30 text-biopack-text-muted"
+          toClassName="opacity-100 text-biopack-text"
+        >
           {block.headingPrefix}
-          <span className="bg-[linear-gradient(transparent_65%,var(--biopack-wheat-soft)_65%)] px-1">
-            {block.highlight}
-          </span>
+          <span>{block.highlight}</span>
           {block.headingSuffix}
-        </h2>
+        </HighlightOnScroll>
         <div className="mb-5 flex flex-wrap items-baseline justify-center gap-6 rounded-[8px] border border-biopack-line bg-biopack-bg-muted px-6 py-8 font-serif text-[clamp(20px,2.4vw,28px)] tracking-[-0.01em] text-biopack-text">
           <span>{block.equationLeft}</span>
           <span className="font-mono text-[0.9em] font-medium text-biopack-forest">→</span>
