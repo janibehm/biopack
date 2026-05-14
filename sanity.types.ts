@@ -82,14 +82,6 @@ export type VideoPoster1 = {
   _type: "image";
 };
 
-export type Poster2 = {
-  asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "poster.media2" in schema
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  _type: "image";
-};
-
 export type IndustriesObjectImage = {
   asset?: SanityImageAssetReference;
   media?: unknown; // Unable to locate the referenced type "object.image.media" in schema
@@ -119,17 +111,9 @@ export type ImageVideoPoster = {
   _type: "image";
 };
 
-export type VideoPoster2 = {
+export type Poster2 = {
   asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "video.poster.media2" in schema
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  _type: "image";
-};
-
-export type Poster3 = {
-  asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "poster.media3" in schema
+  media?: unknown; // Unable to locate the referenced type "poster.media2" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   _type: "image";
@@ -191,6 +175,14 @@ export type CardsObjectVideoPoster = {
   _type: "image";
 };
 
+export type VideoPoster2 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "video.poster.media2" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
 export type ObjectImage1 = {
   asset?: SanityImageAssetReference;
   media?: unknown; // Unable to locate the referenced type "cards.object.image.media1" in schema
@@ -219,22 +211,6 @@ export type ObjectVideoPoster1 = {
   _type: "image";
 };
 
-export type VideoPoster3 = {
-  asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "video.poster.media3" in schema
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  _type: "image";
-};
-
-export type Poster4 = {
-  asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "poster.media4" in schema
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  _type: "image";
-};
-
 export type HomeSubscriptionCtaBlock = {
   _type: "homeSubscriptionCtaBlock";
   eyebrow?: string;
@@ -256,13 +232,41 @@ export type HomeSubscriptionCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: Poster4;
+    poster?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
     showControls?: boolean;
     _type: "file";
   };
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
+export type Button = {
+  _type: "button";
+  buttonText?: string;
+  link?: Link;
 };
 
 export type RoastingSpecSheetsCtaBlock = {
@@ -284,7 +288,13 @@ export type RoastingSpecSheetsCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: VideoPoster3;
+    poster?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -378,6 +388,37 @@ export type RoastingHeroBlock = {
   heading: string;
   emphasis?: string;
   subheading?: string;
+};
+
+export type PageBottomCtaBlock = {
+  _type: "pageBottomCtaBlock";
+  eyebrow?: string;
+  mediaFilter?: "none" | "soft" | "warm" | "rich" | "mono";
+  tone?: "leaf" | "pulp" | "fiber";
+  heading: string;
+  emphasis?: string;
+  statValue?: string;
+  statLabel?: string;
+  body?: string;
+  button?: Button;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    poster?: VideoPoster2;
+    autoplay?: boolean;
+    muted?: boolean;
+    loop?: boolean;
+    showControls?: boolean;
+    _type: "file";
+  };
 };
 
 export type HomeProofStatsBlock = {
@@ -510,7 +551,7 @@ export type HomeHeroBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: Poster3;
+    poster?: Poster2;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -544,7 +585,13 @@ export type CoffeesWholesaleSampleCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: VideoPoster2;
+    poster?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -618,7 +665,7 @@ export type CallToAction = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: Poster2;
+    poster?: VideoPoster1;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -647,7 +694,7 @@ export type Hero = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: VideoPoster1;
+    poster?: Poster1;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -730,7 +777,7 @@ export type BlockContent = Array<
   | {
       asset?: SanityFileAssetReference;
       media?: unknown;
-      poster?: Poster1;
+      poster?: VideoPoster;
       caption?: string;
       autoplay?: boolean;
       muted?: boolean;
@@ -740,12 +787,6 @@ export type BlockContent = Array<
       _key: string;
     }
 >;
-
-export type Button = {
-  _type: "button";
-  buttonText?: string;
-  link?: Link;
-};
 
 export type ContactFaqAccordionBlock = {
   _type: "contactFaqAccordionBlock";
@@ -821,7 +862,13 @@ export type AboutCuppingCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: VideoPoster;
+    poster?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -942,22 +989,6 @@ export type Settings = {
     media?: unknown;
     _type: "file";
   };
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
 };
 
 export type PersonReference = {
@@ -1084,7 +1115,7 @@ export type Page = {
       } & AboutGrowthTimelineBlock)
     | ({
         _key: string;
-      } & AboutCuppingCtaBlock)
+      } & PageBottomCtaBlock)
     | ({
         _key: string;
       } & ContactHeroBlock)
@@ -1106,9 +1137,6 @@ export type Page = {
     | ({
         _key: string;
       } & CoffeesBeanCatalogueBlock)
-    | ({
-        _key: string;
-      } & CoffeesWholesaleSampleCtaBlock)
     | ({
         _key: string;
       } & HomeHeroBlock)
@@ -1141,9 +1169,6 @@ export type Page = {
       } & RoastingProcessCardsBlock)
     | ({
         _key: string;
-      } & RoastingSpecSheetsCtaBlock)
-    | ({
-        _key: string;
       } & HomeValueLoopBlock)
     | ({
         _key: string;
@@ -1151,9 +1176,6 @@ export type Page = {
     | ({
         _key: string;
       } & HomeProofStatsBlock)
-    | ({
-        _key: string;
-      } & HomeSubscriptionCtaBlock)
   >;
 };
 
@@ -1400,30 +1422,31 @@ export type AllSanitySchemaTypes =
   | VideoPoster
   | Poster1
   | VideoPoster1
-  | Poster2
   | IndustriesObjectImage
   | ImageVideo
   | ImageVideoPoster
-  | VideoPoster2
-  | Poster3
+  | Poster2
   | CardsObjectImage
   | ObjectVideo
   | ObjectVideoPoster
   | Image1
   | CardsObjectVideo
   | CardsObjectVideoPoster
+  | VideoPoster2
   | ObjectImage1
   | Video1
   | ObjectVideoPoster1
-  | VideoPoster3
-  | Poster4
   | HomeSubscriptionCtaBlock
+  | SanityImageCrop
+  | SanityImageHotspot
+  | Button
   | RoastingSpecSheetsCtaBlock
   | RoastingProcessCardsBlock
   | RoastingMaillardWindowBlock
   | RoastingComparisonToolBlock
   | RoastingMetricsStripBlock
   | RoastingHeroBlock
+  | PageBottomCtaBlock
   | HomeProofStatsBlock
   | HomeReleaseCardsBlock
   | HomeValueLoopBlock
@@ -1443,7 +1466,6 @@ export type AllSanitySchemaTypes =
   | Link
   | BlockContentTextOnly
   | BlockContent
-  | Button
   | ContactFaqAccordionBlock
   | ContactInquiryFormBlock
   | ContactDetailsStripBlock
@@ -1456,8 +1478,6 @@ export type AllSanitySchemaTypes =
   | AboutMissionStatementBlock
   | AboutHeroBlock
   | Settings
-  | SanityImageCrop
-  | SanityImageHotspot
   | PersonReference
   | Post
   | Person
@@ -1548,7 +1568,7 @@ export type SettingsQueryResult = {
 
 // Source: sanity/lib/queries.ts
 // Variable: getPageQuery
-// Query: *[_type == 'page' && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "aboutHeroBlock" => {        ...      },      _type == "aboutMissionStatementBlock" => {        ...      },      _type == "aboutPrinciplesGridBlock" => {        ...      },      _type == "aboutStatsBlock" => {        ...      },      _type == "aboutRoasteryTeamBlock" => {        ...      },      _type == "aboutGrowthTimelineBlock" => {        ...      },      _type == "aboutCuppingCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "contactHeroBlock" => {        ...      },      _type == "contactDetailsStripBlock" => {        ...      },      _type == "contactInquiryFormBlock" => {        ...      },      _type == "contactFaqAccordionBlock" => {        ...      },      _type == "coffeesHeroBlock" => {        ...      },      _type == "coffeesCategoriesBlock" => {        ...      },      _type == "coffeesBeanCatalogueBlock" => {        ...      },      _type == "coffeesWholesaleSampleCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "callToAction" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "hero" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "homeHeroBlock" => {        ...,        primaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        },        secondaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "originsHeroBlock" => {        ...      },      _type == "originsHarvestTrackerBlock" => {        ...      },      _type == "originsStoryCardsBlock" => {        ...      },      _type == "originsPriceTransparencyBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "roastingHeroBlock" => {        ...      },      _type == "roastingMetricsStripBlock" => {        ...      },      _type == "roastingComparisonToolBlock" => {        ...      },      _type == "roastingMaillardWindowBlock" => {        ...      },      _type == "roastingProcessCardsBlock" => {        ...      },      _type == "roastingSpecSheetsCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "homeReleaseCardsBlock" => {        ...,        cards[]{          ...,          link {              ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }          }        }      },      _type == "homeSubscriptionCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      }      // Add GROQ expansions for your custom block types here    }  }
+// Query: *[_type == 'page' && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "aboutHeroBlock" => {        ...      },      _type == "aboutMissionStatementBlock" => {        ...      },      _type == "aboutPrinciplesGridBlock" => {        ...      },      _type == "aboutStatsBlock" => {        ...      },      _type == "aboutRoasteryTeamBlock" => {        ...      },      _type == "aboutGrowthTimelineBlock" => {        ...      },      _type == "aboutCuppingCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "pageBottomCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "contactHeroBlock" => {        ...      },      _type == "contactDetailsStripBlock" => {        ...      },      _type == "contactInquiryFormBlock" => {        ...      },      _type == "contactFaqAccordionBlock" => {        ...      },      _type == "coffeesHeroBlock" => {        ...      },      _type == "coffeesCategoriesBlock" => {        ...      },      _type == "coffeesBeanCatalogueBlock" => {        ...      },      _type == "coffeesWholesaleSampleCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "callToAction" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "hero" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "homeHeroBlock" => {        ...,        primaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        },        secondaryButton {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "originsHeroBlock" => {        ...      },      _type == "originsHarvestTrackerBlock" => {        ...      },      _type == "originsStoryCardsBlock" => {        ...      },      _type == "originsPriceTransparencyBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "roastingHeroBlock" => {        ...      },      _type == "roastingMetricsStripBlock" => {        ...      },      _type == "roastingComparisonToolBlock" => {        ...      },      _type == "roastingMaillardWindowBlock" => {        ...      },      _type == "roastingProcessCardsBlock" => {        ...      },      _type == "roastingSpecSheetsCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      },      _type == "homeReleaseCardsBlock" => {        ...,        cards[]{          ...,          link {              ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }          }        }      },      _type == "homeSubscriptionCtaBlock" => {        ...,        button {            ...,  link {      ...,    _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }  }        }      }      // Add GROQ expansions for your custom block types here    }  }
 export type GetPageQueryResult = {
   _id: string;
   _type: "page";
@@ -1557,45 +1577,6 @@ export type GetPageQueryResult = {
   heading: string | null;
   subheading: string | null;
   pageBuilder: Array<
-    | {
-        _key: string;
-        _type: "aboutCuppingCtaBlock";
-        eyebrow?: string;
-        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
-        heading?: string;
-        emphasis?: string;
-        body?: string;
-        button: {
-          _type: "button";
-          buttonText?: string;
-          link: {
-            _type: "link";
-            linkType?: "contact" | "href" | "page" | "post";
-            href?: string;
-            page: string | null;
-            post: string | null;
-            openInNewTab?: boolean;
-          } | null;
-        } | null;
-        image?: {
-          asset?: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt?: string;
-          _type: "image";
-        };
-        video?: {
-          asset?: SanityFileAssetReference;
-          media?: unknown;
-          poster?: VideoPoster;
-          autoplay?: boolean;
-          muted?: boolean;
-          loop?: boolean;
-          showControls?: boolean;
-          _type: "file";
-        };
-      }
     | {
         _key: string;
         _type: "aboutGrowthTimelineBlock";
@@ -1692,7 +1673,7 @@ export type GetPageQueryResult = {
         video?: {
           asset?: SanityFileAssetReference;
           media?: unknown;
-          poster?: Poster2;
+          poster?: VideoPoster1;
           autoplay?: boolean;
           muted?: boolean;
           loop?: boolean;
@@ -1749,45 +1730,6 @@ export type GetPageQueryResult = {
         heading: string;
         emphasis?: string;
         subheading?: string;
-      }
-    | {
-        _key: string;
-        _type: "coffeesWholesaleSampleCtaBlock";
-        eyebrow?: string;
-        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
-        heading?: string;
-        emphasis?: string;
-        body?: string;
-        button: {
-          _type: "button";
-          buttonText?: string;
-          link: {
-            _type: "link";
-            linkType?: "contact" | "href" | "page" | "post";
-            href?: string;
-            page: string | null;
-            post: string | null;
-            openInNewTab?: boolean;
-          } | null;
-        } | null;
-        image?: {
-          asset?: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt?: string;
-          _type: "image";
-        };
-        video?: {
-          asset?: SanityFileAssetReference;
-          media?: unknown;
-          poster?: VideoPoster2;
-          autoplay?: boolean;
-          muted?: boolean;
-          loop?: boolean;
-          showControls?: boolean;
-          _type: "file";
-        };
       }
     | {
         _key: string;
@@ -1874,7 +1816,7 @@ export type GetPageQueryResult = {
         video?: {
           asset?: SanityFileAssetReference;
           media?: unknown;
-          poster?: VideoPoster1;
+          poster?: Poster1;
           autoplay?: boolean;
           muted?: boolean;
           loop?: boolean;
@@ -1927,7 +1869,7 @@ export type GetPageQueryResult = {
         video?: {
           asset?: SanityFileAssetReference;
           media?: unknown;
-          poster?: Poster3;
+          poster?: Poster2;
           autoplay?: boolean;
           muted?: boolean;
           loop?: boolean;
@@ -1983,47 +1925,6 @@ export type GetPageQueryResult = {
           } | null;
           _key: string;
         }> | null;
-      }
-    | {
-        _key: string;
-        _type: "homeSubscriptionCtaBlock";
-        eyebrow?: string;
-        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
-        heading: string;
-        emphasis?: string;
-        statValue?: string;
-        statLabel?: string;
-        body?: string;
-        button: {
-          _type: "button";
-          buttonText?: string;
-          link: {
-            _type: "link";
-            linkType?: "contact" | "href" | "page" | "post";
-            href?: string;
-            page: string | null;
-            post: string | null;
-            openInNewTab?: boolean;
-          } | null;
-        } | null;
-        image?: {
-          asset?: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt?: string;
-          _type: "image";
-        };
-        video?: {
-          asset?: SanityFileAssetReference;
-          media?: unknown;
-          poster?: Poster4;
-          autoplay?: boolean;
-          muted?: boolean;
-          loop?: boolean;
-          showControls?: boolean;
-          _type: "file";
-        };
       }
     | {
         _key: string;
@@ -2107,6 +2008,48 @@ export type GetPageQueryResult = {
           reverse?: boolean;
           _key: string;
         }>;
+      }
+    | {
+        _key: string;
+        _type: "pageBottomCtaBlock";
+        eyebrow?: string;
+        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
+        tone?: "fiber" | "leaf" | "pulp";
+        heading: string;
+        emphasis?: string;
+        statValue?: string;
+        statLabel?: string;
+        body?: string;
+        button: {
+          _type: "button";
+          buttonText?: string;
+          link: {
+            _type: "link";
+            linkType?: "contact" | "href" | "page" | "post";
+            href?: string;
+            page: string | null;
+            post: string | null;
+            openInNewTab?: boolean;
+          } | null;
+        } | null;
+        image?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+        };
+        video?: {
+          asset?: SanityFileAssetReference;
+          media?: unknown;
+          poster?: VideoPoster2;
+          autoplay?: boolean;
+          muted?: boolean;
+          loop?: boolean;
+          showControls?: boolean;
+          _type: "file";
+        };
       }
     | {
         _key: string;
@@ -2195,45 +2138,6 @@ export type GetPageQueryResult = {
           _key: string;
         }>;
       }
-    | {
-        _key: string;
-        _type: "roastingSpecSheetsCtaBlock";
-        eyebrow?: string;
-        mediaFilter?: "mono" | "none" | "rich" | "soft" | "warm";
-        heading?: string;
-        emphasis?: string;
-        body?: string;
-        button: {
-          _type: "button";
-          buttonText?: string;
-          link: {
-            _type: "link";
-            linkType?: "contact" | "href" | "page" | "post";
-            href?: string;
-            page: string | null;
-            post: string | null;
-            openInNewTab?: boolean;
-          } | null;
-        } | null;
-        image?: {
-          asset?: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt?: string;
-          _type: "image";
-        };
-        video?: {
-          asset?: SanityFileAssetReference;
-          media?: unknown;
-          poster?: VideoPoster3;
-          autoplay?: boolean;
-          muted?: boolean;
-          loop?: boolean;
-          showControls?: boolean;
-          _type: "file";
-        };
-      }
   > | null;
 } | null;
 
@@ -2249,7 +2153,7 @@ import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     '\n  *[_type == "settings"][0]{\n    ...,\n    footerButton {\n      ...,\n      link {\n        ...,\n        "page": page->slug.current,\n        "post": post->slug.current\n      }\n    }\n  }\n': SettingsQueryResult;
-    '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "aboutHeroBlock" => {\n        ...\n      },\n      _type == "aboutMissionStatementBlock" => {\n        ...\n      },\n      _type == "aboutPrinciplesGridBlock" => {\n        ...\n      },\n      _type == "aboutStatsBlock" => {\n        ...\n      },\n      _type == "aboutRoasteryTeamBlock" => {\n        ...\n      },\n      _type == "aboutGrowthTimelineBlock" => {\n        ...\n      },\n      _type == "aboutCuppingCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "contactHeroBlock" => {\n        ...\n      },\n      _type == "contactDetailsStripBlock" => {\n        ...\n      },\n      _type == "contactInquiryFormBlock" => {\n        ...\n      },\n      _type == "contactFaqAccordionBlock" => {\n        ...\n      },\n      _type == "coffeesHeroBlock" => {\n        ...\n      },\n      _type == "coffeesCategoriesBlock" => {\n        ...\n      },\n      _type == "coffeesBeanCatalogueBlock" => {\n        ...\n      },\n      _type == "coffeesWholesaleSampleCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "callToAction" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "homeHeroBlock" => {\n        ...,\n        primaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        },\n        secondaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "originsHeroBlock" => {\n        ...\n      },\n      _type == "originsHarvestTrackerBlock" => {\n        ...\n      },\n      _type == "originsStoryCardsBlock" => {\n        ...\n      },\n      _type == "originsPriceTransparencyBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "roastingHeroBlock" => {\n        ...\n      },\n      _type == "roastingMetricsStripBlock" => {\n        ...\n      },\n      _type == "roastingComparisonToolBlock" => {\n        ...\n      },\n      _type == "roastingMaillardWindowBlock" => {\n        ...\n      },\n      _type == "roastingProcessCardsBlock" => {\n        ...\n      },\n      _type == "roastingSpecSheetsCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "homeReleaseCardsBlock" => {\n        ...,\n        cards[]{\n          ...,\n          link {\n            \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n          }\n        }\n      },\n      _type == "homeSubscriptionCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      }\n      // Add GROQ expansions for your custom block types here\n    }\n  }\n': GetPageQueryResult;
+    '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "aboutHeroBlock" => {\n        ...\n      },\n      _type == "aboutMissionStatementBlock" => {\n        ...\n      },\n      _type == "aboutPrinciplesGridBlock" => {\n        ...\n      },\n      _type == "aboutStatsBlock" => {\n        ...\n      },\n      _type == "aboutRoasteryTeamBlock" => {\n        ...\n      },\n      _type == "aboutGrowthTimelineBlock" => {\n        ...\n      },\n      _type == "aboutCuppingCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "pageBottomCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "contactHeroBlock" => {\n        ...\n      },\n      _type == "contactDetailsStripBlock" => {\n        ...\n      },\n      _type == "contactInquiryFormBlock" => {\n        ...\n      },\n      _type == "contactFaqAccordionBlock" => {\n        ...\n      },\n      _type == "coffeesHeroBlock" => {\n        ...\n      },\n      _type == "coffeesCategoriesBlock" => {\n        ...\n      },\n      _type == "coffeesBeanCatalogueBlock" => {\n        ...\n      },\n      _type == "coffeesWholesaleSampleCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "callToAction" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "homeHeroBlock" => {\n        ...,\n        primaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        },\n        secondaryButton {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "originsHeroBlock" => {\n        ...\n      },\n      _type == "originsHarvestTrackerBlock" => {\n        ...\n      },\n      _type == "originsStoryCardsBlock" => {\n        ...\n      },\n      _type == "originsPriceTransparencyBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "roastingHeroBlock" => {\n        ...\n      },\n      _type == "roastingMetricsStripBlock" => {\n        ...\n      },\n      _type == "roastingComparisonToolBlock" => {\n        ...\n      },\n      _type == "roastingMaillardWindowBlock" => {\n        ...\n      },\n      _type == "roastingProcessCardsBlock" => {\n        ...\n      },\n      _type == "roastingSpecSheetsCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      },\n      _type == "homeReleaseCardsBlock" => {\n        ...,\n        cards[]{\n          ...,\n          link {\n            \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n          }\n        }\n      },\n      _type == "homeSubscriptionCtaBlock" => {\n        ...,\n        button {\n          \n  ...,\n  link {\n    \n  ...,\n  \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n\n  }\n\n        }\n      }\n      // Add GROQ expansions for your custom block types here\n    }\n  }\n': GetPageQueryResult;
     "\n  *[_type == 'page' && defined(slug.current)]{\n    \"slug\": slug.current\n  }\n": AllPagesQueryResult;
   }
 }

@@ -67,6 +67,12 @@ export const getPageQuery = defineQuery(`
           ${buttonFields}
         }
       },
+      _type == "pageBottomCtaBlock" => {
+        ...,
+        button {
+          ${buttonFields}
+        }
+      },
       _type == "contactHeroBlock" => {
         ...
       },

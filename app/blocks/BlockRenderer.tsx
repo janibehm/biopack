@@ -1,6 +1,5 @@
 import React from 'react'
 
-import AboutCuppingCtaBlock from '@/app/blocks/about-cta-block'
 import AboutMissionStatementBlock from '@/app/blocks/about-mission-block'
 import AboutStatsBlock from '@/app/blocks/about-numbers-block'
 import AboutHeroBlock from '@/app/blocks/about-page-hero-block'
@@ -13,7 +12,6 @@ import ContactHeroBlock from '@/app/blocks/contact-page-hero-block'
 import ContactDetailsStripBlock from '@/app/blocks/contact-strip-block'
 import HomeReleaseCardsBlock from '@/app/blocks/home-release-cards-block'
 import CoffeesBeanCatalogueBlock from '@/app/blocks/coffees-bean-catalogue-block'
-import CoffeesWholesaleSampleCtaBlock from '@/app/blocks/coffees-wholesale-sample-cta-block'
 import CoffeesCategoriesBlock from '@/app/blocks/coffees-categories-block'
 import CoffeesHeroBlock from '@/app/blocks/coffees-page-hero-block'
 import HomeHeroBlock from '@/app/blocks/home-hero-block'
@@ -21,15 +19,14 @@ import OriginsStoryCardsBlock from '@/app/blocks/origins-story-cards-block'
 import OriginsPriceTransparencyBlock from '@/app/blocks/origins-price-transparency-block'
 import OriginsHeroBlock from '@/app/blocks/origins-page-hero-block'
 import OriginsHarvestTrackerBlock from '@/app/blocks/origins-harvest-tracker-block'
+import PageBottomCtaBlock from '@/app/blocks/page-bottom-cta-block'
 import HomeValueLoopBlock from '@/app/blocks/home-value-loop-block'
 import HomeProofStatsBlock from '@/app/blocks/home-proof-stats-block'
 import RoastingComparisonToolBlock from '@/app/blocks/roasting-compare-block'
-import RoastingSpecSheetsCtaBlock from '@/app/blocks/roasting-cta-block'
 import RoastingProcessCardsBlock from '@/app/blocks/roasting-detail-block'
 import RoastingMaillardWindowBlock from '@/app/blocks/roasting-formula-block'
 import RoastingHeroBlock from '@/app/blocks/roasting-page-hero-block'
 import RoastingMetricsStripBlock from '@/app/blocks/roasting-spec-strip-block'
-import HomeSubscriptionCtaBlock from '@/app/blocks/home-subscription-cta-block'
 import {LazyRenderOnScroll, RevealOnScroll} from '@/app/components/ViewportMotion'
 import {dataAttr} from '@/sanity/lib/utils'
 import {PageBuilderSection} from '@/sanity/lib/types'
@@ -53,7 +50,7 @@ type BlocksType = {
  *   hero: HeroBlock,
  */
 const Blocks = {
-  aboutCuppingCtaBlock: AboutCuppingCtaBlock,
+  aboutCuppingCtaBlock: PageBottomCtaBlock,
   aboutMissionStatementBlock: AboutMissionStatementBlock,
   aboutStatsBlock: AboutStatsBlock,
   aboutHeroBlock: AboutHeroBlock,
@@ -65,7 +62,7 @@ const Blocks = {
   contactHeroBlock: ContactHeroBlock,
   contactDetailsStripBlock: ContactDetailsStripBlock,
   coffeesBeanCatalogueBlock: CoffeesBeanCatalogueBlock,
-  coffeesWholesaleSampleCtaBlock: CoffeesWholesaleSampleCtaBlock,
+  coffeesWholesaleSampleCtaBlock: PageBottomCtaBlock,
   homeReleaseCardsBlock: HomeReleaseCardsBlock,
   coffeesCategoriesBlock: CoffeesCategoriesBlock,
   coffeesHeroBlock: CoffeesHeroBlock,
@@ -76,13 +73,14 @@ const Blocks = {
   originsHarvestTrackerBlock: OriginsHarvestTrackerBlock,
   homeValueLoopBlock: HomeValueLoopBlock,
   homeProofStatsBlock: HomeProofStatsBlock,
+  pageBottomCtaBlock: PageBottomCtaBlock,
   roastingComparisonToolBlock: RoastingComparisonToolBlock,
-  roastingSpecSheetsCtaBlock: RoastingSpecSheetsCtaBlock,
+  roastingSpecSheetsCtaBlock: PageBottomCtaBlock,
   roastingProcessCardsBlock: RoastingProcessCardsBlock,
   roastingMaillardWindowBlock: RoastingMaillardWindowBlock,
   roastingHeroBlock: RoastingHeroBlock,
   roastingMetricsStripBlock: RoastingMetricsStripBlock,
-  homeSubscriptionCtaBlock: HomeSubscriptionCtaBlock,
+  homeSubscriptionCtaBlock: PageBottomCtaBlock,
 } as BlocksType
 
 const revealedHomeBlocks = new Set([
