@@ -11,9 +11,8 @@ type AboutTeamVideo = Parameters<typeof SanityMedia>[0]['video']
 type AboutTeamMember = NonNullable<AboutRoasteryTeamBlockType['members']>[number]
 type CarouselMember = AboutTeamMember & {isPlaceholder?: boolean}
 
-const minimumCarouselCards = 6
-const autoScrollPxPerSecond = 32
 const carouselGapPx = 24
+const minimumDesktopCarouselCards = 8
 
 const placeholderMembers: CarouselMember[] = [
   {
@@ -40,6 +39,14 @@ const placeholderMembers: CarouselMember[] = [
     tone: 'pulp',
     isPlaceholder: true,
   },
+  {
+    _key: 'about-team-placeholder-04',
+    label: 'Placeholder frame',
+    name: 'Placeholder card',
+    role: 'Use this extra slot when you want another bag, bench, or brewing detail in the carousel.',
+    tone: 'atmos',
+    isPlaceholder: true,
+  },
 ]
 
 const toneClasses: Record<string, string> = {
@@ -47,13 +54,6 @@ const toneClasses: Record<string, string> = {
   fiber: 'bg-[repeating-linear-gradient(72deg,color-mix(in_oklch,var(--biopack-wheat)_70%,transparent)_0_1px,transparent_1px_4px),repeating-linear-gradient(108deg,color-mix(in_oklch,var(--biopack-wheat)_60%,transparent)_0_1px,transparent_1px_8px),linear-gradient(160deg,var(--biopack-wheat-soft),var(--biopack-wheat))]',
   leaf: 'bg-[radial-gradient(ellipse_at_60%_30%,var(--biopack-sage-soft)_0%,transparent_50%),linear-gradient(180deg,var(--biopack-sage)_0%,var(--biopack-forest)_100%)]',
   pulp: 'bg-[radial-gradient(ellipse_at_30%_40%,color-mix(in_oklch,var(--biopack-bg)_50%,transparent)_0_20%,transparent_60%),radial-gradient(ellipse_at_70%_60%,color-mix(in_oklch,var(--biopack-wheat-soft)_60%,transparent)_0_25%,transparent_70%),linear-gradient(140deg,var(--biopack-bg-muted),var(--biopack-wheat))]',
-}
-
-function buildCarouselMembers(members?: AboutRoasteryTeamBlockType['members']): CarouselMember[] {
-  const existingMembers = (members || []).filter(Boolean) as CarouselMember[]
-  const placeholderCount = Math.max(0, minimumCarouselCards - existingMembers.length)
-
-  return [...existingMembers, ...placeholderMembers.slice(0, placeholderCount)]
 }
 
 function renderHighlightedLine(text: string, emphasis?: string | null) {
@@ -76,13 +76,30 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
   )
 }
 
+function buildCarouselMembers(members?: AboutRoasteryTeamBlockType['members']): CarouselMember[] {
+  const existingMembers = (members || []).filter(Boolean) as CarouselMember[]
+
+  if (existingMembers.length >= minimumDesktopCarouselCards) {
+    return existingMembers
+  }
+
+  const fillersNeeded = minimumDesktopCarouselCards - existingMembers.length
+  const fillers = Array.from({length: fillersNeeded}, (_, index) => {
+    const template = placeholderMembers[index % placeholderMembers.length]
+    return {
+      ...template,
+      _key: `${template._key}-${index}`,
+    }
+  })
+
+  return [...existingMembers, ...fillers]
+}
+
 export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTeamBlockType}) {
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
   const viewportRef = useRef<HTMLDivElement | null>(null)
-  const [isPaused, setIsPaused] = useState(false)
   const [desktopCardWidth, setDesktopCardWidth] = useState<number | null>(null)
   const carouselMembers = buildCarouselMembers(block.members)
-  const loopedMembers = [...carouselMembers, ...carouselMembers]
 
   useEffect(() => {
     const viewport = viewportRef.current
@@ -115,52 +132,6 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
     }
   }, [])
 
-  useEffect(() => {
-    const viewport = viewportRef.current
-
-    if (!viewport || carouselMembers.length === 0) {
-      return
-    }
-
-    const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let animationFrameId = 0
-    let lastTimestamp = 0
-
-    const step = (timestamp: number) => {
-      const activeViewport = viewportRef.current
-
-      if (!activeViewport) {
-        return
-      }
-
-      if (lastTimestamp === 0) {
-        lastTimestamp = timestamp
-      }
-
-      const halfWidth = activeViewport.scrollWidth / 2
-
-      if (activeViewport.scrollLeft >= halfWidth) {
-        activeViewport.scrollLeft -= halfWidth
-      } else if (activeViewport.scrollLeft < 0) {
-        activeViewport.scrollLeft += halfWidth
-      }
-
-      if (!isPaused && !reduceMotionQuery.matches) {
-        const delta = timestamp - lastTimestamp
-        activeViewport.scrollLeft += (autoScrollPxPerSecond * delta) / 1000
-      }
-
-      lastTimestamp = timestamp
-      animationFrameId = window.requestAnimationFrame(step)
-    }
-
-    animationFrameId = window.requestAnimationFrame(step)
-
-    return () => {
-      window.cancelAnimationFrame(animationFrameId)
-    }
-  }, [carouselMembers.length, isPaused])
-
   const scrollByCard = (direction: -1 | 1) => {
     const viewport = viewportRef.current
 
@@ -170,14 +141,7 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
 
     const firstCard = viewport.querySelector('[data-about-team-card="true"]') as HTMLElement | null
     const cardWidth = firstCard?.offsetWidth || 320
-    const halfWidth = viewport.scrollWidth / 2
-    const scrollStep = cardWidth + carouselGapPx
-
-    if (direction < 0 && viewport.scrollLeft <= scrollStep) {
-      viewport.scrollLeft += halfWidth
-    } else if (direction > 0 && viewport.scrollLeft >= halfWidth - scrollStep) {
-      viewport.scrollLeft -= halfWidth
-    }
+    const scrollStep = window.innerWidth >= 901 ? viewport.clientWidth + carouselGapPx : cardWidth + carouselGapPx
 
     viewport.scrollBy({left: direction * scrollStep, behavior: 'smooth'})
   }
@@ -201,10 +165,6 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
           <button
             type="button"
             onClick={() => scrollByCard(-1)}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onFocus={() => setIsPaused(true)}
-            onBlur={() => setIsPaused(false)}
             className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-biopack-line bg-biopack-bg text-biopack-text transition hover:border-biopack-forest hover:text-biopack-forest"
             aria-label="Scroll carousel left"
           >
@@ -213,10 +173,6 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
           <button
             type="button"
             onClick={() => scrollByCard(1)}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onFocus={() => setIsPaused(true)}
-            onBlur={() => setIsPaused(false)}
             className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-biopack-line bg-biopack-bg text-biopack-text transition hover:border-biopack-forest hover:text-biopack-forest"
             aria-label="Scroll carousel right"
           >
@@ -228,17 +184,13 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
       <div
         ref={viewportRef}
         className="overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        onFocusCapture={() => setIsPaused(true)}
-        onBlurCapture={() => setIsPaused(false)}
       >
         <div className="flex w-max gap-6 pr-6 min-[901px]:pr-0">
-          {loopedMembers.map((member, index) => {
-          const video = (member as {video?: AboutTeamVideo}).video
-          const hasMedia = Boolean(video?.asset?._ref || member.image?.asset?._ref)
+          {carouselMembers.map((member, index) => {
+            const video = (member as {video?: AboutTeamVideo}).video
+            const hasMedia = Boolean(video?.asset?._ref || member.image?.asset?._ref)
 
-          return (
+            return (
               <article
                 key={`${member._key ?? member.name ?? 'about-team-card'}-${index}`}
                 data-about-team-card="true"
@@ -267,7 +219,7 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
                 <h4 className="font-serif text-[20px] leading-[1.15] tracking-[-0.008em] text-biopack-text">{member.name}</h4>
                 <p className="font-mono text-xs tracking-[0.12em] text-biopack-text-muted">{member.role}</p>
               </article>
-          )
+            )
           })}
         </div>
       </div>
