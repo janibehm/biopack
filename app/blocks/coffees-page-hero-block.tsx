@@ -1,6 +1,7 @@
 import SanityMedia from '@/app/components/SanityMedia'
 import {resolveMediaFilterClass} from '@/app/lib/mediaFilter'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
+import type {CSSProperties} from 'react'
 
 type CoffeesHeroBlockType = ExtractPageBuilderType<'coffeesHeroBlock'>
 
@@ -39,6 +40,7 @@ function renderMarkedText(text: string) {
 }
 
 export default function CoffeesHeroBlock({block}: {block: CoffeesHeroBlockType}) {
+  const headingLines = (block.heading || '').split('\n')
   const hasImage = Boolean(block.image?.asset?._ref)
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
@@ -66,11 +68,16 @@ export default function CoffeesHeroBlock({block}: {block: CoffeesHeroBlockType})
 
       <div className="relative z-10 flex min-h-0 flex-1 flex-col px-[clamp(20px,4vw,64px)]">
         <div className="flex min-h-0 flex-1 items-center justify-center py-8">
-          <div className="animate-home-enter flex w-full max-w-[1100px] flex-col items-center text-center" style={{animationDelay: '180ms'}}>
+          <div className="flex w-full max-w-[1100px] flex-col items-center text-center">
             <h1 className="font-serif text-5xl font-normal leading-[0.94] tracking-[-0.022em] text-[#fdf9ed] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] sm:text-7xl lg:text-[clamp(56px,8vw,128px)]">
-              {(block.heading || '').split('\n').map((line, index) => (
-                <span key={`${line}-${index}`} className="block">
-                  {renderHighlightedLine(line, block.emphasis)}
+              {headingLines.map((line, index) => (
+                <span key={`${line}-${index}`} className="block overflow-hidden">
+                  <span
+                    className="animate-roasting-written-line relative inline-block whitespace-nowrap pr-[0.08em]"
+                    style={{'--roasting-line-delay': `${index * 820}ms`} as CSSProperties}
+                  >
+                    {renderHighlightedLine(line, block.emphasis)}
+                  </span>
                 </span>
               ))}
             </h1>
