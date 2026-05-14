@@ -36,7 +36,7 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-[clamp(64px,9vh,110px)] pt-[clamp(112px,14vh,160px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-[clamp(72px,8vw,120px)] pt-[clamp(96px,10vw,140px)] text-biopack-text">
       <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] min-[801px]:grid-cols-[1fr_2fr]">
         {block.eyebrow ? (
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
@@ -56,7 +56,7 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
           const hasMedia = Boolean(video?.asset?._ref || member.image?.asset?._ref)
 
           return (
-            <article key={member._key ?? `${member.name}-${index}`} className="flex flex-col gap-4">
+            <article key={member._key ?? `${member.name}-${index}`} className="flex flex-col gap-5">
               <div className={['relative aspect-[4/5] w-full overflow-hidden rounded-[4px]', toneClasses[member.tone || 'leaf'] || toneClasses.leaf].join(' ')}>
                 {hasMedia ? (
                   <SanityMedia
@@ -72,8 +72,10 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
                   {member.label}
                 </span>
               </div>
-              <h4 className="font-serif text-[20px] leading-[1.15] tracking-[-0.008em] text-biopack-text">{member.name}</h4>
-              <p className="font-mono text-xs tracking-[0.12em] text-biopack-text-muted">{member.role}</p>
+              <div className="flex flex-col gap-2">
+                <h4 className="font-serif text-[20px] leading-[1.15] tracking-[-0.008em] text-biopack-text">{member.name}</h4>
+                <p className="text-[13px] leading-[1.55] text-biopack-text-body">{member.role}</p>
+              </div>
             </article>
           )
         })}
