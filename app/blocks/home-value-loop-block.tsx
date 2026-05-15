@@ -1,5 +1,3 @@
-import {Fragment} from 'react'
-
 import {HighlightOnScroll} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
@@ -71,15 +69,31 @@ export default function HomeValueLoopBlock({block}: {block: HomeValueLoopBlockTy
           ) : null}
 
           {steps.length ? (
-            <div className="flex flex-wrap items-center gap-4 border-t border-biopack-line pt-6">
+            <div className="border-t border-biopack-line">
               {steps.map((step, index) => (
-                <Fragment key={step._key ?? `${step.number}-${index}`}>
-                  <div className="flex min-w-[112px] flex-col gap-2 rounded-[8px] border border-biopack-line bg-biopack-bg px-5 py-4 text-xs leading-[1.3]">
-                    <div className="font-mono text-xs uppercase tracking-[0.2em] text-biopack-text-muted">{step.number}</div>
-                    <div className="text-xs leading-[1.3] text-biopack-text">{step.label}</div>
-                  </div>
-                  {index < steps.length - 1 ? <span className="font-mono text-xl text-biopack-text-muted">→</span> : null}
-                </Fragment>
+                <div
+                  key={step._key ?? `${step.number}-${index}`}
+                  className="flex items-center justify-between gap-4 border-b border-biopack-line py-4"
+                >
+                  <HighlightOnScroll
+                    as="span"
+                    className="font-serif text-lg leading-6"
+                    fromClassName="opacity-30 text-biopack-text-muted"
+                    toClassName="opacity-100 text-biopack-text"
+                    delayMs={index * 50}
+                  >
+                    {step.label}
+                  </HighlightOnScroll>
+                  <HighlightOnScroll
+                    as="span"
+                    className="font-mono text-xs uppercase tracking-[0.1em]"
+                    fromClassName="opacity-25 text-biopack-text-muted"
+                    toClassName="opacity-100 text-biopack-text-muted"
+                    delayMs={index * 50 + 60}
+                  >
+                    {step.number}
+                  </HighlightOnScroll>
+                </div>
               ))}
             </div>
           ) : null}
