@@ -1,4 +1,5 @@
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
+import type {CSSProperties} from 'react'
 
 type ContactHeroBlockType = ExtractPageBuilderType<'contactHeroBlock'>
 
@@ -38,17 +39,22 @@ function renderMarkedText(text: string) {
 
 export default function ContactHeroBlock({block}: {block: ContactHeroBlockType}) {
   return (
-    <section className="w-full overflow-hidden border-b border-biopack-line bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-16 pt-[112px] text-biopack-text">
+    <section className="w-full border-b border-biopack-line bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-16 pt-[112px] text-biopack-text">
       <div className="mb-[clamp(36px,5vh,60px)] flex flex-wrap items-center justify-between gap-3 border-b border-biopack-line pb-[20px] font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">
         <span>{block.eyebrowLeft}</span>
         <span>{block.eyebrowRight}</span>
       </div>
 
       <div className="grid gap-[clamp(40px,6vw,100px)] min-[901px]:grid-cols-[1.5fr_1fr] min-[901px]:items-end">
-        <h1 className="font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
+        <h1 className="pb-[0.12em] font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
           {(block.heading || '').split('\n').map((line, index) => (
             <span key={`${line}-${index}`} className="block">
-              {renderHighlightedLine(line, block.emphasis)}
+              <span
+                className="animate-roasting-written-line relative inline-block whitespace-nowrap pr-[0.08em]"
+                style={{'--roasting-line-delay': `${index * 820}ms`} as CSSProperties}
+              >
+                {renderHighlightedLine(line, block.emphasis)}
+              </span>
             </span>
           ))}
         </h1>

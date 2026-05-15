@@ -1,6 +1,7 @@
 import SanityMedia from '@/app/components/SanityMedia'
 import {resolveMediaFilterClass} from '@/app/lib/mediaFilter'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
+import type {CSSProperties} from 'react'
 
 type AboutRoasteryTeamBlockType = ExtractPageBuilderType<'aboutRoasteryTeamBlock'>
 type AboutTeamVideo = Parameters<typeof SanityMedia>[0]['video']
@@ -12,28 +13,13 @@ const toneClasses: Record<string, string> = {
   pulp: 'bg-[radial-gradient(ellipse_at_30%_40%,color-mix(in_oklch,var(--biopack-bg)_50%,transparent)_0_20%,transparent_60%),radial-gradient(ellipse_at_70%_60%,color-mix(in_oklch,var(--biopack-wheat-soft)_60%,transparent)_0_25%,transparent_70%),linear-gradient(140deg,var(--biopack-bg-muted),var(--biopack-wheat))]',
 }
 
-function renderHighlightedLine(text: string, emphasis?: string | null) {
-  if (!emphasis) {
-    return text
-  }
-
-  const index = text.toLowerCase().indexOf(emphasis.toLowerCase())
-
-  if (index === -1) {
-    return text
-  }
-
-  return (
-    <>
-      {text.slice(0, index)}
-      <span className="font-serif italic">{text.slice(index, index + emphasis.length)}</span>
-      {text.slice(index + emphasis.length)}
-    </>
-  )
-}
-
 export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTeamBlockType}) {
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
+  const headingGroups: {phrases: string[]}[] = [
+    {phrases: ['The bench']},
+    {phrases: ['the drum,', 'the bowls.']},
+  ]
+  let phraseIndex = 0
 
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-[clamp(72px,8vw,120px)] pt-[clamp(96px,10vw,140px)] text-biopack-text">
@@ -42,9 +28,23 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
         ) : null}
         <h2 className="font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text">
-          {(block.heading || '').split('\n').map((line, index) => (
-            <span key={`${line}-${index}`} className="block">
-              {renderHighlightedLine(line, block.emphasis)}
+          {headingGroups.map((group, groupIndex) => (
+            <span key={`group-${groupIndex}`} className="block">
+              {group.phrases.map((phrase, idx) => {
+                const currentIndex = phraseIndex
+                phraseIndex += 1
+                return (
+                  <span key={`${phrase}-${currentIndex}`} className="contents">
+                    {idx > 0 && ' '}
+                    <span
+                      className="animate-home-enter inline-block"
+                      style={{animationDelay: `${currentIndex * 500}ms`} as CSSProperties}
+                    >
+                      {phrase}
+                    </span>
+                  </span>
+                )
+              })}
             </span>
           ))}
         </h2>

@@ -1,3 +1,4 @@
+import {HighlightOnScroll} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type AboutHeroBlockType = ExtractPageBuilderType<'aboutHeroBlock'>
@@ -47,9 +48,16 @@ export default function AboutHeroBlock({block}: {block: AboutHeroBlockType}) {
       <div className="grid gap-[clamp(40px,6vw,100px)] min-[901px]:grid-cols-[1.5fr_1fr] min-[901px]:items-end">
         <h1 className="font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
           {(block.heading || '').split('\n').map((line, index) => (
-            <span key={`${line}-${index}`} className="block">
+            <HighlightOnScroll
+              key={`${line}-${index}`}
+              as="span"
+              className="block"
+              fromClassName="opacity-30 text-biopack-text-muted"
+              toClassName="opacity-100 text-biopack-text"
+              delayMs={index * 180}
+            >
               {renderHighlightedLine(line, block.emphasis)}
-            </span>
+            </HighlightOnScroll>
           ))}
         </h1>
 

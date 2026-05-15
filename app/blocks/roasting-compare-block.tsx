@@ -2,6 +2,7 @@
 
 import {useState} from 'react'
 
+import {HighlightOnScroll} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type RoastingComparisonToolBlockType = ExtractPageBuilderType<'roastingComparisonToolBlock'>
@@ -96,8 +97,19 @@ export default function RoastingComparisonToolBlock({block}: {block: RoastingCom
         {block.eyebrow ? (
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
         ) : null}
-        <h2 className="whitespace-pre-line font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text">
-          {block.heading}
+        <h2 className="font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text">
+          {(block.heading || '').split('\n').map((line, index) => (
+            <HighlightOnScroll
+              key={`${line}-${index}`}
+              as="span"
+              className="block"
+              fromClassName="opacity-30 text-biopack-text-muted"
+              toClassName="opacity-100 text-biopack-text"
+              delayMs={index * 180}
+            >
+              {line}
+            </HighlightOnScroll>
+          ))}
         </h2>
       </div>
 
