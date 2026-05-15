@@ -16,7 +16,7 @@ const toneClasses: Record<string, string> = {
 export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTeamBlockType}) {
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
   const headingGroups: {phrases: string[]}[] = [
-    {phrases: ['The bench']},
+    {phrases: ['The bench,']},
     {phrases: ['the drum,', 'the bowls.']},
   ]
   let phraseIndex = 0
