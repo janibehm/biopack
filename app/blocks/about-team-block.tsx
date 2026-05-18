@@ -1,3 +1,6 @@
+ 'use client'
+
+import {useEffect, useRef, useState} from 'react'
 import SanityMedia from '@/app/components/SanityMedia'
 import {resolveMediaFilterClass} from '@/app/lib/mediaFilter'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
@@ -15,11 +18,50 @@ const toneClasses: Record<string, string> = {
 
 export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTeamBlockType}) {
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const [headingRevealed, setHeadingRevealed] = useState(false)
   const headingGroups: {phrases: string[]}[] = [
     {phrases: ['The bench,']},
     {phrases: ['the drum,', 'the bowls.']},
   ]
   let phraseIndex = 0
+
+  useEffect(() => {
+    const element = headingRef.current
+
+    if (!element) {
+      return
+    }
+
+    let frameId = 0
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            frameId = window.requestAnimationFrame(() => {
+              setHeadingRevealed(true)
+            })
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -10% 0px',
+      },
+    )
+
+    observer.observe(element)
+
+    return () => {
+      if (frameId) {
+        window.cancelAnimationFrame(frameId)
+      }
+
+      observer.disconnect()
+    }
+  }, [])
 
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-[clamp(72px,8vw,120px)] pt-[clamp(96px,10vw,140px)] text-biopack-text">
@@ -27,7 +69,10 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
         {block.eyebrow ? (
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
         ) : null}
-        <h2 className="font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text">
+        <h2
+          ref={headingRef}
+          className="font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text"
+        >
           {headingGroups.map((group, groupIndex) => (
             <span key={`group-${groupIndex}`} className="block">
               {group.phrases.map((phrase, idx) => {
@@ -37,8 +82,12 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
                   <span key={`${phrase}-${currentIndex}`} className="contents">
                     {idx > 0 && ' '}
                     <span
-                      className="animate-home-enter inline-block"
-                      style={{animationDelay: `${currentIndex * 500}ms`} as CSSProperties}
+                      className={headingRevealed ? 'animate-home-enter inline-block' : 'inline-block opacity-0'}
+                      style={
+                        headingRevealed
+                          ? ({animationDelay: `${currentIndex * 500}ms`} as CSSProperties)
+                          : ({opacity: 0} as CSSProperties)
+                      }
                     >
                       {phrase}
                     </span>
