@@ -25,6 +25,7 @@ type SanityImageProps = {
   mode?: 'cover' | 'contain'
   className?: string
   preview?: string
+  loading?: 'lazy' | 'eager'
 }
 
 export default function SanityImage({
@@ -37,6 +38,7 @@ export default function SanityImage({
   mode = 'cover',
   className = '',
   preview,
+  loading,
 }: SanityImageProps) {
   return (
     <SanityImageNext
@@ -51,6 +53,7 @@ export default function SanityImage({
       mode={mode}
       className={className}
       preview={preview}
+      loading={loading}
     />
   )
 }

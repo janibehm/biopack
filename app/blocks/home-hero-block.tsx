@@ -1,5 +1,6 @@
 import ResolvedLink from '@/app/components/ResolvedLink'
 import SanityMedia from '@/app/components/SanityMedia'
+import {PrefetchRoute} from '@/app/components/ViewportMotion'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type HomeHeroBlockType = ExtractPageBuilderType<'homeHeroBlock'>
@@ -31,6 +32,7 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
   const hasMedia = Boolean(block.video?.asset?._ref || block.image?.asset?._ref)
 
   return (
+    <>
     <section
       data-hero="dark"
       className="relative flex h-screen w-full flex-col overflow-hidden bg-[#0a120c] pt-[112px] text-[#f4f0e8]"
@@ -133,5 +135,7 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
         </div>
       ) : null}
     </section>
+    <PrefetchRoute href="/about" delayMs={1200} />
+    </>
   )
 }

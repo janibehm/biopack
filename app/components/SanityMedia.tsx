@@ -41,6 +41,7 @@ type SanityMediaProps = {
   alt?: string
   className?: string
   fallback?: ReactNode
+  loading?: 'lazy' | 'eager'
 }
 
 export default function SanityMedia({
@@ -49,6 +50,7 @@ export default function SanityMedia({
   alt = '',
   className = '',
   fallback = null,
+  loading,
 }: SanityMediaProps) {
   const videoRef = video?.asset?._ref
   const imageRef = image?.asset?._ref
@@ -86,6 +88,7 @@ export default function SanityMedia({
         crop={image?.crop}
         hotspot={image?.hotspot}
         className={className}
+        loading={loading}
       />
     )
   }

@@ -1,6 +1,7 @@
 'use client'
 
 import {PropsWithChildren, useEffect, useMemo, useRef, useState} from 'react'
+import {useRouter} from 'next/navigation'
 
 function usePrefersReducedMotion() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
@@ -433,4 +434,15 @@ export function AnimatedCount({value, suffix = '', durationMs = 1600, className 
       {`${parsedValue.prefix}${value}${suffix}`}
     </span>
   )
+}
+
+export function PrefetchRoute({href, delayMs = 0}: {href: string; delayMs?: number}) {
+  const router = useRouter()
+
+  useEffect(() => {
+    const id = delayMs > 0 ? setTimeout(() => router.prefetch(href), delayMs) : (router.prefetch(href), undefined)
+    return () => { if (id !== undefined) clearTimeout(id) }
+  }, [href, delayMs, router])
+
+  return null
 }

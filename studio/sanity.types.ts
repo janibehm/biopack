@@ -397,6 +397,7 @@ export type RoastingHeroBlock = {
     alt?: string;
     _type: "image";
   };
+  plateLabel?: string;
 };
 
 export type PageBottomCtaBlock = {

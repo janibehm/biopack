@@ -1,6 +1,6 @@
 'use client'
 
-import {useEffect, useState} from 'react'
+import {useEffect, useLayoutEffect, useState} from 'react'
 import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 
@@ -14,14 +14,24 @@ const navLinks = [
   {label: 'Contact', href: '/contact'},
 ]
 
+// Use layout effect on the client to avoid pre-paint flash; fall back to useEffect during SSR
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
+
 export default function Header() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [overDarkHero, setOverDarkHero] = useState(false)
+  const [trackedPath, setTrackedPath] = useState(pathname)
   const closeMobileMenu = () => setMobileOpen(false)
 
-  useEffect(() => {
+  // Reset hero-state synchronously on route change so the new page paints with the correct color
+  if (pathname !== trackedPath) {
+    setTrackedPath(pathname)
+    setOverDarkHero(false)
+  }
+
+  useIsomorphicLayoutEffect(() => {
     const hero = document.querySelector('[data-hero="dark"]')
     const HEADER_OFFSET = 80
 

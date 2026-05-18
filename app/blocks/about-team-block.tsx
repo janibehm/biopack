@@ -64,6 +64,7 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
                     video={video}
                     alt={member.image?.alt || member.name || member.label || ''}
                     className={['absolute inset-0 h-full w-full object-cover', mediaFilterClass].join(' ')}
+                    loading="eager"
                   />
                 ) : (
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.06)_0_1px,transparent_1px),radial-gradient(circle_at_70%_80%,rgba(0,0,0,0.04)_0_1px,transparent_1px),radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03)_0_1px,transparent_1px)] bg-[length:4px_4px,6px_6px,3px_3px]" />

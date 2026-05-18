@@ -39,6 +39,12 @@ export const roastingHeroBlock = defineType({
       },
       fields: [defineField({name: 'alt', title: 'Alternative text', type: 'string'})],
     }),
+    defineField({
+      name: 'plateLabel',
+      title: 'Plate Label (image top-right caption)',
+      type: 'string',
+      initialValue: 'Plate I · 2024',
+    }),
   ],
   preview: {
     select: {title: 'heading', subtitle: 'eyebrowLeft', media: 'image'},
