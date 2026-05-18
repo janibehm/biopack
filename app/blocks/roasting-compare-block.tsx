@@ -30,7 +30,6 @@ function MetricRow({label, value, pct, tone = 'bio'}: {label: string; value: str
 function MaterialCard({material, tone}: {material: Material; tone: 'bio' | 'pet'}) {
   const tensileMax = material.tensileMax || 100
   const thermalMax = material.thermalMax || 25
-  const producerPaid = Number(material.co2 || 0)
 
   return (
     <div
@@ -63,12 +62,6 @@ function MaterialCard({material, tone}: {material: Material; tone: 'bio' | 'pet'
         <MetricRow label="Cup score" value={`${material.tensile} SCA`} pct={((material.tensile || 0) / tensileMax) * 100} tone={tone} />
         <MetricRow label="Development time" value={`${material.thermal}%`} pct={((material.thermal || 0) / thermalMax) * 100} tone={tone} />
         <MetricRow label="Roast freshness" value={`${material.barrier}/100`} pct={material.barrier || 0} tone={tone} />
-        <MetricRow
-          label="Producer paid"
-          value={`$${producerPaid.toFixed(2)} / lb`}
-          pct={Math.min(100, producerPaid * 8)}
-          tone={tone}
-        />
       </div>
 
       <div className="mt-auto flex flex-col gap-2 border-t border-biopack-line pt-4">
@@ -83,11 +76,17 @@ function MaterialCard({material, tone}: {material: Material; tone: 'bio' | 'pet'
 export default function RoastingComparisonToolBlock({block}: {block: RoastingComparisonToolBlockType}) {
   const bioMaterials = block.bioMaterials || []
   const petroleumMaterials = block.petroleumMaterials || []
-  const [bioId, setBioId] = useState(bioMaterials[0]?._key || '')
-  const [petroleumId, setPetroleumId] = useState(petroleumMaterials[0]?._key || '')
+  const getId = (material: Material, index: number) =>
+    (material as {code?: string}).code || material._key || String(index)
+  const [bioId, setBioId] = useState(bioMaterials[0] ? getId(bioMaterials[0], 0) : '')
+  const [petroleumId, setPetroleumId] = useState(
+    petroleumMaterials[0] ? getId(petroleumMaterials[0], 0) : '',
+  )
 
-  const bio = bioMaterials.find((material) => material._key === bioId) || bioMaterials[0]
-  const petroleum = petroleumMaterials.find((material) => material._key === petroleumId) || petroleumMaterials[0]
+  const bio = bioMaterials.find((material, index) => getId(material, index) === bioId) || bioMaterials[0]
+  const petroleum =
+    petroleumMaterials.find((material, index) => getId(material, index) === petroleumId) ||
+    petroleumMaterials[0]
 
   const producerDelta = petroleum && bio ? Number(bio.co2 || 0) - Number(petroleum.co2 || 0) : 0
 
@@ -118,20 +117,21 @@ export default function RoastingComparisonToolBlock({block}: {block: RoastingCom
           <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">Meridian micro-lot</h4>
           <div className="overflow-hidden rounded-[6px] border border-biopack-line">
             {bioMaterials.map((material, index) => {
-              const isActive = bio?._key === material._key
+              const id = getId(material, index)
+              const isActive = getId(bio, bioMaterials.indexOf(bio)) === id
               return (
                 <button
-                  key={material._key || `${material.name}-${index}`}
+                  key={id}
                   type="button"
-                  onClick={() => setBioId(material._key || '')}
+                  onClick={() => setBioId(id)}
                   className={[
-                    'grid w-full grid-cols-[28px_1fr_auto] items-center gap-3 border-b border-biopack-line px-4 py-4 text-left text-xs transition-colors last:border-b-0',
+                    'grid w-full grid-cols-[44px_1fr_auto] items-center gap-3 border-b border-biopack-line px-4 py-4 text-left text-xs transition-colors last:border-b-0',
                     isActive
                       ? 'bg-biopack-forest text-biopack-bg'
                       : 'bg-transparent text-biopack-text-body hover:bg-biopack-bg-muted hover:text-biopack-text',
                   ].join(' ')}
                 >
-                  <span className="font-mono text-xs uppercase tracking-[0.15em] opacity-70">L-04{index + 1}</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.15em] opacity-70">{(material as {code?: string}).code || ''}</span>
                   <span>{material.name}</span>
                   <span className={isActive ? 'opacity-100' : 'opacity-0'} aria-hidden="true">→</span>
                 </button>
@@ -142,20 +142,21 @@ export default function RoastingComparisonToolBlock({block}: {block: RoastingCom
           <h4 className="mb-2 mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">Commodity benchmark</h4>
           <div className="overflow-hidden rounded-[6px] border border-biopack-line">
             {petroleumMaterials.map((material, index) => {
-              const isActive = petroleum?._key === material._key
+              const id = getId(material, index)
+              const isActive = getId(petroleum, petroleumMaterials.indexOf(petroleum)) === id
               return (
                 <button
-                  key={material._key || `${material.name}-${index}`}
+                  key={id}
                   type="button"
-                  onClick={() => setPetroleumId(material._key || '')}
+                  onClick={() => setPetroleumId(id)}
                   className={[
-                    'grid w-full grid-cols-[28px_1fr_auto] items-center gap-3 border-b border-biopack-line px-4 py-4 text-left text-xs transition-colors last:border-b-0',
+                    'grid w-full grid-cols-[44px_1fr_auto] items-center gap-3 border-b border-biopack-line px-4 py-4 text-left text-xs transition-colors last:border-b-0',
                     isActive
                       ? 'bg-biopack-forest text-biopack-bg'
                       : 'bg-transparent text-biopack-text-body hover:bg-biopack-bg-muted hover:text-biopack-text',
                   ].join(' ')}
                 >
-                  <span className="font-mono text-xs uppercase tracking-[0.15em] opacity-70">C-0{index + 1}</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.15em] opacity-70">{(material as {code?: string}).code || ''}</span>
                   <span>{material.name}</span>
                   <span className={isActive ? 'opacity-100' : 'opacity-0'} aria-hidden="true">→</span>
                 </button>
