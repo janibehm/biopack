@@ -1,5 +1,4 @@
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
-import type {CSSProperties} from 'react'
 
 type ContactHeroBlockType = ExtractPageBuilderType<'contactHeroBlock'>
 
@@ -49,12 +48,7 @@ export default function ContactHeroBlock({block}: {block: ContactHeroBlockType})
         <h1 className="pb-[0.12em] font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
           {(block.heading || '').split('\n').map((line, index) => (
             <span key={`${line}-${index}`} className="block">
-              <span
-                className="animate-roasting-written-line relative inline-block whitespace-nowrap pr-[0.08em]"
-                style={{'--roasting-line-delay': `${index * 820}ms`} as CSSProperties}
-              >
-                {renderHighlightedLine(line, block.emphasis)}
-              </span>
+              {renderHighlightedLine(line, block.emphasis)}
             </span>
           ))}
         </h1>
