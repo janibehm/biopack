@@ -29,8 +29,8 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
-      <div className="mx-auto flex max-w-[1320px] flex-col gap-[clamp(48px,8vh,80px)]">
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(48px,7vh,88px)] text-biopack-text">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-[clamp(40px,6vh,64px)]">
         {block.cards?.map((card, index) => {
           const hasMedia = Boolean(card.video?.asset?._ref || card.image?.asset?._ref)
 
@@ -57,7 +57,7 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
 
               <div
                 className={[
-                  'relative aspect-[5/4] w-full overflow-hidden rounded-[4px] max-[900px]:order-2',
+                  'relative aspect-[3/2] w-full overflow-hidden rounded-[4px] max-[900px]:order-2',
                   toneClasses[card.tone || 'leaf'] || toneClasses.leaf,
                   card.reverse ? 'order-1' : 'order-2',
                 ].join(' ')}
