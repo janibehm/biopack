@@ -1,85 +1,100 @@
 import Link from 'next/link'
 
-const footerSections = [
-  {
-    title: 'Shop',
-    links: [
-      {label: 'All coffees', href: '/coffees'},
-      {label: 'Espresso', href: '/coffees'},
-      {label: 'Filter', href: '/coffees'},
-      {label: 'Subscriptions', href: '/coffees'},
-    ],
-  },
-  {
-    title: 'Read',
-    links: [
-      {label: 'Origins', href: '/origins'},
-      {label: 'Roasting', href: '/roasting'},
-      {label: 'About', href: '/about'},
-      {label: 'Cupping bar', href: '/about'},
-    ],
-  },
-]
+import CompassLogo from '@/app/components/CompassLogo'
 
-const reachItems = [
-  {label: 'Wholesale enquiries', href: '/contact'},
-  {label: 'Press & partnerships', href: '/contact'},
-  {label: 'Subscriptions support', href: '/contact'},
-  {label: 'Say hello', href: '/contact'},
+const siteLinks = [
+  {label: 'Home', href: '/'},
+  {label: 'Roasting', href: '/roasting'},
+  {label: 'Coffees', href: '/coffees'},
+  {label: 'Contact', href: '/contact'},
 ]
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-biopack-text px-[clamp(20px,4vw,64px)] pb-6 pt-[clamp(48px,7vh,80px)] text-biopack-bg">
-      <div className="grid gap-10 border-b border-[color:color-mix(in_oklch,var(--biopack-bg)_20%,transparent)] pb-12 md:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr_1fr]">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[color:color-mix(in_oklch,var(--biopack-bg)_60%,var(--biopack-text))] opacity-70">
-            Meridian — Specialty Coffee
-          </p>
-          <p className="mt-4 max-w-[16ch] font-serif text-[clamp(28px,3vw,40px)] leading-[1.1] tracking-[-0.015em]">
-            Single-origin coffee,<br />roasted with a steady hand,<br /><span className="italic">shipped the week it&apos;s ready.</span>
-          </p>
-        </div>
-
-        {footerSections.map((section) => (
-          <div key={section.title}>
-            <h4 className="mb-5 font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-[color:color-mix(in_oklch,var(--biopack-bg)_60%,var(--biopack-text))]">
-              {section.title}
-            </h4>
-            <ul className="flex flex-col gap-3 text-base">
-              {section.links.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="opacity-85 transition-opacity hover:opacity-100">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+    <footer className="bg-biopack-text px-[clamp(20px,4vw,64px)] pb-5 pt-[clamp(40px,5.5vh,72px)] text-biopack-bg">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="grid gap-y-9 gap-x-12 pb-9 lg:grid-cols-[1.4fr_1fr] lg:gap-x-16 lg:pb-10">
+          {/* Brand statement */}
+          <div className="flex flex-col">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] opacity-60">
+              Specialty Coffee — Est. 2026
+            </p>
+            <Link
+              href="/"
+              className="mt-3 inline-flex items-center gap-2.5 text-biopack-bg transition-opacity hover:opacity-90 sm:gap-3"
+            >
+              <CompassLogo className="h-[clamp(26px,3vw,40px)] w-[clamp(26px,3vw,40px)] shrink-0 text-[#d9bc8e]" />
+              <span
+                className="font-medium uppercase leading-[0.95] tracking-[0.05em] text-[clamp(32px,4vw,56px)]"
+                style={{fontFamily: 'var(--font-playfair-display), Georgia, serif'}}
+              >
+                Meridian
+              </span>
+            </Link>
+            <p className="mt-5 max-w-[34ch] font-serif text-[clamp(15px,1.15vw,18px)] leading-[1.4] opacity-90">
+              Single-origin specialty coffee, roasted to order in{' '}
+              <span className="italic">small batches</span>.
+            </p>
           </div>
-        ))}
 
-        <div>
-          <h4 className="mb-5 font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-[color:color-mix(in_oklch,var(--biopack-bg)_60%,var(--biopack-text))]">
-            Reach
-          </h4>
-          <ul className="flex flex-col gap-3 text-base">
-            {reachItems.map((item) => (
-              <li key={item.label}>
-                <Link href={item.href} className="opacity-85 transition-opacity hover:opacity-100">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* Link columns */}
+          <div className="grid grid-cols-1 gap-y-8 gap-x-10 sm:grid-cols-2 lg:justify-self-end lg:self-start lg:gap-x-14">
+            <div>
+              <h4 className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.22em] opacity-60">
+                Navigate
+              </h4>
+              <ul className="flex flex-col gap-2.5 text-[14px]">
+                {siteLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href} className="group inline-block">
+                      <span className="relative inline-block opacity-90 transition-opacity group-hover:opacity-100">
+                        {link.label}
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-current transition-transform duration-300 group-hover:scale-x-100"
+                        />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="max-w-[30ch]">
+              <h4 className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.22em] opacity-60">
+                Enquiries
+              </h4>
+              <p className="mb-4 text-[14px] leading-[1.5] opacity-85">
+                Wholesale, press, or a question about a particular roast.
+              </p>
+              <Link href="/contact" className="group inline-flex items-center gap-2 text-[14px]">
+                <span className="border-b border-[color:color-mix(in_oklch,var(--biopack-bg)_45%,transparent)] pb-0.5 transition-colors group-hover:border-biopack-bg">
+                  Get in touch
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-0.5"
+                >
+                  ↗
+                </span>
+              </Link>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="flex flex-col gap-3 pt-6 font-mono text-[11px] uppercase tracking-[0.1em] text-[color:color-mix(in_oklch,var(--biopack-bg)_60%,var(--biopack-text))] sm:flex-row sm:items-center sm:justify-between">
-        <span>© {year} Meridian Coffee Roasters Oy</span>
-        <span>Direct-trade · transparent pricing</span>
-        <span>v.26.04 · build 4012</span>
+        {/* Bottom strip */}
+        <div className="flex flex-col gap-2 border-t border-[color:color-mix(in_oklch,var(--biopack-bg)_18%,transparent)] pt-4 font-mono text-[11px] uppercase tracking-[0.12em] opacity-60 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {year} Meridian Coffee Roasters Oy</span>
+          <a
+            href="#top"
+            className="inline-flex items-center gap-2 transition-opacity hover:opacity-90"
+          >
+            <span>Back to top</span>
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
       </div>
     </footer>
   )
