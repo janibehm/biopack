@@ -181,7 +181,14 @@ export default function Header() {
 
       {mobileOpen ? (
         <nav className="min-[901px]:hidden">
-          <div className="mt-4 border-t border-biopack-line pt-4">
+          <div
+            className={[
+              'mt-4 border-t pb-6 pt-4 transition-colors duration-300',
+              overDarkHero
+                ? 'border-[color:color-mix(in_oklch,#f4f0e8_18%,transparent)]'
+                : 'border-biopack-line',
+            ].join(' ')}
+          >
             <ul className="flex flex-col gap-1">
               {navLinks.map((link) => {
                 const isActive = isActiveLink(link.href)
@@ -193,30 +200,25 @@ export default function Header() {
                       onClick={closeMobileMenu}
                       aria-current={isActive ? 'page' : undefined}
                       className={[
-                        'flex items-center justify-between border-b border-biopack-line py-3 text-sm transition-colors',
-                        isActive
-                          ? 'text-biopack-text-strong'
-                          : 'text-biopack-text-body hover:text-biopack-text-strong',
+                        'flex items-center border-b py-3 text-sm transition-colors duration-300',
+                        overDarkHero
+                          ? 'border-[color:color-mix(in_oklch,#f4f0e8_18%,transparent)]'
+                          : 'border-biopack-line',
+                        overDarkHero
+                          ? isActive
+                            ? 'text-biopack-bg'
+                            : 'text-[color:color-mix(in_oklch,var(--biopack-bg)_78%,transparent)] hover:text-biopack-bg'
+                          : isActive
+                            ? 'text-biopack-text-strong'
+                            : 'text-biopack-text-body hover:text-biopack-text-strong',
                       ].join(' ')}
                     >
                       <span>{link.label}</span>
-                      <span aria-hidden="true" className="font-mono text-[11px] text-biopack-text-muted">
-                        {link.href}
-                      </span>
                     </Link>
                   </li>
                 )
               })}
             </ul>
-
-            <Link
-              href="/contact"
-              onClick={closeMobileMenu}
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-biopack-forest px-5 py-3 text-sm text-biopack-bg"
-            >
-              <span>Order beans</span>
-              <span aria-hidden="true">↗</span>
-            </Link>
           </div>
         </nav>
       ) : null}
