@@ -84,18 +84,20 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
                   <span
                     key={`${phrase}-${currentIndex}`}
                     className={[
-                      'block',
-                      idx > 0 ? 'mt-1 min-[801px]:mt-0' : '',
-                      group.phrases.length > 1 ? 'min-[801px]:inline-block' : 'min-[801px]:block',
-                      idx > 0 ? 'min-[801px]:ml-[0.25em]' : '',
+                      group.phrases.length > 1 ? 'inline-block' : 'block',
+                      idx > 0 ? 'ml-[0.25em]' : '',
                     ].join(' ')}
                   >
                     <span
-                      className={headingRevealed ? 'animate-home-enter inline-block' : 'inline-block opacity-0'}
+                      className={
+                        headingRevealed
+                          ? 'inline-block min-[801px]:animate-home-enter'
+                          : 'inline-block min-[801px]:opacity-0'
+                      }
                       style={
                         headingRevealed
                           ? ({animationDelay: `${currentIndex * 500}ms`} as CSSProperties)
-                          : ({opacity: 0} as CSSProperties)
+                          : undefined
                       }
                     >
                       {phrase}
