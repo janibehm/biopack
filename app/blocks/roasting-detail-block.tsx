@@ -46,7 +46,7 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
                 ].join(' ')}
               >
                 <div className="w-full max-w-[52ch] text-left">
-                  <h2 className="mb-5 whitespace-pre-line text-center font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
+                  <h2 className="mb-5 whitespace-pre-line text-center font-serif text-[clamp(34px,4.2vw,56px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
                     {card.heading}
                   </h2>
                   <p className="text-base leading-[1.6] text-biopack-text-body">
