@@ -8,7 +8,7 @@ import CompassLogo from '@/app/components/CompassLogo'
 
 const navLinks = [
   {label: 'Home', href: '/'},
-  {label: 'Roasting', href: '/roasting'},
+  {label: 'Process', href: '/roasting'},
   {label: 'Coffees', href: '/coffees'},
   {label: 'Contact', href: '/contact'},
 ]
@@ -201,7 +201,7 @@ export default function Header() {
                     >
                       <span>{link.label}</span>
                       <span aria-hidden="true" className="font-mono text-[11px] text-biopack-text-muted">
-                        /{link.label.toLowerCase()}
+                        {link.href}
                       </span>
                     </Link>
                   </li>

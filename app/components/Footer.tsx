@@ -4,7 +4,7 @@ import CompassLogo from '@/app/components/CompassLogo'
 
 const siteLinks = [
   {label: 'Home', href: '/'},
-  {label: 'Roasting', href: '/roasting'},
+  {label: 'Process', href: '/roasting'},
   {label: 'Coffees', href: '/coffees'},
   {label: 'Contact', href: '/contact'},
 ]
