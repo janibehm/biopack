@@ -67,7 +67,9 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(24px,5.5vw,88px)] text-biopack-text">
       <div className="mb-10 grid items-end gap-[clamp(16px,2vw,32px)] min-[801px]:grid-cols-[1fr_2fr]">
         {block.eyebrow ? (
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
+          <p className="justify-self-center text-center font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted min-[801px]:justify-self-start min-[801px]:text-left">
+            {block.eyebrow}
+          </p>
         ) : null}
         <h2
           ref={headingRef}
