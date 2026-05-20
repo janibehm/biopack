@@ -29,7 +29,7 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(24px,5.5vw,88px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(36px,5.5vw,88px)] text-biopack-text">
       <div className="mx-auto flex max-w-[1320px] flex-col gap-[clamp(40px,6vh,64px)]">
         {block.cards?.map((card, index) => {
           const hasMedia = Boolean(card.video?.asset?._ref || card.image?.asset?._ref)

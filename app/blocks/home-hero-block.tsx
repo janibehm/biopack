@@ -66,7 +66,7 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
               </span>
             ) : null}
 
-            <h1 className="font-serif text-[clamp(44px,9vw,148px)] font-normal leading-[0.96] tracking-[-0.022em] text-[#fdf9ed] [text-shadow:0_2px_24px_rgba(0,0,0,0.35)] lg:leading-[0.94]">
+            <h1 className="font-serif text-[clamp(60px,11vw,148px)] font-normal leading-[0.96] tracking-[-0.022em] text-[#fdf9ed] [text-shadow:0_2px_24px_rgba(0,0,0,0.35)] lg:leading-[0.94]">
               {(block.heading || '').split('\n').map((line, index) => (
                 <span key={`${line}-${index}`} className="block">
                   {renderHighlightedLine(line, block.emphasis)}
