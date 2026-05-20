@@ -52,7 +52,7 @@ export default function PageDarkHeroBlock({block}: {block: PageDarkHeroBlockType
         <SanityMedia
           image={block.image}
           alt={block.image?.alt || block.heading || ''}
-          className={['absolute inset-0 h-full w-full object-cover', mediaFilterClass].join(' ')}
+          className={['absolute inset-0 h-full w-full object-cover object-[35%_50%]! md:object-[50%_50%]!', mediaFilterClass].join(' ')}
         />
       ) : null}
 

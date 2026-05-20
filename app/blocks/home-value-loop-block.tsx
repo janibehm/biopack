@@ -37,7 +37,7 @@ export default function HomeValueLoopBlock({block}: {block: HomeValueLoopBlockTy
       ) : null}
 
       <div className="grid gap-[clamp(40px,6vw,80px)] lg:grid-cols-2">
-        <div>
+        <div className="text-center lg:text-left">
           {block.eyebrow ? (
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
           ) : null}
