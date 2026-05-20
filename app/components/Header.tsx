@@ -142,7 +142,7 @@ export default function Header() {
                 : 'bg-biopack-forest text-biopack-bg hover:bg-biopack-forest-soft',
             ].join(' ')}
           >
-            <span>Order beans</span>
+            <span>Message us</span>
             <span aria-hidden="true">↗</span>
           </Link>
 
