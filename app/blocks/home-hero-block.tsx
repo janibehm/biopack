@@ -35,7 +35,7 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
     <>
     <section
       data-hero="dark"
-      className="relative flex h-screen w-full flex-col overflow-hidden bg-[#0a120c] pt-[112px] text-[#f4f0e8]"
+      className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#0a120c] pt-[112px] text-[#f4f0e8]"
     >
       {hasMedia ? (
         <SanityMedia
@@ -66,7 +66,7 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
               </span>
             ) : null}
 
-            <h1 className="font-serif text-5xl font-normal leading-[0.94] tracking-[-0.022em] text-[#fdf9ed] [text-shadow:0_2px_24px_rgba(0,0,0,0.35)] sm:text-7xl lg:text-[clamp(64px,9vw,148px)]">
+            <h1 className="font-serif text-[clamp(44px,9vw,148px)] font-normal leading-[0.96] tracking-[-0.022em] text-[#fdf9ed] [text-shadow:0_2px_24px_rgba(0,0,0,0.35)] lg:leading-[0.94]">
               {(block.heading || '').split('\n').map((line, index) => (
                 <span key={`${line}-${index}`} className="block">
                   {renderHighlightedLine(line, block.emphasis)}
@@ -75,12 +75,12 @@ export default function HomeHeroBlock({block}: {block: HomeHeroBlockType}) {
             </h1>
 
             {block.subheading ? (
-              <p className="mt-9 max-w-[54ch] text-[15px] leading-[1.65] text-[#e8e3d6] [text-shadow:0_1px_12px_rgba(0,0,0,0.4)] sm:text-base">
+              <p className="mt-[clamp(24px,2.4vw,36px)] max-w-[54ch] text-[clamp(13.5px,1.15vw,17px)] leading-[1.6] text-[#e8e3d6] [text-shadow:0_1px_12px_rgba(0,0,0,0.4)]">
                 {block.subheading}
               </p>
             ) : null}
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-10">
               {block.primaryButton?.buttonText ? (
                 <ResolvedLink
                   link={block.primaryButton.link}

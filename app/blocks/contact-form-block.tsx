@@ -92,7 +92,7 @@ export default function ContactInquiryFormBlock({block}: {block: ContactInquiryF
   ]
 
   return (
-    <section id="form" className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[144px] text-biopack-text">
+    <section id="form" className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,11vh,144px)] text-biopack-text">
       <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] min-[801px]:grid-cols-[1fr_2fr]">
         {block.eyebrow ? (
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>

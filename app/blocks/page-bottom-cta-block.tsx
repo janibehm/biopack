@@ -106,8 +106,8 @@ function resolveTone(block: PageBottomCtaBlockType): 'leaf' | 'pulp' | 'fiber' {
 
 function resolveHeadingClass(hasStat: boolean) {
   return hasStat
-    ? 'mb-12 font-serif text-4xl font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text sm:text-5xl lg:text-[clamp(48px,7vw,112px)]'
-    : 'mb-12 font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text'
+    ? 'mb-12 font-serif text-[clamp(40px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text'
+    : 'mb-12 font-serif text-[clamp(40px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text'
 }
 
 function resolveContentPaddingClass(tone: 'leaf' | 'pulp' | 'fiber') {

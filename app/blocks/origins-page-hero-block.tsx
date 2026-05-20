@@ -46,7 +46,7 @@ export default function OriginsHeroBlock({block}: {block: OriginsHeroBlockType})
 
       <div className="grid gap-[clamp(40px,6vw,100px)] lg:grid-cols-[1.5fr_1fr] lg:items-end">
         <div>
-          <h1 className="font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
+          <h1 className="font-serif text-[clamp(40px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
             {(block.heading || '').split('\n').map((line, index) => (
               <span key={`${line}-${index}`} className="block">
                 {renderHighlightedLine(line, block.emphasis)}

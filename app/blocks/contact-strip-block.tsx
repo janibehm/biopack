@@ -9,7 +9,7 @@ export default function ContactDetailsStripBlock({block}: {block: ContactDetails
         {block.cards?.map((card, index) => (
           <div
             key={card._key ?? `${card.value}-${index}`}
-            className="border-r border-biopack-line px-6 last:border-r-0"
+            className="border-biopack-line px-6 [&:not(:nth-child(2n))]:border-r min-[801px]:[&:not(:last-child)]:border-r min-[801px]:[&:nth-child(2n)]:border-r"
           >
             <span className="mb-4 block font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">
               {card.eyebrow}

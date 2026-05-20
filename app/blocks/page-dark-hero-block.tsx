@@ -46,7 +46,7 @@ export default function PageDarkHeroBlock({block}: {block: PageDarkHeroBlockType
   return (
     <section
       data-hero="dark"
-      className="relative flex h-screen w-full flex-col overflow-hidden bg-[#0e0a08] pt-[112px] text-[#f4f0e8]"
+      className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#0e0a08] pt-[112px] text-[#f4f0e8]"
     >
       {hasImage ? (
         <SanityMedia
@@ -68,7 +68,7 @@ export default function PageDarkHeroBlock({block}: {block: PageDarkHeroBlockType
       <div className="relative z-10 flex min-h-0 flex-1 flex-col px-[clamp(20px,4vw,64px)]">
         <div className="flex min-h-0 flex-1 items-center justify-center py-8">
           <div className="animate-home-enter flex w-full max-w-[1100px] flex-col items-center text-center" style={{animationDelay: '180ms'}}>
-            <h1 className="font-serif text-5xl font-normal leading-[0.94] tracking-[-0.022em] text-[#fdf9ed] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] sm:text-7xl lg:text-[clamp(56px,8vw,128px)]">
+            <h1 className="font-serif text-[clamp(44px,8.5vw,128px)] font-normal leading-[0.96] tracking-[-0.022em] text-[#fdf9ed] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] lg:leading-[0.94]">
               {(block.heading || '').split('\n').map((line, index) => (
                 <span key={`${line}-${index}`} className="block">
                   {renderHighlightedLine(line, block.emphasis)}
@@ -77,7 +77,7 @@ export default function PageDarkHeroBlock({block}: {block: PageDarkHeroBlockType
             </h1>
 
             {block.subheading ? (
-              <p className="mt-8 max-w-[54ch] text-[15px] leading-[1.65] text-[#e8e3d6] [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] sm:text-base">
+              <p className="mt-[clamp(24px,2.4vw,36px)] max-w-[54ch] text-[clamp(13.5px,1.15vw,17px)] leading-[1.6] text-[#e8e3d6] [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
                 {renderMarkedText(block.subheading)}
               </p>
             ) : null}

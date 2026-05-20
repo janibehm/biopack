@@ -46,7 +46,7 @@ export default function AboutHeroBlock({block}: {block: AboutHeroBlockType}) {
       </div>
 
       <div className="grid gap-[clamp(40px,6vw,100px)] min-[901px]:grid-cols-[1.5fr_1fr] min-[901px]:items-end">
-        <h1 className="font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
+        <h1 className="font-serif text-[clamp(40px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
           {(block.heading || '').split('\n').map((line, index) => (
             <HighlightOnScroll
               key={`${line}-${index}`}

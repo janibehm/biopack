@@ -64,12 +64,12 @@ export default function AboutGrowthTimelineBlock({block}: {block: AboutGrowthTim
         {block.events?.map((event, index) => (
           <div
             key={event._key ?? `${event.year}-${index}`}
-            className="grid grid-cols-[100px_32px_1fr] items-start gap-6 border-b border-biopack-line py-5"
+            className="flex flex-col gap-2 border-b border-biopack-line py-5 sm:grid sm:grid-cols-[100px_32px_1fr] sm:items-start sm:gap-6"
           >
-            <span className="pt-1 font-mono text-xs uppercase tracking-[0.1em] text-biopack-text-muted">{event.year}</span>
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-biopack-text-muted sm:pt-1">{event.year}</span>
             <span
               className={[
-                'mt-2 h-3 w-3 rounded-full',
+                'hidden h-3 w-3 rounded-full sm:mt-2 sm:block',
                 event.dotTone === 'active'
                   ? 'bg-biopack-forest ring-4 ring-biopack-sage/30'
                   : event.dotTone === 'future'

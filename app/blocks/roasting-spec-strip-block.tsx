@@ -9,7 +9,7 @@ export default function RoastingMetricsStripBlock({block}: {block: RoastingMetri
       {block.specs?.map((spec, index) => (
         <article
           key={spec._key ?? `${spec.eyebrow}-${index}`}
-          className="border-biopack-line px-8 [&:not(:last-child)]:border-r"
+          className="border-biopack-line px-6 min-[801px]:px-8 [&:not(:nth-child(2n))]:border-r min-[801px]:[&:not(:last-child)]:border-r min-[801px]:[&:nth-child(2n)]:border-r"
         >
           <span className="font-mono text-xs uppercase tracking-[0.18em] text-biopack-text-muted">
             {spec.eyebrow}

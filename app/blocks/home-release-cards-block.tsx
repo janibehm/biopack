@@ -21,7 +21,7 @@ export default function HomeReleaseCardsBlock({block}: {block: HomeReleaseCardsB
           {block.eyebrow ? (
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
           ) : null}
-          <h2 className="max-w-[26ch] whitespace-pre-line font-serif text-4xl font-normal leading-[1.04] tracking-[-0.018em] text-biopack-text sm:text-5xl lg:text-6xl">
+          <h2 className="max-w-[26ch] whitespace-pre-line font-serif text-[clamp(34px,5.2vw,60px)] font-normal leading-[1.04] tracking-[-0.018em] text-biopack-text">
             {(block.heading || '').split('\n').map((line, index) => (
               <HighlightOnScroll
                 key={`${line}-${index}`}

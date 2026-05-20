@@ -38,7 +38,7 @@ export default function RoastingSpecSheetsCtaBlock({block}: {block: RoastingSpec
               <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
             ) : null}
 
-            <h2 className="mb-12 font-serif text-[clamp(48px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
+            <h2 className="mb-12 font-serif text-[clamp(40px,7vw,112px)] font-normal leading-[0.96] tracking-[-0.022em] text-biopack-text">
               {(block.heading || '').split('\n').map((line, index) => (
                 <span key={`${line}-${index}`} className="block">
                   {renderHighlightedLine(line, block.emphasis)}
