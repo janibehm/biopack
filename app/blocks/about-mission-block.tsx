@@ -41,7 +41,7 @@ export default function AboutMissionStatementBlock({block}: {block: AboutMission
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(28px,6vw,96px)] text-biopack-text">
       <div className="grid gap-[clamp(40px,6vw,100px)] min-[901px]:grid-cols-[1.4fr_1fr] min-[901px]:items-end">
-        <div>
+        <div className="text-center">
           {block.eyebrow ? (
             <span className="mb-4 block font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">
               {block.eyebrow}
