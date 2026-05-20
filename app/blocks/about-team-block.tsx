@@ -133,8 +133,8 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
                   {member.label}
                 </span>
               </div>
-              <div className="flex flex-col gap-2">
-                <h4 className="font-serif text-[20px] leading-[1.15] tracking-[-0.008em] text-biopack-text">{member.name}</h4>
+              <div className="flex flex-col gap-2 text-left">
+                <h4 className="text-center font-serif text-[20px] leading-[1.15] tracking-[-0.008em] text-biopack-text">{member.name}</h4>
                 <p className="text-[13px] leading-[1.55] text-biopack-text-body">{member.role}</p>
               </div>
             </article>
