@@ -20,10 +20,10 @@ export default function RoastingMaillardWindowBlock({block}: {block: RoastingMai
           <span>{block.highlight}</span>
           {block.headingSuffix}
         </HighlightOnScroll>
-        <div className="mb-4 flex flex-wrap items-baseline justify-center gap-6 rounded-[8px] border border-biopack-line bg-biopack-bg-muted px-6 py-7 font-serif text-[clamp(20px,2.4vw,28px)] tracking-[-0.01em] text-biopack-text">
-          <span>{block.equationLeft}</span>
+        <div className="mb-4 flex flex-nowrap items-baseline justify-center gap-3 rounded-[8px] border border-biopack-line bg-biopack-bg-muted px-4 py-5 font-serif text-[clamp(13px,3.9vw,28px)] tracking-[-0.01em] text-biopack-text min-[700px]:gap-6 min-[700px]:px-6 min-[700px]:py-7 min-[700px]:text-[clamp(20px,2.4vw,28px)]">
+          <span className="whitespace-nowrap">{block.equationLeft}</span>
           <span className="font-mono text-[0.9em] font-medium text-biopack-forest">→</span>
-          <span>{block.equationRight}</span>
+          <span className="whitespace-nowrap">{block.equationRight}</span>
         </div>
         {block.note ? (
           <p className="font-mono text-[11px] tracking-[0.1em] text-biopack-text-muted">{block.note}</p>

@@ -98,7 +98,7 @@ export function RevealOnScroll({children, className = '', delayMs = 0}: RevealOn
 }
 
 type HighlightOnScrollProps = PropsWithChildren<{
-  as?: 'div' | 'span' | 'p'
+  as?: 'div' | 'span' | 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
   className?: string
   delayMs?: number
   fromClassName?: string
