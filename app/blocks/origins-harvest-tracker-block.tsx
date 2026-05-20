@@ -10,7 +10,7 @@ const stageClasses: Record<string, string> = {
 
 export default function OriginsHarvestTrackerBlock({block}: {block: OriginsHarvestTrackerBlockType}) {
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(28px,7vw,110px)] text-biopack-text">
       <div className="mb-6 flex flex-col gap-3 border-b border-biopack-line pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted sm:flex-row sm:items-center sm:justify-between">
         <span>{block.labelLeft}</span>
         <span>{block.labelRight}</span>

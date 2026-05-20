@@ -112,8 +112,8 @@ function resolveHeadingClass(hasStat: boolean) {
 
 function resolveContentPaddingClass(tone: 'leaf' | 'pulp' | 'fiber') {
   return tone === 'fiber'
-    ? 'px-[clamp(20px,4vw,64px)] py-[clamp(64px,8vw,120px)]'
-    : 'px-[clamp(20px,4vw,64px)] py-[clamp(80px,9vw,140px)]'
+    ? 'px-[clamp(20px,4vw,64px)] py-[clamp(28px,8vw,120px)]'
+    : 'px-[clamp(20px,4vw,64px)] py-[clamp(32px,9vw,140px)]'
 }
 
 export default function PageBottomCtaBlock({block}: {block: PageBottomCtaBlockType}) {

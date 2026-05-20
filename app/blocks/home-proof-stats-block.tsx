@@ -5,7 +5,7 @@ type HomeProofStatsBlockType = ExtractPageBuilderType<'homeProofStatsBlock'>
 
 export default function HomeProofStatsBlock({block}: {block: HomeProofStatsBlockType}) {
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(28px,7vw,110px)] text-biopack-text">
         {block.eyebrow || block.lede ? (
           <div className="mb-16 grid items-start gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr]">
             {block.eyebrow ? (

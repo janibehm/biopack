@@ -11,7 +11,7 @@ const toneClasses: Record<string, string> = {
 
 export default function OriginsPriceTransparencyBlock({block}: {block: OriginsPriceTransparencyBlockType}) {
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(28px,7vw,110px)] text-biopack-text">
       <div className="mx-auto max-w-[1000px]">
         {block.eyebrow ? (
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>

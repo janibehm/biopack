@@ -4,7 +4,7 @@ type AboutPrinciplesGridBlockType = ExtractPageBuilderType<'aboutPrinciplesGridB
 
 export default function AboutPrinciplesGridBlock({block}: {block: AboutPrinciplesGridBlockType}) {
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(28px,7vw,110px)] text-biopack-text">
       <div className="grid grid-cols-1 border-t border-biopack-line min-[801px]:grid-cols-2">
         {block.pillars?.map((pillar, index) => (
           <article

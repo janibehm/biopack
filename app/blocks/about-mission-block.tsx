@@ -39,7 +39,7 @@ function renderMarkedText(text: string) {
 
 export default function AboutMissionStatementBlock({block}: {block: AboutMissionStatementBlockType}) {
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(56px,8vh,96px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(28px,6vw,96px)] text-biopack-text">
       <div className="grid gap-[clamp(40px,6vw,100px)] min-[901px]:grid-cols-[1.4fr_1fr] min-[901px]:items-end">
         <div>
           {block.eyebrow ? (
