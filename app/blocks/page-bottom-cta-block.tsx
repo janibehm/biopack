@@ -116,13 +116,21 @@ function resolveContentPaddingClass(tone: 'leaf' | 'pulp' | 'fiber') {
     : 'px-[clamp(20px,4vw,64px)] py-[clamp(32px,9vw,140px)]'
 }
 
+function hasStatFields(
+  block: PageBottomCtaBlockType,
+): block is Extract<PageBottomCtaBlockType, {_type: 'pageBottomCtaBlock' | 'homeSubscriptionCtaBlock'}> {
+  return block._type === 'pageBottomCtaBlock' || block._type === 'homeSubscriptionCtaBlock'
+}
+
 export default function PageBottomCtaBlock({block}: {block: PageBottomCtaBlockType}) {
   const tone = resolveTone(block)
-  const hasStat = Boolean(block.statValue)
+  const statValue = hasStatFields(block) ? block.statValue || '' : ''
+  const statLabel = hasStatFields(block) ? block.statLabel || '' : ''
+  const hasStat = Boolean(statValue)
   const bodyText = block.body ?? ''
   const bodyWithoutLeadIn = bodyText.replace(/^Join the\s+/i, '')
-  const hasExplicitPlus = /\+$/.test(block.statValue || '')
-  const statSuffix = !hasExplicitPlus && block.statLabel === 'brands' ? '+' : ''
+  const hasExplicitPlus = /\+$/.test(statValue)
+  const statSuffix = !hasExplicitPlus && statLabel === 'brands' ? '+' : ''
   const hasMedia = Boolean(block.video?.asset?._ref || block.image?.asset?._ref)
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
   const button = block.button as CTAButton | null | undefined
@@ -151,7 +159,7 @@ export default function PageBottomCtaBlock({block}: {block: PageBottomCtaBlockTy
                 {hasStat && bodyText.match(/^Join the\s+/i) ? 'Join the ' : null}
                 {hasStat ? (
                   <strong className="mr-1 font-mono text-[22px] font-normal not-italic text-biopack-text">
-                    <AnimatedCount value={block.statValue || ''} suffix={statSuffix} />
+                    <AnimatedCount value={statValue} suffix={statSuffix} />
                   </strong>
                 ) : null}
                 {hasStat && bodyText.match(/^Join the\s+/i) ? bodyWithoutLeadIn : bodyText}
