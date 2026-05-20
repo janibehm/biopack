@@ -25,7 +25,7 @@ export default function Footer() {
               href="/"
               className="mt-3 inline-flex items-center gap-2.5 text-biopack-bg transition-opacity hover:opacity-90 sm:gap-3"
             >
-              <CompassLogo className="h-[clamp(26px,3vw,40px)] w-[clamp(26px,3vw,40px)] shrink-0 text-[#d9bc8e]" />
+              <CompassLogo className="h-[clamp(26px,3vw,40px)] w-[clamp(26px,3vw,40px)] shrink-0 translate-y-[8%] text-[#d9bc8e]" />
               <span
                 className="font-medium uppercase leading-[0.95] tracking-[0.05em] text-[clamp(32px,4vw,56px)]"
                 style={{fontFamily: 'var(--font-playfair-display), Georgia, serif'}}
