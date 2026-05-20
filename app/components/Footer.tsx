@@ -40,7 +40,7 @@ export default function Footer() {
           </div>
 
           {/* Link columns */}
-          <div className="grid grid-cols-1 gap-y-8 gap-x-10 sm:grid-cols-2 lg:justify-self-end lg:self-start lg:gap-x-14">
+          <div className="grid grid-cols-1 gap-y-8 gap-x-10 text-center sm:grid-cols-2 lg:justify-self-end lg:self-start lg:gap-x-14 lg:text-left">
             <div>
               <h4 className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.22em] opacity-60">
                 Navigate
@@ -62,7 +62,7 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="max-w-[30ch]">
+            <div className="mx-auto max-w-[30ch] lg:mx-0">
               <h4 className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.22em] opacity-60">
                 Enquiries
               </h4>
