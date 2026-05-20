@@ -82,6 +82,14 @@ export type VideoPoster1 = {
   _type: "image";
 };
 
+export type Poster2 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "poster.media2" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
 export type IndustriesObjectImage = {
   asset?: SanityImageAssetReference;
   media?: unknown; // Unable to locate the referenced type "object.image.media" in schema
@@ -111,9 +119,17 @@ export type ImageVideoPoster = {
   _type: "image";
 };
 
-export type Poster2 = {
+export type VideoPoster2 = {
   asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "poster.media2" in schema
+  media?: unknown; // Unable to locate the referenced type "video.poster.media2" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
+export type Poster3 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "poster.media3" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   _type: "image";
@@ -175,9 +191,9 @@ export type CardsObjectVideoPoster = {
   _type: "image";
 };
 
-export type VideoPoster2 = {
+export type VideoPoster3 = {
   asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "video.poster.media2" in schema
+  media?: unknown; // Unable to locate the referenced type "video.poster.media3" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   _type: "image";
@@ -211,6 +227,22 @@ export type ObjectVideoPoster1 = {
   _type: "image";
 };
 
+export type Poster4 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "poster.media4" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
+export type VideoPoster4 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "video.poster.media4" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
 export type HomeSubscriptionCtaBlock = {
   _type: "homeSubscriptionCtaBlock";
   eyebrow?: string;
@@ -232,41 +264,13 @@ export type HomeSubscriptionCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
+    poster?: VideoPoster4;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
     showControls?: boolean;
     _type: "file";
   };
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
-};
-
-export type Button = {
-  _type: "button";
-  buttonText?: string;
-  link?: Link;
 };
 
 export type RoastingSpecSheetsCtaBlock = {
@@ -288,13 +292,7 @@ export type RoastingSpecSheetsCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
+    poster?: Poster4;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -422,7 +420,7 @@ export type PageBottomCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: VideoPoster2;
+    poster?: VideoPoster3;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -561,7 +559,7 @@ export type HomeHeroBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: Poster2;
+    poster?: Poster3;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -595,13 +593,7 @@ export type CoffeesWholesaleSampleCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
+    poster?: VideoPoster2;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -687,7 +679,7 @@ export type CallToAction = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: VideoPoster1;
+    poster?: Poster2;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -716,7 +708,7 @@ export type Hero = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: Poster1;
+    poster?: VideoPoster1;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -799,7 +791,7 @@ export type BlockContent = Array<
   | {
       asset?: SanityFileAssetReference;
       media?: unknown;
-      poster?: VideoPoster;
+      poster?: Poster1;
       caption?: string;
       autoplay?: boolean;
       muted?: boolean;
@@ -809,6 +801,12 @@ export type BlockContent = Array<
       _key: string;
     }
 >;
+
+export type Button = {
+  _type: "button";
+  buttonText?: string;
+  link?: Link;
+};
 
 export type ContactFaqAccordionBlock = {
   _type: "contactFaqAccordionBlock";
@@ -884,13 +882,7 @@ export type AboutCuppingCtaBlock = {
   video?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
-    poster?: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
+    poster?: VideoPoster;
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
@@ -1011,6 +1003,22 @@ export type Settings = {
     media?: unknown;
     _type: "file";
   };
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
 };
 
 export type PersonReference = {
@@ -1137,6 +1145,9 @@ export type Page = {
       } & AboutGrowthTimelineBlock)
     | ({
         _key: string;
+      } & AboutCuppingCtaBlock)
+    | ({
+        _key: string;
       } & PageBottomCtaBlock)
     | ({
         _key: string;
@@ -1161,7 +1172,13 @@ export type Page = {
       } & CoffeesBeanCatalogueBlock)
     | ({
         _key: string;
+      } & CoffeesWholesaleSampleCtaBlock)
+    | ({
+        _key: string;
       } & HomeHeroBlock)
+    | ({
+        _key: string;
+      } & HomeSubscriptionCtaBlock)
     | ({
         _key: string;
       } & OriginsHeroBlock)
@@ -1189,6 +1206,9 @@ export type Page = {
     | ({
         _key: string;
       } & RoastingProcessCardsBlock)
+    | ({
+        _key: string;
+      } & RoastingSpecSheetsCtaBlock)
     | ({
         _key: string;
       } & HomeValueLoopBlock)
@@ -1444,24 +1464,25 @@ export type AllSanitySchemaTypes =
   | VideoPoster
   | Poster1
   | VideoPoster1
+  | Poster2
   | IndustriesObjectImage
   | ImageVideo
   | ImageVideoPoster
-  | Poster2
+  | VideoPoster2
+  | Poster3
   | CardsObjectImage
   | ObjectVideo
   | ObjectVideoPoster
   | Image1
   | CardsObjectVideo
   | CardsObjectVideoPoster
-  | VideoPoster2
+  | VideoPoster3
   | ObjectImage1
   | Video1
   | ObjectVideoPoster1
+  | Poster4
+  | VideoPoster4
   | HomeSubscriptionCtaBlock
-  | SanityImageCrop
-  | SanityImageHotspot
-  | Button
   | RoastingSpecSheetsCtaBlock
   | RoastingProcessCardsBlock
   | RoastingMaillardWindowBlock
@@ -1488,6 +1509,7 @@ export type AllSanitySchemaTypes =
   | Link
   | BlockContentTextOnly
   | BlockContent
+  | Button
   | ContactFaqAccordionBlock
   | ContactInquiryFormBlock
   | ContactDetailsStripBlock
@@ -1500,6 +1522,8 @@ export type AllSanitySchemaTypes =
   | AboutMissionStatementBlock
   | AboutHeroBlock
   | Settings
+  | SanityImageCrop
+  | SanityImageHotspot
   | PersonReference
   | Post
   | Person
