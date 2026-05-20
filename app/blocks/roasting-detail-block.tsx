@@ -45,8 +45,8 @@ export default function RoastingProcessCardsBlock({block}: {block: RoastingProce
                   card.reverse ? 'order-2' : 'order-1',
                 ].join(' ')}
               >
-                <div className="w-full max-w-[52ch] text-center">
-                  <h2 className="mb-5 whitespace-pre-line font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
+                <div className="w-full max-w-[52ch] text-left">
+                  <h2 className="mb-5 whitespace-pre-line text-center font-serif text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.08] tracking-[-0.014em] text-biopack-text">
                     {card.heading}
                   </h2>
                   <p className="text-base leading-[1.6] text-biopack-text-body">
