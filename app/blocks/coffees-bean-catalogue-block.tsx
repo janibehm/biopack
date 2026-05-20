@@ -26,7 +26,7 @@ function renderHighlightedLine(text: string, emphasis?: string | null) {
 export default function CoffeesBeanCatalogueBlock({block}: {block: CoffeesBeanCatalogueBlockType}) {
   return (
     <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(28px,7vw,110px)] text-biopack-text">
-      <div className="mb-14 grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr]">
+      <div className="mb-14 grid items-end justify-items-center gap-[clamp(16px,2vw,32px)] text-center md:grid-cols-[1fr_2fr] md:justify-items-stretch md:text-left">
         {block.eyebrow ? (
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
         ) : null}
