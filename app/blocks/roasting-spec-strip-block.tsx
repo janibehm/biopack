@@ -5,7 +5,7 @@ type RoastingMetricsStripBlockType = ExtractPageBuilderType<'roastingMetricsStri
 
 export default function RoastingMetricsStripBlock({block}: {block: RoastingMetricsStripBlockType}) {
   return (
-    <section className="grid w-full grid-cols-2 gap-0 border-b border-biopack-line bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-[clamp(40px,6vh,64px)] pt-[clamp(32px,4vh,48px)] text-biopack-text min-[801px]:grid-cols-4">
+    <section className="grid w-full grid-cols-2 gap-0 border-b border-biopack-line bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-[clamp(20px,4vw,64px)] pt-[clamp(16px,3vw,48px)] text-biopack-text min-[801px]:grid-cols-4">
       {block.specs?.map((spec, index) => (
         <article
           key={spec._key ?? `${spec.eyebrow}-${index}`}

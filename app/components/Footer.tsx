@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1440px]">
         <div className="grid gap-y-9 gap-x-12 pb-9 lg:grid-cols-[1.4fr_1fr] lg:gap-x-16 lg:pb-10">
           {/* Brand statement */}
-          <div className="flex flex-col">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] opacity-60">
               Specialty Coffee — Est. 2026
             </p>
@@ -33,7 +33,7 @@ export default function Footer() {
                 Meridian
               </span>
             </Link>
-            <p className="mt-5 max-w-[34ch] font-serif text-[clamp(15px,1.15vw,18px)] leading-[1.4] opacity-90">
+            <p className="mx-auto mt-5 max-w-[34ch] font-serif text-[clamp(15px,1.15vw,18px)] leading-[1.4] opacity-90 lg:mx-0">
               Single-origin specialty coffee, roasted to order in{' '}
               <span className="italic">small batches</span>.
             </p>

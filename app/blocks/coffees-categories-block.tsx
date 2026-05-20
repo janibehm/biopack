@@ -16,7 +16,7 @@ export default function CoffeesCategoriesBlock({block}: {block: CoffeesCategorie
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-[clamp(64px,9vh,110px)] pt-[clamp(96px,14vh,180px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-[clamp(28px,7vw,110px)] pt-[clamp(32px,11vw,180px)] text-biopack-text">
       <div className="flex flex-col gap-[clamp(56px,9vh,100px)]">
         {block.industries?.map((industry, index) => {
           const video = (industry as {video?: IndustryVideo}).video

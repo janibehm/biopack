@@ -29,7 +29,7 @@ export default function OriginsStoryCardsBlock({block}: {block: OriginsStoryCard
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-0 pt-[clamp(64px,9vh,110px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] pb-0 pt-[clamp(28px,7vw,110px)] text-biopack-text">
       {block.cards?.length ? (
         <div className="flex flex-col gap-[clamp(56px,9vh,100px)]">
           {block.cards.map((card, index) => {

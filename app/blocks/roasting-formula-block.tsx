@@ -5,7 +5,7 @@ type RoastingMaillardWindowBlockType = ExtractPageBuilderType<'roastingMaillardW
 
 export default function RoastingMaillardWindowBlock({block}: {block: RoastingMaillardWindowBlockType}) {
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(24px,5.5vw,88px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(36px,5.5vw,88px)] text-biopack-text">
       <div className="mx-auto max-w-[900px] text-center">
         {block.eyebrow ? (
           <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
