@@ -17,11 +17,11 @@ export default function HomeReleaseCardsBlock({block}: {block: HomeReleaseCardsB
 
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(28px,7vw,110px)] text-biopack-text">
-        <div className="mb-[clamp(48px,7vh,96px)] grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr]">
+        <div className="mb-[clamp(28px,7vw,96px)] grid items-end gap-[clamp(16px,2vw,32px)] text-center md:grid-cols-[1fr_2fr] md:text-left">
           {block.eyebrow ? (
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
           ) : null}
-          <h2 className="max-w-[26ch] whitespace-pre-line font-serif text-[clamp(34px,5.2vw,60px)] font-normal leading-[1.04] tracking-[-0.018em] text-biopack-text">
+          <h2 className="mx-auto max-w-[26ch] whitespace-pre-line font-serif text-[clamp(34px,5.2vw,60px)] font-normal leading-[1.04] tracking-[-0.018em] text-biopack-text md:mx-0">
             {(block.heading || '').split('\n').map((line, index) => (
               <HighlightOnScroll
                 key={`${line}-${index}`}
