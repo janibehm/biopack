@@ -65,13 +65,13 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
 
   return (
     <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(48px,7vh,88px)] text-biopack-text">
-      <div className="mb-10 grid items-end gap-[clamp(16px,2vw,32px)] min-[801px]:grid-cols-[1fr_2fr]">
+      <div className="mb-10 grid items-end justify-items-center gap-[clamp(16px,2vw,32px)] text-center min-[801px]:justify-items-stretch min-[801px]:text-left min-[801px]:grid-cols-[1fr_2fr]">
         {block.eyebrow ? (
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>
         ) : null}
         <h2
           ref={headingRef}
-          className="font-serif text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text"
+          className="font-serif text-center text-[clamp(34px,4.6vw,64px)] font-normal leading-[1.02] tracking-[-0.018em] text-biopack-text min-[801px]:text-left"
         >
           {headingGroups.map((group, groupIndex) => (
             <span key={`group-${groupIndex}`} className="block">
@@ -79,8 +79,15 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
                 const currentIndex = phraseIndex
                 phraseIndex += 1
                 return (
-                  <span key={`${phrase}-${currentIndex}`} className="contents">
-                    {idx > 0 && ' '}
+                  <span
+                    key={`${phrase}-${currentIndex}`}
+                    className={[
+                      'block',
+                      idx > 0 ? 'mt-1 min-[801px]:mt-0' : '',
+                      group.phrases.length > 1 ? 'min-[801px]:inline-block' : 'min-[801px]:block',
+                      idx > 0 ? 'min-[801px]:ml-[0.25em]' : '',
+                    ].join(' ')}
+                  >
                     <span
                       className={headingRevealed ? 'animate-home-enter inline-block' : 'inline-block opacity-0'}
                       style={
@@ -99,13 +106,13 @@ export default function AboutRoasteryTeamBlock({block}: {block: AboutRoasteryTea
         </h2>
       </div>
 
-      <div className="grid grid-cols-2 gap-6 min-[901px]:grid-cols-4">
+      <div className="grid grid-cols-1 gap-7 min-[700px]:grid-cols-2 min-[700px]:gap-6 min-[901px]:grid-cols-4">
         {block.members?.map((member, index) => {
           const video = (member as {video?: AboutTeamVideo}).video
           const hasMedia = Boolean(video?.asset?._ref || member.image?.asset?._ref)
 
           return (
-            <article key={member._key ?? `${member.name}-${index}`} className="flex flex-col gap-5">
+            <article key={member._key ?? `${member.name}-${index}`} className="flex flex-col gap-7 min-[700px]:gap-5">
               <div className={['relative aspect-[4/5] w-full overflow-hidden rounded-[4px]', toneClasses[member.tone || 'leaf'] || toneClasses.leaf].join(' ')}>
                 {hasMedia ? (
                   <SanityMedia
