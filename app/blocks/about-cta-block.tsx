@@ -32,7 +32,7 @@ export default function AboutCuppingCtaBlock({block}: {block: AboutCuppingCtaBlo
   return (
     <section className="relative w-full overflow-hidden bg-biopack-bg text-biopack-text">
       <div className="grid items-stretch min-[901px]:grid-cols-2">
-        <div className="flex flex-col justify-center px-[clamp(20px,4vw,64px)] py-[clamp(80px,12vh,140px)]">
+        <div className="flex flex-col justify-center px-[clamp(20px,4vw,64px)] py-[clamp(32px,9vw,140px)]">
           <div className="mx-auto w-full max-w-[44ch] text-center">
             {block.eyebrow ? (
               <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>

@@ -28,7 +28,7 @@ export default function HomeValueLoopBlock({block}: {block: HomeValueLoopBlockTy
   const hasSectionLabels = Boolean(block.sectionLabel || block.sectionLabelSecondary)
 
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg-muted px-[clamp(20px,4vw,64px)] py-[clamp(28px,7vw,110px)] text-biopack-text">
       {hasSectionLabels ? (
         <div className="mb-8 flex flex-col gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted sm:flex-row sm:items-center sm:justify-between">
           <span>{block.sectionLabel}</span>

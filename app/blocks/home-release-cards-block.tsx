@@ -16,7 +16,7 @@ export default function HomeReleaseCardsBlock({block}: {block: HomeReleaseCardsB
   const mediaFilterClass = resolveMediaFilterClass(block.mediaFilter)
 
   return (
-    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(64px,9vh,110px)] text-biopack-text">
+    <section className="w-full overflow-hidden bg-biopack-bg px-[clamp(20px,4vw,64px)] py-[clamp(28px,7vw,110px)] text-biopack-text">
         <div className="mb-[clamp(48px,7vh,96px)] grid items-end gap-[clamp(16px,2vw,32px)] md:grid-cols-[1fr_2fr]">
           {block.eyebrow ? (
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-biopack-text-muted">{block.eyebrow}</p>

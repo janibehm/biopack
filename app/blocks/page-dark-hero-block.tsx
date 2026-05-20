@@ -68,7 +68,7 @@ export default function PageDarkHeroBlock({block}: {block: PageDarkHeroBlockType
       <div className="relative z-10 flex min-h-0 flex-1 flex-col px-[clamp(20px,4vw,64px)]">
         <div className="flex min-h-0 flex-1 items-center justify-center py-8">
           <div className="animate-home-enter flex w-full max-w-[1100px] flex-col items-center text-center" style={{animationDelay: '180ms'}}>
-            <h1 className="font-serif text-[clamp(44px,8.5vw,128px)] font-normal leading-[0.96] tracking-[-0.022em] text-[#fdf9ed] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] lg:leading-[0.94]">
+            <h1 className="font-serif text-[clamp(60px,11vw,128px)] font-normal leading-[0.96] tracking-[-0.022em] text-[#fdf9ed] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] lg:leading-[0.94]">
               {(block.heading || '').split('\n').map((line, index) => (
                 <span key={`${line}-${index}`} className="block">
                   {renderHighlightedLine(line, block.emphasis)}
