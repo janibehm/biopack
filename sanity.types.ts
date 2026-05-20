@@ -2139,6 +2139,7 @@ export type GetPageQueryResult = {
           alt?: string;
           _type: "image";
         };
+        plateLabel?: string;
       }
     | {
         _key: string;

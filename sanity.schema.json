@@ -2499,6 +2499,13 @@
             }
           },
           "optional": true
+        },
+        "plateLabel": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
         }
       }
     }
